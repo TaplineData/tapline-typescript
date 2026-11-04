@@ -133,7 +133,7 @@ Send the same query and filters with every page. A cursor is bound to the query 
 
 Web search takes `-term` to exclude a word. DuckDuckGo answers quoted phrases and operators such as `site:`, `intitle:` and `filetype:` with a challenge, so the API refuses them with an uncharged 422 before calling DuckDuckGo.
 
-Images page by 100, videos by 60 and news by 30, up to an offset of 1,000.
+Images page by 100, videos by 60 and news by 30, up to an offset of 1,000. The last page before that cap ends with `pagination.completion` set to `depth_limit`.
 
 ## Search news
 

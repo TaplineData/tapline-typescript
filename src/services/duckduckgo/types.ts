@@ -378,7 +378,7 @@ export interface DuckDuckGoCurrencyConversionToItem {
   mid: number;
 }
 
-export type DuckDuckGoCursorCompletion = "exhausted";
+export type DuckDuckGoCursorCompletion = "exhausted" | "depth_limit";
 
 export interface DuckDuckGoCursorPagination {
   next_cursor: string | null;
@@ -766,17 +766,9 @@ export interface DuckDuckGoHexPackageDownloads {
 
 export interface DuckDuckGoHexPackageMeta {
   description: string;
-  links: DuckDuckGoHexPackageMetaLinks;
+  links: Record<string, string>;
   licenses: string[];
   maintainers: string[];
-}
-
-export interface DuckDuckGoHexPackageMetaLinks {
-  Changelog?: string;
-  GitHub: string;
-  "Function reference"?: string;
-  Sponsor?: string;
-  "User guide"?: string;
 }
 
 export interface DuckDuckGoHexPackageOwnersItem {
@@ -1026,6 +1018,19 @@ export interface DuckDuckGoIntradayPoint {
   minute: string;
 }
 
+export interface DuckDuckGoKeybaseProof {
+  sig_id: string;
+  proof_id: string;
+  service_url: string;
+  proof_url: string;
+  human_url: string;
+  proof_type: string;
+  nametag: string;
+  state: number;
+  presentation_group: string;
+  presentation_tag: string;
+}
+
 export interface DuckDuckGoKeybaseUser {
   them: DuckDuckGoKeybaseUserThem;
   status: DuckDuckGoKeybaseUserStatus;
@@ -1040,9 +1045,9 @@ export interface DuckDuckGoKeybaseUserThem {
   id: string;
   proofs_summary: DuckDuckGoKeybaseUserThemProofsSummary;
   basics: DuckDuckGoKeybaseUserThemBasics;
-  profile: DuckDuckGoKeybaseUserThemProfile;
+  profile?: DuckDuckGoKeybaseUserThemProfile;
   public_keys: DuckDuckGoKeybaseUserThemPublicKeys;
-  pictures: DuckDuckGoKeybaseUserThemPictures;
+  pictures?: DuckDuckGoKeybaseUserThemPictures;
 }
 
 export interface DuckDuckGoKeybaseUserThemBasics {
@@ -1068,190 +1073,17 @@ export interface DuckDuckGoKeybaseUserThemPicturesPrimary {
 }
 
 export interface DuckDuckGoKeybaseUserThemProfile {
-  full_name: string;
-  bio: string;
-  location: string;
-  mtime: string | null;
+  full_name?: string;
+  bio?: string;
+  location?: string;
+  mtime?: string | null;
 }
 
 export interface DuckDuckGoKeybaseUserThemProofsSummary {
-  by_sig_id: DuckDuckGoKeybaseUserThemProofsSummaryBySigId;
-  all: DuckDuckGoKeybaseUserThemProofsSummaryAllItem[];
-  by_presentation_group: DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroup;
+  by_sig_id: Record<string, DuckDuckGoKeybaseProof>;
+  all: DuckDuckGoKeybaseProof[];
+  by_presentation_group: Record<string, DuckDuckGoKeybaseProof[]>;
   has_web: boolean;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryAllItem {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroup {
-  twitter: DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupTwitterItem[];
-  github: DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupGithubItem[];
-  reddit: DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupRedditItem[];
-  hackernews: DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupHackernewsItem[];
-  "web:chriscoyne.com": DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupWebChriscoyneComItem[];
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupGithubItem {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupHackernewsItem {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupRedditItem {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupTwitterItem {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryByPresentationGroupWebChriscoyneComItem {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryBySigId {
-  "0d9f6b71c043f2ef80b6dea44338471edc3ef76e2cee236dd397412ad9631aa90f": DuckDuckGoKeybaseUserThemProofsSummaryBySigId0d9f6b71c043f2ef80b6dea44338471edc3ef76e2cee236dd397412ad9631aa90f;
-  "2664f7178ecd207dd498153cfb80dd742a2c209df3346311e302038cefe70bb90f": DuckDuckGoKeybaseUserThemProofsSummaryBySigId2664f7178ecd207dd498153cfb80dd742a2c209df3346311e302038cefe70bb90f;
-  "477e5895df8701d0982428c563755669b0bbdfc51cbe01dbb24f26c08e4c47b70f": DuckDuckGoKeybaseUserThemProofsSummaryBySigId477e5895df8701d0982428c563755669b0bbdfc51cbe01dbb24f26c08e4c47b70f;
-  "646378c66fb1b2d05835dd67a4a5e2e895d03088940c0a707b096742fa91b1890f": DuckDuckGoKeybaseUserThemProofsSummaryBySigId646378c66fb1b2d05835dd67a4a5e2e895d03088940c0a707b096742fa91b1890f;
-  "4cc5a8b2ace43914fa0a10662dc6f3b680275ebfcf0314ea1ee999dca2a5601d0f": DuckDuckGoKeybaseUserThemProofsSummaryBySigId4cc5a8b2ace43914fa0a10662dc6f3b680275ebfcf0314ea1ee999dca2a5601d0f;
-  dbf530c689d2f3af60c5b11341d5eb2ad229995d6ef39dfd1661962d088a75ec0f: DuckDuckGoKeybaseUserThemProofsSummaryBySigIdDbf530c689d2f3af60c5b11341d5eb2ad229995d6ef39dfd1661962d088a75ec0f;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryBySigId0d9f6b71c043f2ef80b6dea44338471edc3ef76e2cee236dd397412ad9631aa90f {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryBySigId2664f7178ecd207dd498153cfb80dd742a2c209df3346311e302038cefe70bb90f {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryBySigId477e5895df8701d0982428c563755669b0bbdfc51cbe01dbb24f26c08e4c47b70f {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryBySigId4cc5a8b2ace43914fa0a10662dc6f3b680275ebfcf0314ea1ee999dca2a5601d0f {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryBySigId646378c66fb1b2d05835dd67a4a5e2e895d03088940c0a707b096742fa91b1890f {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
-}
-
-export interface DuckDuckGoKeybaseUserThemProofsSummaryBySigIdDbf530c689d2f3af60c5b11341d5eb2ad229995d6ef39dfd1661962d088a75ec0f {
-  sig_id: string;
-  proof_id: string;
-  service_url: string;
-  proof_url: string;
-  human_url: string;
-  proof_type: string;
-  nametag: string;
-  state: number;
-  presentation_group: string;
-  presentation_tag: string;
 }
 
 export interface DuckDuckGoKeybaseUserThemPublicKeys {
@@ -1416,10 +1248,10 @@ export interface DuckDuckGoLinkPreview {
 }
 
 export interface DuckDuckGoLinkPreviewThirdPartyLinks {
-  twitter: string;
-  facebook: string;
-  instagram: string;
-  youtube: string;
+  twitter?: string;
+  facebook?: string;
+  instagram?: string;
+  youtube?: string;
 }
 
 export type DuckDuckGoMatchSport = "tennis" | "cricket" | "rugby";
@@ -2239,7 +2071,7 @@ export interface DuckDuckGoRhymes {
 export interface DuckDuckGoRubyGem {
   name: string;
   authors: string;
-  metadata: DuckDuckGoRubyGemMetadata;
+  metadata: Record<string, string>;
   documentation_uri: string | null;
   homepage_uri: string | null;
   funding_uri: string | null;
@@ -2257,18 +2089,6 @@ export interface DuckDuckGoRubyGem {
   info: string;
   downloads: number;
   version_downloads: number;
-}
-
-export interface DuckDuckGoRubyGemMetadata {
-  documentation_uri?: string;
-  bug_tracker_uri?: string;
-  mailing_list_uri?: string;
-  rubygems_mfa_required?: string;
-  changelog_uri?: string;
-  source_code_uri?: string;
-  homepage_uri?: string;
-  wiki_uri?: string;
-  allowed_push_host?: string;
 }
 
 export interface DuckDuckGoRubyGemsSearch {
@@ -3522,19 +3342,17 @@ export interface DuckDuckGoTflLineStatus {
 }
 
 export interface DuckDuckGoThesaurus {
-  adjective: DuckDuckGoThesaurusAdjective;
-  noun?: DuckDuckGoThesaurusNoun;
+  adjective?: DuckDuckGoThesaurusEntry;
+  noun?: DuckDuckGoThesaurusEntry;
+  adverb?: DuckDuckGoThesaurusEntry;
+  verb?: DuckDuckGoThesaurusEntry;
 }
 
-export interface DuckDuckGoThesaurusAdjective {
-  syn: string[];
+export interface DuckDuckGoThesaurusEntry {
+  syn?: string[];
   ant?: string[];
   rel?: string[];
-  sim: string[];
-}
-
-export interface DuckDuckGoThesaurusNoun {
-  syn: string[];
+  sim?: string[];
 }
 
 export interface DuckDuckGoTimeLocations {
@@ -3747,44 +3565,44 @@ export interface DuckDuckGoTorRelays {
 }
 
 export interface DuckDuckGoTorRelaysRelaysItem {
-  family_ids: string[];
+  family_ids?: string[];
   nickname: string;
-  exit_policy_summary: DuckDuckGoTorRelaysRelaysItemExitPolicySummary;
-  version_status: string;
-  country: string;
+  exit_policy_summary?: DuckDuckGoTorRelaysRelaysItemExitPolicySummary;
+  version_status?: string;
+  country?: string;
   fingerprint: string;
   or_addresses: string[];
   last_seen: string;
   last_changed_address_or_port: string;
   first_seen: string;
   running: boolean;
-  flags: string[];
-  country_name: string;
-  as: string;
-  as_name: string;
+  flags?: string[];
+  country_name?: string;
+  as?: string;
+  as_name?: string;
   consensus_weight: number;
-  unverified_host_names: string[];
-  last_restarted: string;
-  bandwidth_rate: number;
-  bandwidth_burst: number;
-  observed_bandwidth: number;
-  advertised_bandwidth: number;
-  exit_policy: string[];
-  contact: string;
-  platform: string;
-  version: string;
-  effective_family: string[];
-  family_cert: string;
-  consensus_weight_fraction: number;
-  guard_probability: number;
-  middle_probability: number;
-  exit_probability: number;
-  recommended_version: boolean;
-  measured: boolean;
+  unverified_host_names?: string[];
+  last_restarted?: string;
+  bandwidth_rate?: number;
+  bandwidth_burst?: number;
+  observed_bandwidth?: number;
+  advertised_bandwidth?: number;
+  exit_policy?: string[];
+  contact?: string;
+  platform?: string;
+  version?: string;
+  effective_family?: string[];
+  family_cert?: string;
+  consensus_weight_fraction?: number;
+  guard_probability?: number;
+  middle_probability?: number;
+  exit_probability?: number;
+  recommended_version?: boolean;
+  measured?: boolean;
 }
 
 export interface DuckDuckGoTorRelaysRelaysItemExitPolicySummary {
-  reject: string[];
+  reject?: string[];
 }
 
 export interface DuckDuckGoTranslation {
@@ -3906,25 +3724,25 @@ export interface DuckDuckGoTvShow {
   rating: DuckDuckGoTvShowRating;
   status: string;
   updated: number;
-  network: DuckDuckGoTvShowNetwork;
+  network: DuckDuckGoTvShowNetwork | null;
+  webChannel: DuckDuckGoTvShowNetwork | null;
   type: string;
   genres: string[];
-  runtime: number;
+  runtime: number | null;
   averageRuntime: number;
-  premiered: string;
+  premiered: string | null;
   ended: string | null;
-  officialSite: string;
+  officialSite: string | null;
   schedule: DuckDuckGoTvShowSchedule;
   weight: number;
-  webChannel: string | null;
-  dvdCountry: string | null;
+  dvdCountry: DuckDuckGoTvShowNetworkCountry | null;
   externals: DuckDuckGoTvShowExternals;
   _embedded: DuckDuckGoTvShowEmbedded;
-  image: DuckDuckGoTvShowImage;
+  image: DuckDuckGoTvShowImage | null;
 }
 
 export interface DuckDuckGoTvShowEmbedded {
-  previousepisode: DuckDuckGoTvShowEmbeddedPreviousepisode;
+  previousepisode?: DuckDuckGoTvShowEmbeddedPreviousepisode;
 }
 
 export interface DuckDuckGoTvShowEmbeddedPreviousepisode {
@@ -3979,7 +3797,7 @@ export interface DuckDuckGoTvShowImage {
 }
 
 export interface DuckDuckGoTvShowLinks {
-  previousepisode: DuckDuckGoTvShowLinksPreviousepisode;
+  previousepisode?: DuckDuckGoTvShowLinksPreviousepisode;
   self: DuckDuckGoTvShowLinksSelf;
   nextepisode?: DuckDuckGoTvShowLinksNextepisode;
 }
@@ -4738,15 +4556,15 @@ export interface DuckDuckGoWhoisWhoisRecordNameServers {
 }
 
 export interface DuckDuckGoWhoisWhoisRecordRegistrant {
-  name: string;
-  country: string;
-  organization: string;
-  street1: string;
-  city: string;
-  state: string;
-  postalCode: string;
-  countryCode: string;
-  telephone: string;
+  name?: string;
+  country?: string;
+  organization?: string;
+  street1?: string;
+  city?: string;
+  state?: string;
+  postalCode?: string;
+  countryCode?: string;
+  telephone?: string;
 }
 
 export interface DuckDuckGoWhoisWhoisRecordRegistryData {
@@ -4780,7 +4598,7 @@ export interface DuckDuckGoWhoisWhoisRecordRegistryDataNameServers {
 }
 
 export interface DuckDuckGoWhoisWhoisRecordRegistryDataRegistrant {
-  email: string;
+  email?: string;
 }
 
 export interface DuckDuckGoWordOfTheDay {
