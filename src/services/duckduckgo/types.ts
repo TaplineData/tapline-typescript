@@ -5127,9 +5127,9 @@ export interface SearchPlacesParams {
   latitude?: number | null;
   /** Longitude; send with `latitude`. */
   longitude?: number | null;
-  /** Corner of a map box as `latitude,longitude`. */
+  /** North-west corner of a map box as `latitude,longitude`. */
   bbox_top_left?: string | null;
-  /** Corner of a map box as `latitude,longitude`. */
+  /** South-east corner of a map box as `latitude,longitude`. */
   bbox_bottom_right?: string | null;
   /** Only places inside the box; needs a box. */
   strict_bbox?: boolean;
