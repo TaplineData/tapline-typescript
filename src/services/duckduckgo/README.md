@@ -129,7 +129,7 @@ while (page.pagination.next_cursor) {
 }
 ```
 
-Send the same query and filters with every page: a cursor is bound to the query it came from, and a cursor from another query answers an uncharged 400 `invalid_cursor`. `pagination.completion` is `exhausted` on the last page.
+Send the same query and filters with every page. A cursor is bound to the query it came from, and one sent with another query answers an uncharged 400 `invalid_cursor`. `pagination.completion` is `exhausted` on the last page.
 
 Web search takes `-term` to exclude a word. DuckDuckGo answers quoted phrases and operators such as `site:`, `intitle:` and `filetype:` with a challenge, so the API refuses them with an uncharged 422 before calling DuckDuckGo.
 
@@ -190,7 +190,7 @@ console.log(quote.companyName, quote.latestPrice, quote.changePercent);
 ```
 
 - `getWeather` takes a `place` or a `latitude` and `longitude`, not both. The forecast comes from Apple WeatherKit in metric units (`currentWeather.metadata.units` is `m`). A place DuckDuckGo geocodes to somewhere unrelated answers 404; send coordinates instead.
-- `convertCurrency`: `to[].mid` is the converted amount, not the rate. `convertCrypto`: `quotes[].price` is the price of the whole `amount`.
+- On `convertCurrency`, `to[].mid` is the converted amount, not the rate. On `convertCrypto`, `quotes[].price` is the price of the whole `amount`.
 - `getPronunciationAudio` links expire after about an hour.
 - `listBangs` returns the full !bang list, which DuckDuckGo refreshes daily.
 - Sports leagues are `nfl`, `nba`, `mlb`, `nhl`, `ncaafb`, `ncaamb`, `epl`, `la_liga`, `serie_a`, `bundesliga`, `ligue_1`, `mls` and `world_cup`. `listSportsMatches` covers `tennis`, `cricket` and `rugby`, and `listSportsRaces` covers `f1` and `nascar`. `world_cup` games answer 404 outside the tournament.
@@ -204,6 +204,6 @@ console.log(quote.companyName, quote.latestPrice, quote.changePercent);
 
 ## Handle errors and check costs
 
-Failed calls raise the errors described in the [package guide](../../../README.md#handle-errors). Validation errors are not charged: a malformed input, a refused operator or filter combination, or a cursor this API did not issue. A lookup with no answer (an unknown word, symbol, package or flight) answers 404 `not_found` and is charged. A link preview of an unreachable URL (`getLinkPreview`) or a translation DuckDuckGo rejects (`translate`) answers 400 `invalid_request` and is charged. A lookup DuckDuckGo has retired answers 410 `endpoint_retired` and upstream failures answer 503; neither is charged.
+Failed calls raise the errors described in the [package guide](../../../README.md#handle-errors). Validation errors are not charged. They cover malformed inputs, refused operators and filter combinations, and cursors this API did not issue. A lookup with no answer (an unknown word, symbol, package or flight) answers 404 `not_found` and is charged. A link preview of an unreachable URL (`getLinkPreview`) or a translation DuckDuckGo rejects (`translate`) answers 400 `invalid_request` and is charged. A lookup DuckDuckGo has retired answers 410 `endpoint_retired` and upstream failures answer 503; neither is charged.
 
 The [DuckDuckGo API reference](https://tapline.sh/docs?utm_source=typescript_client&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=duckduckgo_readme#/duckduckgo) lists the inputs, response fields, and credit cost for each method.
