@@ -16,11 +16,12 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURES = join(process.env.GENERATE_CLIENT_FIXTURES ?? join(HERE, '..', '..', 'fixtures'), 'facebook');
 const SCHEMAS = JSON.parse(readFileSync(join(HERE, '..', '..', 'spec', 'facebook', 'schemas.json'), 'utf8'));
 
-interface Input {
+export interface Input {
   params?: Record<string, unknown>;
   body?: unknown;
   expect?: { status: number; code: string | null };
   derived?: Record<string, { $from: string; path: string }>;
+  relative?: Record<string, number>;
 }
 
 interface Method {
@@ -91,9 +92,12 @@ function readCaptured(stem: string): Input {
   return JSON.parse(readFileSync(join(FIXTURES, `${stem}.request.json`), 'utf8')) as Input;
 }
 
-/** Inputs taken from another case (a token, a cursor) come from calling that case now, not from the capture. */
-async function resolveDerived(client: TaplineClient, input: Input): Promise<Input> {
+/** Inputs taken from another case (a token, a cursor) come from calling that case now, and dates kept relative to today from today, not from the capture. */
+export async function resolveDerived(client: TaplineClient, input: Input): Promise<Input> {
   const params = { ...input.params };
+  for (const [name, days] of Object.entries(input.relative ?? {})) {
+    params[name] = new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+  }
   for (const [name, source] of Object.entries(input.derived ?? {})) {
     const producer = METHODS[source.$from.split('.', 1)[0]!]!;
     const produced = await producer.call(client, await resolveDerived(client, readCaptured(source.$from)));
