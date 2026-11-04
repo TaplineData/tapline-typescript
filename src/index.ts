@@ -28,6 +28,7 @@ export { FacebookAdLibraryClient } from './services/facebook_ad_library/client.j
 export { FacebookMarketplaceClient } from './services/facebook_marketplace/client.js';
 export { GoogleMapsClient } from './services/google_maps/client.js';
 export { AccountClient } from './services/account/client.js';
+export { DuckduckgoClient } from './services/duckduckgo/client.js';
 export * as airbnb from './services/airbnb/index.js';
 export * as youtube from './services/youtube/index.js';
 export * as gmgn from './services/gmgn/index.js';
@@ -52,3 +53,4 @@ export * as facebookAdLibrary from './services/facebook_ad_library/index.js';
 export * as facebookMarketplace from './services/facebook_marketplace/index.js';
 export * as googleMaps from './services/google_maps/index.js';
 export * as account from './services/account/index.js';
+export * as duckduckgo from './services/duckduckgo/index.js';

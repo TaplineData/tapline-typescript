@@ -1,6 +1,6 @@
 # @tapline/client
 
-Use `@tapline/client` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pumpfun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, and Google Maps in TypeScript or JavaScript.
+Use `@tapline/client` to collect live data from YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Pinterest v2, Instagram, Pumpfun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps, and DuckDuckGo in TypeScript or JavaScript.
 
 ## What you can do
 
@@ -28,6 +28,7 @@ Use `@tapline/client` to collect live data from YouTube, Airbnb, GMGN, GeckoTerm
 | Facebook Marketplace | Find Marketplace locations, search and browse listings around a point, read a listing with its seller, photos and videos, and map rentals | [Facebook Marketplace guide](https://github.com/TaplineData/tapline-typescript/blob/main/src/services/facebook_marketplace/README.md) |
 | Facebook | Turn facebook.com URLs into ids, read pages and profiles, posts, photos, videos, reels and comments, search videos and events, and read public groups | [Facebook guide](https://github.com/TaplineData/tapline-typescript/blob/main/src/services/facebook/README.md) |
 | Google Maps | Search places, read a place with its reviews, photos, owner posts and popular times, get directions and search suggestions, find the address at a point, and read contributors, shared lists, Street View panoramas, area traffic and weather | [Google Maps guide](https://github.com/TaplineData/tapline-typescript/blob/main/src/services/google_maps/README.md) |
+| DuckDuckGo | Search the web, images, videos, news, shopping and places, get instant and AI answers, and look up weather, currency and crypto rates, stocks, words, sports, flights and developer packages | [DuckDuckGo guide](https://github.com/TaplineData/tapline-typescript/blob/main/src/services/duckduckgo/README.md) |
 
 One API key and credit balance work across every service above.
 
@@ -206,6 +207,7 @@ Use the [Tapline API reference](https://tapline.sh/docs?utm_source=typescript_cl
 - [Facebook Marketplace](https://github.com/TaplineData/tapline-typescript/blob/main/src/services/facebook_marketplace/README.md)
 - [Facebook](https://github.com/TaplineData/tapline-typescript/blob/main/src/services/facebook/README.md)
 - [Google Maps](https://github.com/TaplineData/tapline-typescript/blob/main/src/services/google_maps/README.md)
+- [DuckDuckGo](https://github.com/TaplineData/tapline-typescript/blob/main/src/services/duckduckgo/README.md)
 
 ## License
 
