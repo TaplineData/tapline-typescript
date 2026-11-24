@@ -2553,6 +2553,7 @@ export interface BraveSearchWebPageRichResultsItem {
   timezones: BraveSearchWebPageRichResultsItemTimezones | null;
   colorpicker: BraveSearchWebPageRichResultsItemColorpicker | null;
   football?: BraveSearchWebPageRichResultsItemFootball;
+  us_midterms?: BraveSearchWebPageRichResultsItemUsMidterms | null;
 }
 
 export interface BraveSearchWebPageRichResultsItemAiAnswer {
@@ -3016,6 +3017,53 @@ export interface BraveSearchWebPageRichResultsItemUnixtimestamp {
 export interface BraveSearchWebPageRichResultsItemUnixtimestampConversion {
   intent_type: string;
   input_ts: number;
+}
+
+export interface BraveSearchWebPageRichResultsItemUsMidterms {
+  source_url: string;
+  updated_at: string | null;
+  races: BraveSearchWebPageRichResultsItemUsMidtermsRace[];
+  mode: string;
+  stale: boolean;
+  source: string;
+  chambers: BraveSearchWebPageRichResultsItemUsMidtermsChamber[];
+  house_calls: Record<string, string>;
+  house_leading: Record<string, string>;
+}
+
+export interface BraveSearchWebPageRichResultsItemUsMidtermsCandidate {
+  name: string;
+  party: string | null;
+  votes: number | null;
+  pct: number | null;
+  winner: boolean;
+  incumbent: boolean;
+}
+
+export interface BraveSearchWebPageRichResultsItemUsMidtermsChamber {
+  total: number;
+  office: string;
+  majority: number;
+  seats_up: number;
+  won: Record<string, number>;
+  not_up: Record<string, number>;
+  uncalled: number;
+  net: Record<string, number>;
+}
+
+export interface BraveSearchWebPageRichResultsItemUsMidtermsRace {
+  id: string;
+  state: string;
+  office: string;
+  district?: number;
+  special: boolean;
+  candidates: BraveSearchWebPageRichResultsItemUsMidtermsCandidate[];
+  pct_reporting: number | null;
+  called: boolean;
+  runoff: boolean;
+  competitive: boolean;
+  polls_close_utc?: string | null;
+  held_by?: string | null;
 }
 
 export interface BraveSearchWebPageRichResultsItemWeather {

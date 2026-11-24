@@ -4368,6 +4368,7 @@ export interface QuoteCallout {
   coinImage: string | null;
   coinMint: string;
   coinName: string | null;
+  images?: CalloutImage[];
   isVerified: boolean;
   marketCap: number | null;
   mediaUrl: string | null;
