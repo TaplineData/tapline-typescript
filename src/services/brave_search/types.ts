@@ -317,7 +317,7 @@ export interface BraveSearchGoggleRules {
   boost: number;
   downrank: number;
   discard: number;
-  default: string | null;
+  default?: string | null;
 }
 
 export interface BraveSearchIcon {
@@ -2563,6 +2563,41 @@ export interface BraveSearchWebPageRichResultsItemAiAnswer {
   trigger: boolean;
   possible: boolean;
   context: BraveSearchUnobservedObject[];
+  cached?: BraveSearchWebPageRichResultsItemAiAnswerCachedItem[];
+}
+
+/** One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `followups` and `enrichments`. */
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItem {
+  title?: string;
+  snippet?: string;
+  text?: string;
+  url?: string;
+  type: string;
+  enrichments?: BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments;
+  followups?: string[];
+  delta?: string;
+  favicon_url?: string;
+}
+
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments {
+  urls: string[];
+  reference_urls: string[];
+  context_urls: string[];
+  entities: BraveSearchUnobservedObject[];
+  raw_response: string;
+  references: BraveSearchUnobservedObject[];
+  qa: BraveSearchUnobservedObject[];
+  context: BraveSearchUnobservedObject[];
+  context_results: BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsContextResultsItem[];
+  images: BraveSearchUnobservedObject[];
+}
+
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsContextResultsItem {
+  title: string;
+  description: string;
+  url: string;
+  hostname: string;
+  favicon_url: string;
 }
 
 export interface BraveSearchWebPageRichResultsItemCalculator {

@@ -381,7 +381,7 @@ export interface CalloutPrediction {
   closedAt: string | null;
   resolvedAt: string | null;
   status: string;
-  combo: null;
+  combo: PredictionCombo | null;
 }
 
 export interface CalloutQuotesParams {
@@ -4236,6 +4236,59 @@ export interface PositionQuote {
 }
 
 export type PositionsPeriod = "daily" | "weekly";
+
+export interface PredictionCombo {
+  legs: PredictionComboLeg[];
+  volume24hUsd: string;
+  volumeUsd: string;
+  markPx: number;
+}
+
+export interface PredictionComboLeg {
+  conditionId: string;
+  positionId: string;
+  outcomeIndex: number;
+  outcome: string;
+  question: string;
+  groupItemTitle: string;
+  sportsMarketType: string;
+  line: number | null;
+  eventSlug: string;
+  eventTitle: string;
+  image: string;
+  result: string;
+  game?: PredictionGame | null;
+  price: number | null;
+}
+
+export interface PredictionGame {
+  status: string;
+  startTime: string;
+  period: string;
+  clock: string;
+  score: PredictionGameScore;
+  home: PredictionGameTeam;
+  away: PredictionGameTeam;
+  league: string | null;
+}
+
+export interface PredictionGameScore {
+  home: number | null;
+  away: number | null;
+  raw: string;
+}
+
+export interface PredictionGameTeam {
+  id: string;
+  name: string;
+  abbreviation: string;
+  league: string;
+  logo: string;
+  color: string;
+  secondaryColor: string | null;
+  tokenId: string;
+  ordering: string;
+}
 
 export type PriceMeasure = "price_usd" | "price_quote" | "price_native" | "market_cap_usd";
 
