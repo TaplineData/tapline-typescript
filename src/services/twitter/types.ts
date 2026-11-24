@@ -383,7 +383,7 @@ export interface TwitterProfileResponse {
   /** Business affiliates count: accounts affiliated with this business account; 0 when X lists none. */
   business_affiliate_count?: number;
   /** Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it. */
-  is_unavailable?: false;
+  is_unavailable: false;
   /** Protected: true when only approved followers see the account's posts. */
   is_protected?: boolean;
   /** Possibly sensitive: X marks the account's media as possibly sensitive. */
@@ -585,7 +585,7 @@ export interface TwitterUser {
   /** Business affiliates count: accounts affiliated with this business account; 0 when X lists none. */
   business_affiliate_count?: number;
   /** Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it. */
-  is_unavailable?: false;
+  is_unavailable: false;
   /** Protected: true when only approved followers see the account's posts. */
   is_protected?: boolean;
   /** Possibly sensitive: X marks the account's media as possibly sensitive. */

@@ -1897,6 +1897,7 @@ export interface NewPair {
   dexscr_boost_ts?: number;
   dexscr_update_link_ts?: number;
   telegram_dup?: number;
+  s_qsafe?: string;
 }
 
 export interface NewPairBaseToken {
@@ -1937,13 +1938,18 @@ export interface NewPairBaseToken {
   social_links: NewPairSocialLinks;
   renounced_mint: number;
   renounced_freeze_account: number;
-  renounced: number;
+  renounced: number | null;
   volume: string;
   burn_status: string;
   burn_ratio?: string;
-  is_honeypot: string;
+  is_honeypot?: string;
   total_buy_tax?: number;
   total_sell_tax?: number;
+  tax_allocation?: Record<string, unknown>;
+  holder_reward_fee_bps?: number;
+  bonus_category?: string[];
+  is_open_source?: number;
+  lockInfo?: unknown | null;
   dexscr_ad: number;
   dexscr_update_link: number;
   cto_flag: number;

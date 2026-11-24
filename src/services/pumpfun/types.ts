@@ -369,6 +369,21 @@ export interface CalloutPerp {
   realizedUsd: number | null;
 }
 
+export interface CalloutPrediction {
+  conditionId: string;
+  tokenId: string;
+  outcome: string;
+  outcomeIndex: number;
+  calloutPx: number;
+  sharesAtCallout: string;
+  costUsdAtCallout: number;
+  finalPx: number | null;
+  closedAt: string | null;
+  resolvedAt: string | null;
+  status: string;
+  combo: null;
+}
+
 export interface CalloutQuotesParams {
   /** Callout UUID. */
   callout_id: string;
@@ -715,7 +730,7 @@ export interface CoinPosition {
   userName: string;
   profileImage: string;
   walletAddress: string;
-  profileWallet?: string;
+  profileWallet?: string | null;
   isVerified: boolean;
   verifiedBadgeVisible?: boolean;
   xUsername: string | null;
@@ -882,7 +897,13 @@ export interface Collectible {
   insuredAsOf: string | null;
   buybackValueUsd: number | null;
   buybackExpiresAt: string | null;
-  listing: null;
+  listing: CollectibleListing | null;
+}
+
+export interface CollectibleListing {
+  priceUsd: number;
+  marketplace: string;
+  listedAt: string;
 }
 
 export interface Competition {
@@ -2543,7 +2564,7 @@ export interface GetUserCalloutsResponseCallout {
   quotedCallout: null;
   chain?: string | null;
   perp?: CalloutPerp | null;
-  prediction?: null;
+  prediction?: CalloutPrediction | null;
   assetClass?: string;
   collectible?: Collectible;
   tailBuyers?: number | null;
@@ -2580,8 +2601,10 @@ export interface GetUserCalloutsResponseCallout {
   v2BoostReasons?: string[];
   pinnedUpdate?: Update | null;
   sponsors?: unknown[];
-  roundPlaces?: unknown[] | null;
+  roundPlaces?: RoundPlaces | null;
   evmChain?: string;
+  images?: CalloutImage[];
+  factCheck?: FactCheck | null;
 }
 
 export interface GetUserCoinCalloutResponse {
@@ -2664,6 +2687,12 @@ export interface GetUserCreatedCoinsResponseCoin {
   is_charity?: boolean;
   tokenized_agent?: boolean;
   is_validated_mint?: boolean;
+  price_usd?: number;
+  fdv_usd?: number;
+  volume_24h_usd?: number;
+  price_change_24h_bps?: number;
+  source?: string;
+  marked_timestamp?: number;
 }
 
 export interface GetUserOverviewResponse {
@@ -2724,6 +2753,8 @@ export interface GetUserPortfolioResponsePosition {
   collectible?: Collectible;
   openedAt?: string;
   tradeCount?: number;
+  chain?: string;
+  perp?: PortfolioPerpPosition;
 }
 
 export interface GetUserPositionsResponse {
@@ -3346,6 +3377,8 @@ export interface ListedCoin {
   cto_profile_image?: string;
   cto_username?: string;
   marked_timestamp?: number;
+  discord?: string;
+  operator_warning?: OperatorWarning | null;
 }
 
 export interface ListedUser {
@@ -3466,7 +3499,7 @@ export interface LiveCoin {
 
 export interface LiveCoinMayhem {
   complete_reason?: string;
-  mode: string;
+  mode?: string;
   state: string;
   pause_reason?: string;
 }
@@ -3662,6 +3695,13 @@ export interface MayhemCoin {
   cto_profile_image?: string;
   is_charity?: boolean;
   marked_timestamp?: number;
+  price_usd?: number;
+  fdv_usd?: number;
+  volume_24h_usd?: number;
+  price_change_24h_bps?: number;
+  source?: string;
+  is_validated_mint?: boolean;
+  exit_liquidity_risk?: boolean;
 }
 
 export interface MayhemCoinTopTradersParams {
@@ -3858,6 +3898,12 @@ export interface NewCalloutsFeedParams {
 export interface OnboardingSuggestionsParams {
   /** Maximum traders to return. */
   limit?: number;
+}
+
+export interface OperatorWarning {
+  severity: string;
+  message: string;
+  updated_at: string;
 }
 
 export type OrderDirection = "asc" | "desc";
@@ -4064,6 +4110,29 @@ export type PortfolioFilter = "OPEN" | "CLOSED" | "ALL";
 
 export type PortfolioPeriod = "1d" | "1w" | "1m" | "all";
 
+export interface PortfolioPerpPosition {
+  side: string;
+  entryPx: number;
+  markPx: number;
+  liquidationPx: number;
+  leverageBps: number;
+  isCross: boolean;
+  marginUsed: number;
+  equity: number;
+  notional: number;
+  fundingSinceOpen: number;
+  fundingAllTime: number;
+  realizedSinceOpen: number | null;
+  roeBps: number;
+  maxLeverage: number;
+  dex: string | null;
+  category: string;
+  stateAsOf: string;
+  openedAt: string;
+  closedAt: string | null;
+  lifecycleId: string;
+}
+
 export type PortfolioSort = "POSITION_SIZE" | "RECENCY" | "PNL";
 
 export interface PortfolioSummaryCache {
@@ -4135,7 +4204,7 @@ export interface PositionCallout {
   quotedCallout: null;
   actingUserId?: null;
   actingUser?: null;
-  prediction?: null;
+  prediction?: CalloutPrediction | null;
   pinnedUpdate?: Update;
   authorIsDev?: boolean;
   evmChain?: string;
@@ -4143,6 +4212,7 @@ export interface PositionCallout {
   mediaWaveform?: number[];
   images?: CalloutImage[];
   factCheck?: FactCheck | null;
+  stickerId?: string;
 }
 
 export interface PositionCoin {
@@ -4156,6 +4226,7 @@ export interface PositionCoin {
   platform?: string | null;
   program?: string | null;
   collectible?: Collectible;
+  imageBackdrop?: string | null;
 }
 
 export interface PositionQuote {
@@ -4234,6 +4305,7 @@ export interface Quote {
   isQuote: boolean;
   prediction?: null;
   authorIsDev?: boolean;
+  images?: CalloutImage[];
 }
 
 export interface QuoteCallout {
@@ -4333,6 +4405,7 @@ export interface Reply {
   prediction?: null;
   authorIsDev?: boolean;
   resolvedAvatarDecoration?: string | null;
+  images?: CalloutImage[];
 }
 
 export type ReplyFilter = "ALL" | "EXCLUDE_AUTHOR" | "AUTHOR_ONLY";
@@ -4390,6 +4463,10 @@ export interface RepostCallout {
   symbol: string;
   marketCap: number | null;
   position: Position;
+  evmChain?: string;
+  images?: CalloutImage[];
+  mediaTranscript?: string;
+  mediaWaveform?: number[];
 }
 
 export interface RepostReposter {
@@ -4556,6 +4633,12 @@ export interface Rewardlegsusd {
 }
 
 export type RollingWindow = "1d" | "1w" | "1m";
+
+export interface RoundPlaces {
+  place4h: number | null;
+  placeReached: number | null;
+  rankedCallers: number;
+}
 
 export interface RoundRanks {
   rank4h: number;
@@ -5174,8 +5257,8 @@ export interface Trade {
   pool: Pool | null;
   trader: Trader | null;
   baseAmount: Baseamount;
-  quoteAmount: Baseamount;
-  quote: TradeQuote;
+  quoteAmount: Baseamount | null;
+  quote: TradeQuote | null;
   priceUsd: string | null;
   priceQuote: string | null;
   quotePriceUsd: string | null;
@@ -5196,6 +5279,8 @@ export type TradeVenue = "all" | "pump";
 
 export interface Trader {
   address: string;
+  userId?: string;
+  username?: string;
 }
 
 export interface Transaction {
@@ -5311,6 +5396,7 @@ export interface TrendingCoin {
   curve?: TrendingCoinCurve;
   is_validated_mint?: boolean;
   marked_timestamp?: number;
+  exit_liquidity_risk?: boolean;
 }
 
 export interface TrendingCoinCurve {
@@ -5350,6 +5436,7 @@ export interface Update {
   repostCount: number;
   viewCount?: number;
   images?: CalloutImage[];
+  stickerId?: string;
 }
 
 export interface User {

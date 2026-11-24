@@ -2535,6 +2535,7 @@ export interface BraveSearchWebPageRichResultsItem {
   subtype: string;
   provider: BraveSearchWebPageRichResultsItemProvider;
   flights: BraveSearchUnobservedObject | null;
+  flightstatus?: BraveSearchUnobservedObject | null;
   definitions: BraveSearchWebPageRichResultsItemDefinitions | null;
   web3: BraveSearchWebPageRichResultsItemWeb3 | null;
   stock: BraveSearchWebPageRichResultsItemStock | null;
@@ -2655,6 +2656,7 @@ export interface BraveSearchWebPageRichResultsItemData {
   coin_id?: string;
   from_language?: string;
   to_language?: string;
+  names_language?: boolean;
   lang?: string;
   answer?: number;
   duration_seconds?: number | null;
@@ -2664,6 +2666,7 @@ export interface BraveSearchWebPageRichResultsItemData {
   word?: string;
   non_altered_word?: string | null;
   type?: string | null;
+  from_query?: boolean;
   phrase?: string;
   is_generic?: boolean;
   subintent?: string;
@@ -3186,6 +3189,7 @@ export interface BraveSearchWebResult {
   software: BraveSearchWebResultSoftware | null;
   content_type: string | null;
   boosted?: boolean;
+  untranslated_src?: string | null;
   organization?: BraveSearchWebResultOrganization;
   /** Rank of the result on the page, from 1. */
   position: number;
@@ -3217,17 +3221,32 @@ export interface BraveSearchWebResultArticlePublisher {
   thumbnail?: BraveSearchImage;
 }
 
+/** A book: title, price, rating, publication date (date), authors and page count; Brave omits each part it does not know. */
 export interface BraveSearchWebResultBook {
   title: string;
-  rating: BraveSearchRating;
+  price?: BraveSearchWebResultBookPrice;
+  rating?: BraveSearchRating;
+  /** Publication date as Brave sends it, such as `1925`. */
+  date?: string | null;
+  date_as_sent?: boolean | number | string | BraveSearchUnobservedObject;
   author: BraveSearchWebResultBookAuthorItem[];
-  pages: number;
+  pages?: number;
 }
 
 export interface BraveSearchWebResultBookAuthorItem {
   name: string;
-  url: string;
+  url?: string;
   type: string;
+}
+
+export interface BraveSearchWebResultBookPrice {
+  price: BraveSearchWebResultBookPricePrice;
+}
+
+export interface BraveSearchWebResultBookPricePrice {
+  amount: number | null;
+  amount_as_sent?: boolean | number | string | BraveSearchUnobservedObject;
+  currency: string;
 }
 
 export interface BraveSearchWebResultCreativeWork {
