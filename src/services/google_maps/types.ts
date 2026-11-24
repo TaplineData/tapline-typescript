@@ -1040,11 +1040,15 @@ export interface GoogleMapsReview {
   edited_at: string | null;
   /** Published ago, such as `2 weeks ago`. */
   relative_date: string | null;
+  /** Month the reviewer visited, ISO 8601 year and month, such as `2026-11`. */
+  visit_date: string | null;
   author: GoogleMapsContributorSummary | null;
   place: GoogleMapsPlaceSummary | null;
   details: GoogleMapsReviewDetail[];
   owner_response: GoogleMapsReviewOwnerResponse | null;
   source: GoogleMapsReviewSource | null;
+  /** Visit date as Google prints it, such as `Visited in November`. */
+  visit_label: string | null;
   photos: GoogleMapsPhoto[];
 }
 
@@ -1066,6 +1070,8 @@ export interface GoogleMapsReviewDetail {
 
 export interface GoogleMapsReviewOwnerResponse {
   text: string | null;
+  /** The reply in the answer's language, when Google translates it. */
+  translated_text: string | null;
   language: string | null;
   report_url: string | null;
   created_at: string | null;

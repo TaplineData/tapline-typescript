@@ -774,11 +774,12 @@ export interface ZillowPropertyPropertyTourOptions {
   tourType: string;
 }
 
-/** The home's full record. `price` is the list price, `zestimate` and `rentZestimate` Zillow's value and rent estimates, `priceHistory` the listing and sale events, `lastSoldPrice` the last sale; `taxHistory`, `propertyTaxRate`, `resoFacts.taxAnnualAmount` and `resoFacts.taxAssessedValue` the taxes; `parcelId` the parcel ID, `county` the county, `neighborhoodRegion` the neighborhood; `hoaFee` the HOA fee, due at the interval `resoFacts.hoaFee` names; `daysOnZillow` the days on the market and `resoFacts.onMarketDate` the listing date; `attributionInfo` the listing agent, broker and MLS ID; `schools` the schools; `nearbyHomes` the nearby homes; `resoFacts` the facts and features, year built included; `thumb` the main photo. */
+/** The home's full record. `price` is the list price, `zestimate` and `rentZestimate` Zillow's value and rent estimates, `priceHistory` the listing and sale events, `lastSoldPrice` the last sale; `taxHistory`, `propertyTaxRate`, `resoFacts.taxAnnualAmount` and `resoFacts.taxAssessedValue` the taxes; `parcelId` the parcel ID, `county` the county, `neighborhoodRegion` the neighborhood; `hoaFee` the HOA fee, due at the interval `resoFacts.hoaFee` names; `daysOnZillow` the days on the market and `resoFacts.onMarketDate` the listing date; `attributionInfo` the listing agent, broker and MLS ID and `listed_by` the agent's and broker's contact card; `schools` the schools; `nearbyHomes` the nearby homes and `comparables` the recent sales Zillow values the home against; `resoFacts` the facts and features, year built included; `home_insights` Zillow's short feature tags; `thumb` the main photo. */
 export interface ZillowPropertyRecords {
   zpid: string;
   parcelId?: string | null;
   description?: string | null;
+  hdpUrl: string | null;
   price?: number | null;
   priceHistory: ZillowPropertyPriceHistory[];
   lastSoldPrice: number | null;
@@ -790,8 +791,12 @@ export interface ZillowPropertyRecords {
   attributionInfo: ZillowRecordsAttributionInfo;
   schools: ZillowSchool[];
   nearbyHomes: ZillowPropertySummary[] | null;
+  comparables: ZillowPropertySummary[] | null;
   resoFacts: ZillowSchoolAssignmentFacts | null;
   parentRegion?: ZillowPropertyParentRegion | null;
+  listed_by: ZillowListedBy[] | null;
+  contingentListingType: string | null;
+  home_insights: string[] | null;
   homeType?: string | null;
   address?: ZillowRecordsAddress;
   streetAddress?: string | null;
@@ -1061,6 +1066,7 @@ export interface ZillowPropertySummary {
   zpid: string;
   palsId?: string;
   providerListingID?: string | null;
+  mlsId: string | null;
   lotId?: string;
   openHouseDescription?: string;
   hdpUrl?: string;
@@ -1069,6 +1075,7 @@ export interface ZillowPropertySummary {
   price?: number | null;
   formattedPrice?: string;
   soldPrice?: string;
+  lastSoldPrice: number | null;
   zestimate?: number | null;
   rentZestimate?: number | null;
   priceChange?: number;

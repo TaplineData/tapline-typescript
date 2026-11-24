@@ -99,7 +99,7 @@ export interface BirdeyeMarket {
   liquidity: number;
   name: string;
   source: string;
-  volume24h: number | null;
+  volume24h?: number | null;
 }
 
 export type BirdeyeMarketSort = "volume_24h" | "liquidity";
@@ -266,6 +266,7 @@ export interface BirdeyePortfolioToken {
   logo_uri?: string;
   value?: string;
   jup_strict?: boolean;
+  birdeye_strict?: boolean;
 }
 
 export type BirdeyeSortOrder = "asc" | "desc";
@@ -300,6 +301,12 @@ export interface BirdeyeTokenHolder {
   lastTradeUnixTime?: string;
   isOnCurve?: boolean;
   meta?: BirdeyeTokenHolderMeta;
+  realizedPnl?: number;
+  realizedPnlPercent?: number;
+  avgSellPrice?: number;
+  volumeSell?: number;
+  volumeSellUSD?: number;
+  txSellCount?: string;
 }
 
 export interface BirdeyeTokenHolderFunding {
@@ -745,6 +752,12 @@ export interface BirdeyeTokenOverview {
   history8hLiquidity?: number;
   liquidityChange8hPercent?: number;
   platformId?: string;
+  history30dPrice?: number;
+  history7dPrice?: number;
+  priceChange30dPercent?: number;
+  priceChange7dPercent?: number;
+  uniqueWalletHistory12h?: number;
+  uniqueWalletHistory6h?: number;
 }
 
 export interface BirdeyeTokenOverviewExtensions {
@@ -1264,6 +1277,7 @@ export interface BirdeyeWalletPortfolioPage {
   wallet: string;
   currency: string;
   total_value: string;
+  token_count: number | null;
   current_timestamp: string;
   items: BirdeyePortfolioToken[];
   pagination: BirdeyeCursorPagination;

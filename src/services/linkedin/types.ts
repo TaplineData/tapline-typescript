@@ -51,6 +51,8 @@ export interface GetProfileParams {
 
 export interface LinkedinCompanyEmployee {
   name: string;
+  /** The member's headline; LinkedIn shows guests it for the first member only. */
+  headline: string | null;
   link: string;
   image: string | null;
 }
@@ -116,6 +118,10 @@ export interface LinkedinCompanyPost {
   authorHeadline: string | null;
   /** Members and pages tagged in the text. */
   mentions: LinkedinPostMention[];
+  /** The hashtags in the text, without the `#`. */
+  hashtags: string[];
+  /** The web links in the text, such as `https://lnkd.in/...`. */
+  links: string[];
   /** The post this one quotes, when it reshares one with its own text. */
   resharedPost: LinkedinResharedPost | null;
   linkPreview: LinkedinPostLinkPreview | null;
@@ -127,6 +133,7 @@ export interface LinkedinCompanyPost {
   images: string[];
   /** The post's native video. */
   video: LinkedinPostVideo | null;
+  document: LinkedinPostDocument | null;
 }
 
 export interface LinkedinCompanyPostsResponse {
@@ -136,6 +143,16 @@ export interface LinkedinCompanyPostsResponse {
   hasNextPage: boolean;
   /** Up to 10 posts, newest first. */
   posts: LinkedinCompanyPost[];
+}
+
+export interface LinkedinCompanyProduct {
+  name: string;
+  description: string | null;
+  /** The product's LinkedIn page. */
+  url: string | null;
+  /** The product's LinkedIn category, such as `Sales Intelligence Software`. */
+  category: string | null;
+  image: string | null;
 }
 
 export interface LinkedinCompanyResponse {
@@ -184,6 +201,8 @@ export interface LinkedinCompanyResponse {
   affiliatedPages: LinkedinRelatedPage[];
   /** The members LinkedIn features as working there. */
   employees: LinkedinCompanyEmployee[];
+  /** The product pages LinkedIn lists for the company. */
+  products: LinkedinCompanyProduct[];
   /** The page's newest posts, up to 10; `/v1/linkedin/company/posts` pages through more. */
   posts: LinkedinCompanyPost[];
   /** The page tabs LinkedIn shows guests, such as `Overview`, `Jobs` and `Life`; most pages show guests none. */
@@ -387,6 +406,10 @@ export interface LinkedinPostResponse {
   authorHeadline: string | null;
   /** Members and pages tagged in the text. */
   mentions: LinkedinPostMention[];
+  /** The hashtags in the text, without the `#`. */
+  hashtags: string[];
+  /** The web links in the text, such as `https://lnkd.in/...`. */
+  links: string[];
   /** The post this one quotes, when it reshares one with its own text. */
   resharedPost: LinkedinResharedPost | null;
   linkPreview: LinkedinPostLinkPreview | null;
@@ -427,6 +450,10 @@ export interface LinkedinProfileActivity {
   author: LinkedinPostAuthor;
   /** Members and pages tagged in the text. */
   mentions: LinkedinPostMention[];
+  /** The hashtags in the text, without the `#`. */
+  hashtags: string[];
+  /** The web links in the text, such as `https://lnkd.in/...`. */
+  links: string[];
   /** The post this one quotes, when it reshares one with its own text. */
   resharedPost: LinkedinResharedPost | null;
   linkPreview: LinkedinPostLinkPreview | null;
@@ -457,6 +484,8 @@ export interface LinkedinProfileCertification {
   url: string | null;
   /** The issue date as LinkedIn prints it, such as `May 2021`. */
   date: string | null;
+  /** The expiry date as LinkedIn prints it, such as `Sep 2027`. */
+  expiryDate: string | null;
   issuer: string | null;
 }
 
@@ -529,7 +558,7 @@ export interface LinkedinProfileResponse {
   firstName: string | null;
   /** The rest of `name` after `firstName`. */
   lastName: string | null;
-  /** The profile photo URL. */
+  /** The profile photo URL; null when the member hides the photo from guests. */
   image: string | null;
   location: string | null;
   /** The follower count. */

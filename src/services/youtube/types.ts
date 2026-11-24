@@ -37,6 +37,8 @@ export interface ChannelResponse {
   tags: string[];
   /** Country the channel lists on its About panel, in English. */
   country: string | null;
+  /** Whether the channel lists a business contact email. YouTube shows the address only to signed-in viewers. Null on the yt-dlp fallback. */
+  has_business_email: boolean | null;
   /** URL of the channel's profile picture, largest size. */
   thumbnail: string | null;
   /** The channel's profile picture in each size. */
@@ -88,6 +90,8 @@ export interface ChannelVideoItem {
 
 export interface ChannelVideosResponse {
   channel_id: string;
+  /** Audience: the channel's subscribers, rounded as YouTube shows them. Null when the channel hides its subscriber count. */
+  channel_follower_count: number | null;
   returned_count: number;
   videos: ChannelVideoItem[];
   pagination: CursorPagination;
@@ -126,6 +130,8 @@ export interface CommentThread {
 
 export interface CommentsResponse {
   video_id: string;
+  /** Comments on the video, replies included, as its comments header counts them. Null when the header shows no count. */
+  total_count: number | null;
   returned_count: number;
   threads: CommentThread[];
   pagination: CursorPagination;
@@ -399,12 +405,16 @@ export interface SearchResultItem {
   channel: string | null;
   /** ID of the channel. */
   channel_id: string | null;
+  /** Author username: the channel's @handle. Null when the result does not show it. */
+  channel_handle: string | null;
   /** URL of the channel. */
   channel_url: string | null;
   /** URL of the result's thumbnail, smallest size. */
   thumbnail: string | null;
   /** The result's thumbnail in each size. */
   thumbnails: ThumbnailItem[] | null;
+  /** Author picture: URL of the channel's profile picture. Null when the result does not show it. */
+  channel_thumbnail: string | null;
   /** Snippet of the description that YouTube shows in search. */
   description: string | null;
   /** Live state: is_live, is_upcoming or was_live. Null on a regular upload. */
@@ -421,20 +431,51 @@ export type SearchType = "video" | "channel" | "playlist" | "movie";
 
 export type SubtitleFormat = "srt" | "vtt" | "json3" | "ttml" | "txt";
 
+export interface SubtitleLanguages {
+  /** Language codes of the uploader's subtitle tracks. */
+  manual: string[];
+  /** Language codes of YouTube's auto-generated tracks. */
+  auto: string[];
+}
+
 export interface SubtitleMetadata {
+  /** The video ID. */
   video_id: string;
+  /** The video's title. */
   title: string | null;
+  /** The video's full description text. */
+  description: string | null;
+  /** Views of the video. */
+  view_count: number | null;
+  /** Keywords the uploader set on the video. Null when it has none. */
+  tags: string[] | null;
+  /** Name of the channel. */
   channel: string | null;
+  /** ID of the channel. */
   channel_id: string | null;
+  /** Video length in seconds. */
   duration: number | null;
+  /** Chapters the uploader listed in the description, with start and end times in seconds. Null when it lists none. */
+  chapters: ChapterItem[] | null;
+  /** URL of the video's thumbnail, largest size. */
+  thumbnail: string | null;
+  /** The video's thumbnail in each size. */
+  thumbnails: ThumbnailItem[] | null;
 }
 
 export interface SubtitleResponse {
+  /** The subtitles in the requested format. srt and vtt give each timed line with its start and end time; json3 gives events with tStartMs and dDurationMs; txt gives the text only. */
   transcript: string | Json3Transcript;
+  /** Language code of the track served. */
   language: string;
+  /** ID of the track served, as /subtitles/tracks lists it. */
   track_id: string;
+  /** Whether YouTube generated the track served. */
   is_auto_generated: boolean;
+  /** The video the subtitles belong to. */
   metadata: SubtitleMetadata;
+  /** Every subtitle language the video has, by track kind. */
+  available_languages: SubtitleLanguages;
 }
 
 export type SubtitleSource = "any" | "manual" | "auto";

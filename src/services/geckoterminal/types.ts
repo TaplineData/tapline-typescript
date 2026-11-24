@@ -609,6 +609,7 @@ export interface PoolAttributesHistoricalDataEntry {
   buyers_count: number;
   price_in_usd: string | null;
   sellers_count: number;
+  traders_count?: number;
   volume_in_usd: string;
   buy_volume_in_usd?: string;
   sell_volume_in_usd?: string;
@@ -739,6 +740,7 @@ export interface PoolMetricAttributesHistoricalDataEntryEntry {
   buyers_count: number;
   price_in_usd: string | null;
   sellers_count: number;
+  traders_count?: number;
   volume_in_usd: string;
   buy_swaps_count: number;
   sell_swaps_count: number;
@@ -922,11 +924,14 @@ export interface RangeFilter {
 }
 
 export interface RelatedPoolAttributes {
+  name?: string;
   address: string;
   pool_fee: string | null;
   token_id: string;
   liquidity: string;
   volume_in_usd_24h: string;
+  price_in_usd_24h?: number | null;
+  price_percent_change_24h?: string | null;
 }
 
 export interface RelatedPoolRelationships {
@@ -1274,6 +1279,7 @@ export interface TokenAttributes {
   circulating_supply?: number;
   supports_bubblemaps?: boolean;
   supports_bubblemaps_v2?: boolean;
+  insightx_bubblemaps_chain_id?: string | null;
   banner_image_url?: string;
   cto?: string | null;
   top_traders_enabled?: boolean;

@@ -212,6 +212,8 @@ export interface DevCreatedToken {
   token_ath_mc: string;
   coin_creator_fee: number;
   coin_creator_fee_token_address: string;
+  coin_creator_fee_claimable?: number;
+  coin_creator_fee_token_symbol?: string;
   total_fee: string;
 }
 
@@ -936,6 +938,7 @@ export interface GetTokenCommunityMessagesData {
   has_more: boolean;
   top_message?: TokenCommunityMessage;
   declaration_level: string;
+  sort?: string;
 }
 
 export interface GetTokenCommunityMessagesResponse {
@@ -1264,6 +1267,11 @@ export interface GetTokenWalletTagsStatData {
   top_wallets: number;
   following_wallets: number;
   bundler_wallets: number;
+  axiom_wallets?: number;
+  fomo_wallets?: number;
+  gmgn_wallets?: number;
+  pumpfun_wallets?: number;
+  dex_bot_wallets?: number;
 }
 
 export interface GetTokenWalletTagsStatResponse {
@@ -1589,6 +1597,7 @@ export interface LaunchpadTaxTip {
 export interface LaunchpadTaxTipsConfigs {
   tips: LaunchpadTaxTip[];
   icons: unknown[];
+  iconLabels?: Record<string, Record<string, string>>;
 }
 
 export interface LiquidityHistory {
@@ -1933,6 +1942,8 @@ export interface NewPairBaseToken {
   burn_status: string;
   burn_ratio?: string;
   is_honeypot: string;
+  total_buy_tax?: number;
+  total_sell_tax?: number;
   dexscr_ad: number;
   dexscr_update_link: number;
   cto_flag: number;
@@ -1996,6 +2007,7 @@ export interface PoolFeeInfo {
   meteora_virtual_curve_fee_config: unknown | null;
   meteora_damm_v2_base_fee_config: unknown | null;
   fee_params: unknown | null;
+  creator_fee_bps?: number;
 }
 
 export interface PoolFeeInfoParams {
@@ -2319,6 +2331,10 @@ export interface TagCounts {
   bluechip_owner_count: number;
   bundler_count: number;
   sniper_count: number;
+  fomo_count?: number;
+  gmgn_count?: number;
+  pumpfun_count?: number;
+  axiom_count?: number;
 }
 
 export type TimeWindow = "1h" | "24h";
@@ -2411,6 +2427,8 @@ export interface TokenCommunityMessage {
   history_sold_fee?: string;
   history_transfer_out_fee?: string;
   display_content?: string;
+  caller_follower_count?: number;
+  call_mc?: string;
 }
 
 export interface TokenCommunityMessagesParams {
@@ -2459,6 +2477,7 @@ export interface TokenFeePool {
   meteora_virtual_curve_fee_config: unknown | null;
   meteora_damm_v2_base_fee_config: unknown | null;
   fee_params: string[] | null;
+  creator_fee_bps?: number;
 }
 
 export interface TokenFeeSecurity {
@@ -2990,6 +3009,14 @@ export interface TopCaller {
   profile_image_url?: string;
   username?: string;
   profile_username?: string;
+  clan?: TopCallerClan | null;
+}
+
+export interface TopCallerClan {
+  clan_id: string;
+  name: string;
+  avatar_url: string;
+  is_captain: boolean;
 }
 
 export interface TopCallerToken {
@@ -3116,6 +3143,8 @@ export interface TrendingToken {
   pcp1m: number;
   pcp5m: number;
   pcp1h: number;
+  pcp6h?: number;
+  pcp24h?: number;
   v: number;
   lq: number;
   mc: number;
@@ -3199,6 +3228,22 @@ export interface TrendingToken {
   s_or?: number;
   lkp?: number;
   s_qsafe?: string;
+  s_tbt?: number;
+  s_tst?: number;
+  s_tal?: TrendingTokenDividend;
+  bc?: string[];
+  hrf_bps?: number;
+}
+
+export interface TrendingTokenDividend {
+  dividend: number;
+  dividend_tokens: TrendingTokenDividendToken[];
+}
+
+export interface TrendingTokenDividendToken {
+  address: string;
+  share: number;
+  distribution_type: string;
 }
 
 export interface TrendingTokensRequest {
@@ -3211,6 +3256,7 @@ export interface TwitchKolChannel {
 }
 
 export interface WalletActivityEvent {
+  id?: string;
   wallet: string;
   chain: string;
   tx_hash: string;
@@ -3346,6 +3392,7 @@ export interface WalletTagRank {
   top_renamed?: number;
   wash_trader?: number;
   arbitrager?: number | null;
+  fomo?: number | null;
 }
 
 export interface WalletTagsStatParams {

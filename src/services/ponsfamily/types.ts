@@ -83,6 +83,18 @@ export interface AnalyticsStock {
   coins?: number | null;
 }
 
+export interface AnalyticsTraderCount {
+  timestamp?: number | null;
+  traders?: number | null;
+}
+
+export interface AnalyticsTraders {
+  windows?: Record<string, number> | null;
+  through?: number | null;
+  days?: AnalyticsTraderCount[] | null;
+  hours?: AnalyticsTraderCount[] | null;
+}
+
 export interface AnalyticsVersionEarnings {
   protocolUsd?: number | null;
   creatorUsd?: number | null;
@@ -324,6 +336,7 @@ export interface GetAnalyticsResponse {
   leaders?: AnalyticsLeaders | null;
   milestones?: AnalyticsMilestone[] | null;
   allPools?: boolean | null;
+  traders?: AnalyticsTraders | null;
 }
 
 export interface GetCreatorHoldingsResponse {
@@ -429,6 +442,8 @@ export interface GetMarketBurnedParams {
 export interface GetMarketBurnedResponse {
   token?: string | null;
   burnedWei?: string | null;
+  supplyWei?: string | null;
+  circulatingWei?: string | null;
 }
 
 export interface GetMarketChartParams {
@@ -478,10 +493,15 @@ export interface GetMarketParams {
 export interface GetMarketResponse {
   token?: string | null;
   pool?: string | null;
+  name?: string | null;
+  symbol?: string | null;
   priceEth?: number | null;
   priceUsd?: number | null;
   marketCapUsd?: number | null;
   volume24hUsd?: number | null;
+  realMcapUsd?: number | null;
+  tradeCount?: number | null;
+  lastTradeAt?: string | null;
 }
 
 export interface GetMarketTipParams {
@@ -589,6 +609,7 @@ export interface GetV2DistributorParams {
 export interface GetV2DistributorResponse {
   state?: string | null;
   distributor?: string | null;
+  distributorFactory?: string | null;
   unallocatedQuote?: string | null;
   unallocatedCoin?: string | null;
   epochCount?: number | null;
@@ -654,6 +675,8 @@ export interface GetWalletPositionsResponse {
 
 export interface Graduation {
   token?: string | null;
+  name?: string | null;
+  symbol?: string | null;
   graduatedAt?: string | null;
 }
 
@@ -663,6 +686,7 @@ export interface Launch {
   token?: string | null;
   deployer?: string | null;
   pool?: string | null;
+  curve?: string | null;
   pairToken?: string | null;
   blockNumber?: number | null;
   launchedAt?: string | null;
@@ -670,22 +694,52 @@ export interface Launch {
   symbol?: string | null;
   logo?: string | null;
   description?: string | null;
+  socials?: LaunchSocials | null;
   priceUsd?: number | null;
+  priceQuote?: number | null;
   marketCapUsd?: number | null;
+  marketCapQuote?: number | null;
   volume24hUsd?: number | null;
+  raisedUsd?: number | null;
+  tradeCount?: number | null;
+  totalSupply?: number | null;
+  circulatingSupply?: number | null;
   graduated?: boolean | null;
   graduatedAt?: string | null;
+  lastTradeAt?: string | null;
   graduationProgressPct?: number | null;
   pairedPrincipalEth?: number | null;
   graduationThresholdEth?: number | null;
   realMcapUsd?: number | null;
   burnedPct?: number | null;
+  creatorTaxBps?: number | null;
+  buybackEnabled?: boolean | null;
+  buybackLockedPct?: number | null;
+  fees?: LaunchFees | null;
   quoteAsset?: QuoteAsset | null;
+}
+
+export interface LaunchFees {
+  recipient?: string | null;
+  creatorRecipient?: string | null;
+  distributor?: string | null;
+  payouts?: number | null;
+  distributedQuote?: number | null;
+  distributedTokens?: number | null;
+  lastPayoutAt?: string | null;
 }
 
 export interface LaunchPage {
   items?: Launch[] | null;
   nextCursor?: string | null;
+}
+
+export interface LaunchSocials {
+  twitter?: string | null;
+  telegram?: string | null;
+  website?: string | null;
+  discord?: string | null;
+  farcaster?: string | null;
 }
 
 export type LaunchSort = "recentBuys" | "newest" | "oldest" | "marketCap" | "volume";
@@ -761,7 +815,9 @@ export interface LiveMarket {
   pool?: string | null;
   priceUsd?: number | null;
   marketCapUsd?: number | null;
+  tradeCount?: number | null;
   graduated?: boolean | null;
+  lastTradeAt?: string | null;
   graduationProgressPct?: number | null;
   pairedPrincipalEth?: number | null;
   graduationThresholdEth?: number | null;
@@ -769,6 +825,9 @@ export interface LiveMarket {
 
 export interface MarketChartPoint {
   t?: number | null;
+  openEth?: number | null;
+  highEth?: number | null;
+  lowEth?: number | null;
   priceEth?: number | null;
   volumeEth?: number | null;
   tradeCount?: number | null;
@@ -778,15 +837,19 @@ export interface MarketHolder {
   address?: string | null;
   balance?: string | null;
   percentage?: number | null;
+  label?: string | null;
 }
 
 export interface MarketTrade {
+  id?: string | null;
   side?: string | null;
   timestamp?: number | null;
   transactionHash?: string | null;
   recipient?: string | null;
   tokenAmount?: number | null;
   ethAmount?: number | null;
+  priceEth?: number | null;
+  venue?: string | null;
 }
 
 export interface MigrationSchedule {
@@ -870,6 +933,9 @@ export interface TokenSocials {
 
 export interface V2ChartPoint {
   t?: number | null;
+  open?: number | null;
+  high?: number | null;
+  low?: number | null;
   price?: number | null;
   volumeQuote?: number | null;
   tradeCount?: number | null;
@@ -879,6 +945,7 @@ export interface V2Holder {
   address?: string | null;
   balance?: string | null;
   percentage?: number | null;
+  label?: string | null;
 }
 
 export interface V2Trade {
@@ -887,6 +954,7 @@ export interface V2Trade {
   side?: string | null;
   tokenAmount?: number | null;
   quoteAmount?: number | null;
+  price?: number | null;
   account?: string | null;
   transactionHash?: string | null;
   timestamp?: number | null;

@@ -411,7 +411,7 @@ export interface BraveSearchNewsPage {
   pagination: BraveSearchCursorPagination;
 }
 
-/** One news article: title, snippet (description), link, publisher (source, site), how long ago it was published (age_label) and its thumbnail image. */
+/** One news article: title, snippet (description), link, publisher (source, site), publish date (published_at, age_label) and its thumbnail image. */
 export interface BraveSearchNewsResult {
   /** Headline. */
   title: string;
@@ -421,6 +421,8 @@ export interface BraveSearchNewsResult {
   /** Article URL. */
   url: string;
   is_live: boolean;
+  /** Publish date, ISO 8601 UTC, read from age_label at fetch time: `3 hours ago` gives that time to the minute, `October 21, 2026` gives midnight UTC that day. */
+  published_at: string | null;
   /** Publish date as Brave prints it, such as `1 day ago`. */
   age_label: string | null;
   /** Site the article is on: hostname and favicon. */
@@ -429,7 +431,7 @@ export interface BraveSearchNewsResult {
   source: BraveSearchSource | null;
   /** Rank of the result on the page, from 1. */
   position?: number;
-  /** Article image (thumbnail). */
+  /** Article image (thumbnail): the source image (url) and Brave's copy (proxied_url). */
   thumbnail: BraveSearchImage | null;
 }
 
@@ -1893,7 +1895,7 @@ export interface BraveSearchStandingsGroup {
   stage?: string;
 }
 
-/** One autocomplete suggestion: the completed query (text) and its type (query or entity); an entity also has a name, description, category and image. */
+/** One autocomplete suggestion: the completed query (text), its type (query or entity) and its relevance rank (position); an entity also has a name, description, category and image. */
 export interface BraveSearchSuggestion {
   /** Entity name. */
   name?: string;
@@ -1906,6 +1908,8 @@ export interface BraveSearchSuggestion {
   /** Type: `query` or `entity`. */
   type: string;
   is_logo?: boolean;
+  /** Relevance rank in Brave's list, from 1: the most relevant suggestion is 1. */
+  position: number;
   /** Entity image. */
   image_url?: string;
 }

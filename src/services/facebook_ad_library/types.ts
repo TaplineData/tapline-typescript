@@ -84,6 +84,8 @@ export interface FacebookAdCreative {
   link_url: string | null;
   extra_links: string[];
   branded_content: FacebookPage | null;
+  /** The creator's page or Instagram account a partnership ad runs as; null when the ad runs as the advertiser. */
+  creator_page: FacebookPage | null;
   /** Display format, such as `IMAGE`, `VIDEO` or `DCO`. */
   display_format: FacebookCode;
   /** Call to action type and text, such as `LEARN_MORE` / `Learn more`. */
@@ -213,13 +215,13 @@ export interface FacebookAdSearchPage {
 
 /** The ad's copy: headline (title), ad text (body), link caption and link description. */
 export interface FacebookAdText {
-  /** Ad title (headline). */
+  /** Ad title (headline); the first card's when the ad has only a `{{product.name}}` placeholder or none. */
   title: string | null;
-  /** Ad text (body copy). */
+  /** Ad text (body copy); the first card's when the ad has only a placeholder or none. */
   body: string | null;
   /** Link caption, such as the site's domain. */
   caption: string | null;
-  /** Link description under the headline. */
+  /** Link description under the headline; the first card's when the ad has only a placeholder or none. */
   link_description: string | null;
   extra_texts: string[];
 }
@@ -227,6 +229,8 @@ export interface FacebookAdText {
 export interface FacebookAdTransparency {
   ad_archive_id: string;
   status: FacebookAdTransparencyStatus;
+  /** Advertiser: the page that runs the ad, with its entity type. */
+  advertiser: FacebookAdTransparencyAdvertiser | null;
   payer_beneficiary: FacebookPayerBeneficiary[];
   targets_eu: boolean | null;
   eu: FacebookRegionTransparency | null;
@@ -236,6 +240,19 @@ export interface FacebookAdTransparency {
   financial_services: FacebookFinancialServicesDisclosure[];
   verified_voice_types: FacebookCode[];
   violation_types: string[];
+}
+
+/** The page that runs the ad: its about text, political spend, profile-page flag and cover photo. */
+export interface FacebookAdTransparencyAdvertiser {
+  spend: FacebookAdvertiserSpend;
+  is_restricted: boolean | null;
+  page: FacebookPage;
+  /** The page's about text. */
+  about: string | null;
+  /** Whether the page is shown as a profile. */
+  is_profile_page: boolean | null;
+  is_delegate_page_with_linked_primary_profile: boolean | null;
+  cover_photo_url: string | null;
 }
 
 export interface FacebookAdTransparencyStatus {

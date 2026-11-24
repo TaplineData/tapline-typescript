@@ -246,31 +246,50 @@ export interface TikTokCollectionVideosResponse {
   has_more: boolean;
 }
 
+/** A comment on a video: its text, language, link, likes, reply count, status, posting time, commenter (`user`), mentions, first replies, labels and images. */
 export interface TikTokComment {
+  /** Comment ID. */
   cid: string | null;
+  /** Video ID: the video the comment is on. */
   aweme_id?: string;
   reply_id?: string;
   reply_to_reply_id?: string;
   thread_id?: string;
   reply_to_user_id?: string;
   reply_to_unique_id?: string;
+  /** Text: the comment. */
   text?: string;
+  /** Language of the comment text. */
   comment_language?: string;
+  /** Comment link: TikTok's share link. */
   share_url?: string;
+  /** Likes: how many likes the comment has. */
   digg_count?: number | string;
+  /** Replies count: replies to the comment. */
   reply_comment_total?: number | string;
+  /** Status: TikTok's comment status code. */
   status?: number | string;
   can_download_images?: boolean;
+  /** Posted at, in Unix seconds. */
   create_time?: number | string;
+  /** Commenter: the account that wrote the comment, with its handle, name, IDs, avatar and profile link. */
   user?: TikTokUser;
   sticker?: TikTokCommentSticker;
+  /** Mentions and emoji in the text, with their positions. Type 0 is a mentioned account (`user_id`, `sec_uid`). */
   text_entities: TikTokTextEntity[];
+  /** Replies: the first replies TikTok shows under the comment. */
   replies: TikTokComment[] | null;
   is_author_pinned?: boolean;
+  /** Liked by the creator: the video's creator liked it. */
   is_author_digged?: boolean;
   is_translatable?: boolean;
   thread_has_more?: boolean;
   reply_to_nickname?: string;
+  /** By the creator: the video's creator wrote the comment. Null when TikTok sends no labels. */
+  is_by_video_author: boolean | null;
+  /** Labels: the tags TikTok shows on the comment, such as `Creator` and `Liked by creator`. Null when TikTok sends none. */
+  labels: TikTokCommentLabel[] | null;
+  /** Images: the pictures posted in the comment. */
   images: TikTokCommentImage[] | null;
 }
 
@@ -280,10 +299,21 @@ export interface TikTokCommentImage {
   thumbnail?: TikTokMediaResource;
 }
 
+export interface TikTokCommentLabel {
+  /** The label TikTok shows, for example `Creator` or `Liked by creator`. */
+  text: string | null;
+  /** TikTok's label code: 1 marks the video's creator and 20 a comment the creator liked. */
+  type: number | string | null;
+}
+
 export interface TikTokCommentRepliesResponse {
+  /** The comments on this page, each with its commenter (`user`). */
   comments: TikTokComment[];
+  /** Total comments on the video. */
   total?: number | string;
+  /** Send as `cursor` for the next page. Null on the last page. */
   cursor: number | string | null;
+  /** Another page exists. */
   has_more: boolean;
 }
 
@@ -295,9 +325,13 @@ export interface TikTokCommentSticker {
 }
 
 export interface TikTokCommentsResponse {
+  /** The comments on this page, each with its commenter (`user`). */
   comments: TikTokComment[];
+  /** Total comments on the video. */
   total?: number | string;
+  /** Send as `cursor` for the next page. Null on the last page. */
   cursor: number | string | null;
+  /** Another page exists. */
   has_more: boolean;
 }
 
@@ -718,6 +752,8 @@ export interface TikTokUser {
   language?: string;
   /** Website: the link in the bio. */
   bio_url?: string;
+  /** Profile link: the account's TikTok page. Comment answers only. */
+  profile_url?: string | null;
   /** Followers: how many accounts follow this one. */
   follower_count?: number | string;
   /** Following: how many accounts this one follows. */
@@ -775,6 +811,8 @@ export interface TikTokUser {
   is_filtering_all_comments?: boolean;
   is_ftc_account?: boolean;
   is_virtual_ad_account?: boolean;
+  /** TikTok's predicted age-group code for the account, as TikTok sends it; TikTok publishes no key for the codes. Comment answers only. */
+  predicted_age_group?: string | null;
   signature_emails?: string[];
   avatar_thumb?: TikTokMediaResource;
   avatar_medium?: TikTokMediaResource;

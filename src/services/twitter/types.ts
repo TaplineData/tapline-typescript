@@ -122,6 +122,8 @@ export interface TwitterAssetPricePoint {
 export interface TwitterBioEntities {
   urls?: TwitterUrlEntity[];
   user_mentions?: TwitterBioMention[];
+  /** Bio hashtags: each hashtag in the bio, without the #; null when the bio has none. */
+  hashtags: TwitterTextEntity[] | null;
 }
 
 export interface TwitterBioMention {
@@ -203,6 +205,8 @@ export interface TwitterCommunityResponse {
   rules?: TwitterCommunityRule[];
   topic?: string;
   join_policy?: string;
+  /** Join question: the question the community asks people who join; empty when it asks none; null when X sends none. */
+  join_question: string | null;
   default_banner?: TwitterCommunityImage;
   custom_banner?: TwitterCommunityImage;
 }
@@ -228,6 +232,10 @@ export interface TwitterEntities {
 export interface TwitterMedia {
   id?: string;
   source_post_id?: string;
+  /** Video title the author gave the media; null when none. */
+  title: string | null;
+  /** Video description the author gave the media; null when none. */
+  description: string | null;
   /** Alt text the author wrote for the image. */
   alt_text?: string;
   expanded_url?: string;
@@ -255,6 +263,8 @@ export interface TwitterMedia {
 
 export interface TwitterMediaTag {
   user_id?: string;
+  /** The tagged account's X handle; null when X sends none. */
+  handle: string | null;
   name?: string;
   type?: string;
 }
@@ -318,6 +328,8 @@ export interface TwitterPost {
   is_note_post: boolean;
   /** Edited: the post has more than one version. */
   is_edited?: boolean;
+  /** Is translatable: X offers a translation of the post; null where X does not say, as on timeline posts. */
+  is_translatable: boolean | null;
   /** Is paid promotion: the author marked the post as a paid promotion. */
   is_paid_promotion?: boolean;
   /** The post's media is marked as AI-generated. */
@@ -346,6 +358,8 @@ export interface TwitterProfileResponse {
   name?: string;
   /** Bio: the profile description. */
   bio?: string;
+  /** Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none. */
+  bio_language: string | null;
   /** Profile URL on x.com. */
   url?: string;
   /** Website: the link in the profile's website field. */
@@ -366,8 +380,10 @@ export interface TwitterProfileResponse {
   highlighted_post_count?: number;
   /** Seed post count X reports for the account. */
   user_seed_post_count?: number;
-  /** Business affiliates count: accounts affiliated with this business account. */
+  /** Business affiliates count: accounts affiliated with this business account; 0 when X lists none. */
   business_affiliate_count?: number;
+  /** Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it. */
+  is_unavailable?: false;
   /** Protected: true when only approved followers see the account's posts. */
   is_protected?: boolean;
   /** Possibly sensitive: X marks the account's media as possibly sensitive. */
@@ -391,6 +407,8 @@ export interface TwitterProfileResponse {
   location?: string;
   bio_entities?: TwitterBioEntities;
   identity_label?: TwitterUserLabel;
+  /** Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot. */
+  is_automated: boolean | null;
   /** Verified type (account type): `Business` or `Government` for a gold or grey checkmark. */
   verified_type?: string;
   /** Professional account type, `Business` or `Creator`; left out for a personal account. */
@@ -405,6 +423,8 @@ export interface TwitterProfileResponse {
   parody_commentary_fan_label?: string;
   /** Profile translatable: X offers a translation of the bio. */
   is_profile_translatable?: boolean;
+  /** Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata. */
+  profile_interstitial_type: string | null;
   /** Default profile image: true when the account keeps X's anonymous default picture. */
   has_default_profile_image?: boolean;
   /** Profile image shape: `Circle`, or `Square` for a business account. */
@@ -501,6 +521,8 @@ export interface TwitterTweetResponse {
   is_note_post: boolean;
   /** Edited: the post has more than one version. */
   is_edited?: boolean;
+  /** Is translatable: X offers a translation of the post; null where X does not say, as on timeline posts. */
+  is_translatable: boolean | null;
   /** Is paid promotion: the author marked the post as a paid promotion. */
   is_paid_promotion?: boolean;
   /** The post's media is marked as AI-generated. */
@@ -538,6 +560,8 @@ export interface TwitterUser {
   name?: string;
   /** Bio: the profile description. */
   bio?: string;
+  /** Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none. */
+  bio_language: string | null;
   /** Profile URL on x.com. */
   url?: string;
   /** Website: the link in the profile's website field. */
@@ -558,8 +582,10 @@ export interface TwitterUser {
   highlighted_post_count?: number;
   /** Seed post count X reports for the account. */
   user_seed_post_count?: number;
-  /** Business affiliates count: accounts affiliated with this business account. */
+  /** Business affiliates count: accounts affiliated with this business account; 0 when X lists none. */
   business_affiliate_count?: number;
+  /** Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it. */
+  is_unavailable?: false;
   /** Protected: true when only approved followers see the account's posts. */
   is_protected?: boolean;
   /** Possibly sensitive: X marks the account's media as possibly sensitive. */
@@ -583,6 +609,8 @@ export interface TwitterUser {
   location?: string;
   bio_entities?: TwitterBioEntities;
   identity_label?: TwitterUserLabel;
+  /** Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot. */
+  is_automated: boolean | null;
   /** Verified type (account type): `Business` or `Government` for a gold or grey checkmark. */
   verified_type?: string;
   /** Professional account type, `Business` or `Creator`; left out for a personal account. */
@@ -597,6 +625,8 @@ export interface TwitterUser {
   parody_commentary_fan_label?: string;
   /** Profile translatable: X offers a translation of the bio. */
   is_profile_translatable?: boolean;
+  /** Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata. */
+  profile_interstitial_type: string | null;
   /** Default profile image: true when the account keeps X's anonymous default picture. */
   has_default_profile_image?: boolean;
   /** Profile image shape: `Circle`, or `Square` for a business account. */
