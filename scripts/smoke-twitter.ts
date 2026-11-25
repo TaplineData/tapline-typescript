@@ -8,7 +8,7 @@ import type { AnySchema } from 'ajv';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 
 import type { TaplineClient } from '../src/index.js';
-import type { GetCommunityParams, GetCommunityTweetsParams, GetProfileParams, GetTweetParams, GetUserTweetsParams } from '../src/services/twitter/types.js';
+import type { GetCommunityParams, GetCommunityTweetsParams, GetProfileParams, GetTweetParams, GetUserHighlightsParams, GetUserTweetsParams } from '../src/services/twitter/types.js';
 import { TaplineError } from '../src/errors.js';
 import { typeAt, unknownKeys, valueAt } from './schema-walk.js';
 
@@ -33,7 +33,9 @@ const METHODS: Record<string, Method> = {
   get_community: { response: 'TwitterCommunityResponse', isArray: false, call: (c, i) => c.twitter.getCommunity(i.params as unknown as GetCommunityParams) },
   get_community_tweets: { response: 'TwitterCommunityTweetsResponse', isArray: false, call: (c, i) => c.twitter.getCommunityTweets(i.params as unknown as GetCommunityTweetsParams) },
   get_profile: { response: 'TwitterProfileResponse', isArray: false, call: (c, i) => c.twitter.getProfile(i.params as unknown as GetProfileParams) },
+  get_trending: { response: 'TwitterTrendingResponse', isArray: false, call: (c) => c.twitter.getTrending() },
   get_tweet: { response: 'TwitterTweetResponse', isArray: false, call: (c, i) => c.twitter.getTweet(i.params as unknown as GetTweetParams) },
+  get_user_highlights: { response: 'TwitterHighlightsResponse', isArray: false, call: (c, i) => c.twitter.getUserHighlights(i.params as unknown as GetUserHighlightsParams) },
   get_user_tweets: { response: 'TwitterUserTweetsResponse', isArray: false, call: (c, i) => c.twitter.getUserTweets(i.params as unknown as GetUserTweetsParams) },
 };
 
