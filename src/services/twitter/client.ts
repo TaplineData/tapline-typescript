@@ -21,7 +21,7 @@ export class TwitterClient {
     return this.base.get<TwitterProfileResponse>('/v1/twitter/profile', { ...params });
   }
 
-  /** Returns the 20 posts X shows logged-out visitors as trending today worldwide, in X's order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor. Costs 2 credits. */
+  /** Returns the 20 posts trending today worldwide for logged-out visitors, in ranked order, with text, engagement, media, quoted post, and author data. This fixed window has no cursor. Costs 2 credits. */
   async getTrending(): Promise<TwitterTrendingResponse> {
     return this.base.get<TwitterTrendingResponse>('/v1/twitter/trending');
   }
