@@ -71,7 +71,7 @@ export class TiktokClient {
     return this.base.get<TikTokCommentRepliesResponse>('/v1/tiktok/video/comment/replies', { ...params });
   }
 
-  /** Comments on a video, 20 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. Costs 1 credit. */
+  /** Comments on a video, up to 50 per page. Pass a comment's `cid` to `/video/comment/replies` and pass `cursor` back while `has_more` is true. Costs 1 credit. */
   async getComments(params: GetCommentsParams): Promise<TikTokCommentsResponse> {
     return this.base.get<TikTokCommentsResponse>('/v1/tiktok/video/comments', { ...params });
   }

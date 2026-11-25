@@ -21,7 +21,7 @@ export class InstagramClient {
     return this.base.get<InstagramPostResponse>('/v1/instagram/post', { ...params });
   }
 
-  /** Returns normalized comments. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true. Costs 1 credit. */
+  /** Returns normalized comments. Pass `pagination.next_cursor` as `cursor` while `pagination.has_more` is true. Costs 2 credits. */
   async getPostComments(params: GetPostCommentsParams): Promise<InstagramCommentsResponse> {
     return this.base.get<InstagramCommentsResponse>('/v1/instagram/post/comments', { ...params });
   }
