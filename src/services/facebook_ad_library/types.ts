@@ -84,7 +84,7 @@ export interface FacebookAdCardWithTransparency {
   /** Ad status, run dates and platforms. */
   delivery: FacebookAdDelivery;
   moderation: FacebookAdModeration;
-  /** The ad's transparency, as `/ad-library/ads/{ad_id}/transparency` answers it; null when Facebook did not answer for this ad. */
+  /** The ad's transparency, as `/ad-library/ads/{ad_id}/transparency` answers it; null when Facebook has no transparency for this ad. */
   transparency: FacebookAdTransparency | null;
 }
 
@@ -138,7 +138,7 @@ export interface FacebookAdDelivery {
   is_active: boolean | null;
   /** Start date the ad began running, ISO 8601. */
   start_at: string | null;
-  /** End date: when the ad stopped, or the last day seen running. */
+  /** End date: when the ad stopped; null while it runs (see last_seen_at). */
   end_at: string | null;
   last_seen_at: string | null;
   /** Platforms the ad runs on, such as Facebook and Instagram. */

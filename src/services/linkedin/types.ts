@@ -247,7 +247,7 @@ export interface LinkedinJobCardWithDetails {
   postedText: string | null;
   /** The card's insight line, such as `Actively Hiring` or `Be an early applicant`. */
   benefits: string | null;
-  /** The job's page as `/v1/linkedin/job` returns it; null when LinkedIn did not serve the page. */
+  /** The job's page as `/v1/linkedin/job` returns it; null when LinkedIn has no page for the job. */
   details: LinkedinJobResponse | null;
 }
 

@@ -1061,7 +1061,7 @@ export interface ZillowPropertyStaticMapSource {
   isHighResolutionStaticMap: boolean | null;
 }
 
-/** One home on a search page. `zestimate` and `rentZestimate` are Zillow's value and rent estimates, `daysOnZillow` the days on the market, `brokerName` the listing broker; `openHouseStartDate`, `openHouseEndDate`, `openHouseDescription` and `open_house_info` give the next open houses. Zillow's search page names no agent and no year built: `/v1/zillow/properties/{zpid}` has both. */
+/** One home on a search page. `zestimate` and `rentZestimate` are Zillow's value and rent estimates, `daysOnZillow` the days on the market, `brokerName` the listing broker; `openHouseStartDate`, `openHouseEndDate`, `openHouseDescription` and `open_house_info` give the next open houses. Zillow's search page names no agent and no year built: `/v1/zillow/properties/{zpid}` has both. `lastSoldPrice`, the last sale price, comes only with the comparables of `/v1/zillow/properties/{zpid}/records`. */
 export interface ZillowPropertySummary {
   zpid: string;
   palsId?: string;
@@ -1075,7 +1075,7 @@ export interface ZillowPropertySummary {
   price?: number | null;
   formattedPrice?: string;
   soldPrice?: string;
-  lastSoldPrice: number | null;
+  lastSoldPrice?: number | null;
   zestimate?: number | null;
   rentZestimate?: number | null;
   priceChange?: number;

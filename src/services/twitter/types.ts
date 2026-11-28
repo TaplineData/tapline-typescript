@@ -345,8 +345,8 @@ export interface TwitterPost {
   is_note_post: boolean;
   /** Edited: the post has more than one version. */
   is_edited?: boolean;
-  /** Is translatable: X offers a translation of the post; null where X does not say, as on timeline posts. */
-  is_translatable: boolean | null;
+  /** Is translatable: X offers a translation of the post; only where X says, as on the `/tweet` post. */
+  is_translatable?: boolean;
   /** Is paid promotion: the author marked the post as a paid promotion. */
   is_paid_promotion?: boolean;
   /** The post's media is marked as AI-generated. */
@@ -375,8 +375,8 @@ export interface TwitterProfileResponse {
   name?: string;
   /** Bio: the profile description. */
   bio?: string;
-  /** Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none. */
-  bio_language: string | null;
+  /** Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none; absent on community members and creator, which x.com sends without a profile. */
+  bio_language?: string | null;
   /** Profile URL on x.com. */
   url?: string;
   /** Website: the link in the profile's website field. */
@@ -399,14 +399,14 @@ export interface TwitterProfileResponse {
   user_seed_post_count?: number;
   /** Business affiliates count: accounts affiliated with this business account; 0 when X lists none. */
   business_affiliate_count?: number;
-  /** Likes: how many posts the account has liked; null when X's guest API did not answer in time. */
-  like_count: number | null;
-  /** Listed count: how many public lists include the account; null when X's guest API did not answer in time. */
-  listed_count: number | null;
-  /** Fast followers: followers X counts in its fast-follower tier; null when X's guest API did not answer in time. */
-  fast_follower_count: number | null;
-  /** Normal followers: followers outside X's fast-follower tier; null when X's guest API did not answer in time. */
-  normal_follower_count: number | null;
+  /** Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  like_count?: number | null;
+  /** Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  listed_count?: number | null;
+  /** Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  fast_follower_count?: number | null;
+  /** Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  normal_follower_count?: number | null;
   /** Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it. */
   is_unavailable: false;
   /** Protected: true when only approved followers see the account's posts. */
@@ -423,10 +423,10 @@ export interface TwitterProfileResponse {
   has_hidden_subscriptions?: boolean;
   /** Can highlight posts: the account can add posts to a Highlights tab. */
   can_highlight_posts?: boolean;
-  /** Can DM: anyone can send the account a direct message; null when X's guest API did not answer in time. */
-  can_dm: boolean | null;
-  /** Can tag media: other accounts can tag the account in photos; null when X's guest API did not answer in time. */
-  can_media_tag: boolean | null;
+  /** Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  can_dm?: boolean | null;
+  /** Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  can_media_tag?: boolean | null;
   /** Account created: when the account joined X, ISO 8601 UTC. */
   created_at?: string;
   /** Verified since: when the account's verification started, ISO 8601 UTC. */
@@ -436,8 +436,8 @@ export interface TwitterProfileResponse {
   location?: string;
   bio_entities?: TwitterBioEntities;
   identity_label?: TwitterUserLabel;
-  /** Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot. */
-  is_automated: boolean | null;
+  /** Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot; absent on community members and creator, which x.com sends without a profile. */
+  is_automated?: boolean | null;
   /** Verified type (account type): `Business` or `Government` for a gold or grey checkmark. */
   verified_type?: string;
   /** Professional account type, `Business` or `Creator`; left out for a personal account. */
@@ -452,16 +452,16 @@ export interface TwitterProfileResponse {
   parody_commentary_fan_label?: string;
   /** Profile translatable: X offers a translation of the bio. */
   is_profile_translatable?: boolean;
-  /** Is translator: the account is an X volunteer translator; null when X's guest API did not answer in time. */
-  is_translator: boolean | null;
-  /** Has custom timelines: the account made custom timelines; null when X's guest API did not answer in time. */
-  has_custom_timelines: boolean | null;
-  /** Graduated access: X granted the account graduated access; null when X's guest API did not answer in time. */
-  has_graduated_access: boolean | null;
-  /** Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata. */
-  profile_interstitial_type: string | null;
-  /** Default profile: the account keeps X's default theme and banner; null when X's guest API did not answer in time. */
-  has_default_profile: boolean | null;
+  /** Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  is_translator?: boolean | null;
+  /** Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  has_custom_timelines?: boolean | null;
+  /** Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  has_graduated_access?: boolean | null;
+  /** Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata; absent on community members and creator, which x.com sends without a profile. */
+  profile_interstitial_type?: string | null;
+  /** Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  has_default_profile?: boolean | null;
   /** Default profile image: true when the account keeps X's anonymous default picture. */
   has_default_profile_image?: boolean;
   /** Profile image shape: `Circle`, or `Square` for a business account. */
@@ -562,8 +562,8 @@ export interface TwitterTweetResponse {
   is_note_post: boolean;
   /** Edited: the post has more than one version. */
   is_edited?: boolean;
-  /** Is translatable: X offers a translation of the post; null where X does not say, as on timeline posts. */
-  is_translatable: boolean | null;
+  /** Is translatable: X offers a translation of the post; only where X says, as on the `/tweet` post. */
+  is_translatable?: boolean;
   /** Is paid promotion: the author marked the post as a paid promotion. */
   is_paid_promotion?: boolean;
   /** The post's media is marked as AI-generated. */
@@ -601,8 +601,8 @@ export interface TwitterUser {
   name?: string;
   /** Bio: the profile description. */
   bio?: string;
-  /** Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none. */
-  bio_language: string | null;
+  /** Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none; absent on community members and creator, which x.com sends without a profile. */
+  bio_language?: string | null;
   /** Profile URL on x.com. */
   url?: string;
   /** Website: the link in the profile's website field. */
@@ -625,14 +625,14 @@ export interface TwitterUser {
   user_seed_post_count?: number;
   /** Business affiliates count: accounts affiliated with this business account; 0 when X lists none. */
   business_affiliate_count?: number;
-  /** Likes: how many posts the account has liked; null when X's guest API did not answer in time. */
-  like_count: number | null;
-  /** Listed count: how many public lists include the account; null when X's guest API did not answer in time. */
-  listed_count: number | null;
-  /** Fast followers: followers X counts in its fast-follower tier; null when X's guest API did not answer in time. */
-  fast_follower_count: number | null;
-  /** Normal followers: followers outside X's fast-follower tier; null when X's guest API did not answer in time. */
-  normal_follower_count: number | null;
+  /** Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  like_count?: number | null;
+  /** Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  listed_count?: number | null;
+  /** Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  fast_follower_count?: number | null;
+  /** Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  normal_follower_count?: number | null;
   /** Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it. */
   is_unavailable: false;
   /** Protected: true when only approved followers see the account's posts. */
@@ -649,10 +649,10 @@ export interface TwitterUser {
   has_hidden_subscriptions?: boolean;
   /** Can highlight posts: the account can add posts to a Highlights tab. */
   can_highlight_posts?: boolean;
-  /** Can DM: anyone can send the account a direct message; null when X's guest API did not answer in time. */
-  can_dm: boolean | null;
-  /** Can tag media: other accounts can tag the account in photos; null when X's guest API did not answer in time. */
-  can_media_tag: boolean | null;
+  /** Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  can_dm?: boolean | null;
+  /** Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  can_media_tag?: boolean | null;
   /** Account created: when the account joined X, ISO 8601 UTC. */
   created_at?: string;
   /** Verified since: when the account's verification started, ISO 8601 UTC. */
@@ -662,8 +662,8 @@ export interface TwitterUser {
   location?: string;
   bio_entities?: TwitterBioEntities;
   identity_label?: TwitterUserLabel;
-  /** Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot. */
-  is_automated: boolean | null;
+  /** Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot; absent on community members and creator, which x.com sends without a profile. */
+  is_automated?: boolean | null;
   /** Verified type (account type): `Business` or `Government` for a gold or grey checkmark. */
   verified_type?: string;
   /** Professional account type, `Business` or `Creator`; left out for a personal account. */
@@ -678,16 +678,16 @@ export interface TwitterUser {
   parody_commentary_fan_label?: string;
   /** Profile translatable: X offers a translation of the bio. */
   is_profile_translatable?: boolean;
-  /** Is translator: the account is an X volunteer translator; null when X's guest API did not answer in time. */
-  is_translator: boolean | null;
-  /** Has custom timelines: the account made custom timelines; null when X's guest API did not answer in time. */
-  has_custom_timelines: boolean | null;
-  /** Graduated access: X granted the account graduated access; null when X's guest API did not answer in time. */
-  has_graduated_access: boolean | null;
-  /** Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata. */
-  profile_interstitial_type: string | null;
-  /** Default profile: the account keeps X's default theme and banner; null when X's guest API did not answer in time. */
-  has_default_profile: boolean | null;
+  /** Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  is_translator?: boolean | null;
+  /** Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  has_custom_timelines?: boolean | null;
+  /** Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  has_graduated_access?: boolean | null;
+  /** Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata; absent on community members and creator, which x.com sends without a profile. */
+  profile_interstitial_type?: string | null;
+  /** Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  has_default_profile?: boolean | null;
   /** Default profile image: true when the account keeps X's anonymous default picture. */
   has_default_profile_image?: boolean;
   /** Profile image shape: `Circle`, or `Square` for a business account. */
