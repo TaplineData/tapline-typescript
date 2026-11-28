@@ -59,7 +59,7 @@ export class GoogleMapsClient {
     return this.base.get<GoogleMapsPostsPage>(`/v1/google-maps/places/${encodeURIComponent(feature_id)}/posts`, query);
   }
 
-  /** List a place's reviews. Costs 2 credits. */
+  /** List a place's reviews. Costs 3 credits. */
   async listReviews(params: ListReviewsParams): Promise<GoogleMapsReviewsPage> {
     const { feature_id, ...query } = params;
     return this.base.get<GoogleMapsReviewsPage>(`/v1/google-maps/places/${encodeURIComponent(feature_id)}/reviews`, query);

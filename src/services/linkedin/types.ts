@@ -232,6 +232,25 @@ export interface LinkedinJobCard {
   benefits: string | null;
 }
 
+/** A search result with its job page: the card fields, then `details`. */
+export interface LinkedinJobCardWithDetails {
+  /** Job ID. */
+  id: string;
+  /** Job URL. */
+  url: string;
+  title: string;
+  company: LinkedinJobCompany;
+  location: string | null;
+  /** Posted at: the date LinkedIn lists the job under, such as `2026-11-10`. */
+  postedDate: string | null;
+  /** The posting age, such as `2 days ago`. */
+  postedText: string | null;
+  /** The card's insight line, such as `Actively Hiring` or `Be an early applicant`. */
+  benefits: string | null;
+  /** The job's page as `/v1/linkedin/job` returns it; null when LinkedIn did not serve the page. */
+  details: LinkedinJobResponse | null;
+}
+
 export interface LinkedinJobCompany {
   /** The company's name. */
   name: string | null;
@@ -293,6 +312,12 @@ export type LinkedinJobsSearchCompletion = "exhausted" | "depth_limit";
 export interface LinkedinJobsSearchResponse {
   /** Up to 10 jobs; pass `pagination.next_cursor` as `cursor` for the next 10, up to 1,000 jobs. */
   jobs: LinkedinJobCard[];
+  pagination: LinkedinCursorPagination;
+}
+
+export interface LinkedinJobsSearchWithDetailsResponse {
+  /** Up to 10 jobs, each with its job page; pass `pagination.next_cursor` as `cursor` for the next 10, up to 1,000 jobs. */
+  jobs: LinkedinJobCardWithDetails[];
   pagination: LinkedinCursorPagination;
 }
 
@@ -651,6 +676,25 @@ export type PostedWithin = "past_hour" | "past_24_hours" | "past_week" | "past_m
 export type PublicError = "blocked" | "concurrency_exceeded" | "timeout" | "extraction_failed" | "upstream_blocked" | "upstream_unavailable" | "upstream_response_invalid" | "invalid_url_scheme" | "invalid_url_host" | "unauthenticated" | "forbidden" | "resource_forbidden" | "not_found" | "endpoint_retired" | "rate_limited" | "invalid_request" | "invalid_cursor" | "insufficient_credits" | "internal_error" | "demo_input_not_allowed" | "turnstile_failed" | "turnstile_unavailable";
 
 export interface SearchJobsParams {
+  /** The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page. */
+  cursor?: string | null;
+  /** Words to search job titles, companies and descriptions for. Omit to list every job in `location`. */
+  keywords?: string | null;
+  /** A place as LinkedIn names it: a country (`United States`), region or city (`Austin, Texas, United States`). Omitted, LinkedIn picks the country of our exit IP. */
+  location?: string | null;
+  /** LinkedIn's numeric geo id, the `geoId` in a LinkedIn jobs URL (`103644278` is the United States). */
+  geo_id?: number | null;
+  /** Radius in miles around a city `location`. */
+  distance?: number | null;
+  /** Only jobs posted within this window. */
+  posted_within?: PostedWithin | null;
+  /** Comma-separated LinkedIn numeric company ids, up to 20 (the company `id` from `/v1/linkedin/company`). */
+  company_ids?: string | null;
+  /** Only jobs that accept LinkedIn Easy Apply. */
+  easy_apply?: boolean;
+}
+
+export interface SearchJobsWithDetailsParams {
   /** The `pagination.next_cursor` from the previous page. Omit it, or send it empty, for the first page. */
   cursor?: string | null;
   /** Words to search job titles, companies and descriptions for. Omit to list every job in `location`. */

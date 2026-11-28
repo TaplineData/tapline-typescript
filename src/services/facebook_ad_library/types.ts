@@ -61,6 +61,33 @@ export interface FacebookAdCard {
   moderation: FacebookAdModeration;
 }
 
+/** One Ad Library ad with its transparency: reach estimate, gender and age split, beneficiary and payers, targeted or reached countries, and the advertiser's page entity type and profile-page flag. */
+export interface FacebookAdCardWithTransparency {
+  /** Ad archive ID: the ad's Ad Library ID. */
+  ad_archive_id: string | null;
+  ad_id: string | null;
+  /** Ad text: headline, body, caption and link description. */
+  text: FacebookAdText;
+  /** Ad Library URL of the ad. */
+  url: string | null;
+  /** Advertiser: the page that runs the ad. */
+  page: FacebookPage;
+  regulation: FacebookAdRegulation;
+  /** Collation ID and count: versions of one creative. */
+  collation: FacebookAdCollation;
+  /** Ad categories, such as political or housing. */
+  categories: FacebookCode[];
+  disclaimer: FacebookAdDisclaimer;
+  /** Media and call to action: images, videos, cards, link and display format. */
+  creative: FacebookAdCreative;
+  performance: FacebookAdPerformance;
+  /** Ad status, run dates and platforms. */
+  delivery: FacebookAdDelivery;
+  moderation: FacebookAdModeration;
+  /** The ad's transparency, as `/ad-library/ads/{ad_id}/transparency` answers it; null when Facebook did not answer for this ad. */
+  transparency: FacebookAdTransparency | null;
+}
+
 /** One carousel card: its own copy, link, call to action and image or video. */
 export interface FacebookAdCarouselCard {
   title: string | null;
@@ -210,6 +237,12 @@ export interface FacebookAdReportAdvertisersPage {
 /** One page of Ad Library ads, 10 ads per page, with the cursor for the next page. */
 export interface FacebookAdSearchPage {
   ads: FacebookAdCard[];
+  pagination: FacebookCursorPagination;
+}
+
+/** One page of Ad Library ads, 10 ads per page, each with its transparency, and the cursor for the next page. */
+export interface FacebookAdSearchPageWithTransparency {
+  ads: FacebookAdCardWithTransparency[];
   pagination: FacebookCursorPagination;
 }
 
@@ -725,6 +758,35 @@ export type ReportPeriod = "yesterday" | "last_7_days" | "last_30_days" | "last_
 export type ReportSort = "spend" | "ads";
 
 export interface SearchAdsParams {
+  /** `pagination.next_cursor` from the previous page; empty for the first page. */
+  cursor?: string;
+  /** Search text. */
+  query?: string | null;
+  /** Only this advertiser's ads: `advertisers[].page.page_id` from `/ad-library/advertisers/search`. Send this or `query`. */
+  page_id?: string | null;
+  /** Match any of the words or the exact phrase. */
+  match?: AdMatch;
+  /** ISO 3166-1 alpha-2 country, upper case, or `ALL`. */
+  country?: string;
+  /** Running, stopped or both. */
+  status?: AdStatus;
+  /** Ad category. */
+  ad_type?: AdType;
+  /** Creative format. */
+  media_type?: AdMediaType;
+  /** Only ads shown on these platforms; repeat the parameter for several. */
+  platforms?: AdPlatform[];
+  /** Only ads in these ISO 639-1 languages, such as `en`; repeat for several. */
+  languages?: string[];
+  /** Only ads shown on this day or later. */
+  delivered_after?: string | null;
+  /** Only ads shown on this day or earlier. */
+  delivered_before?: string | null;
+  /** Result order. */
+  sort?: AdSort;
+}
+
+export interface SearchAdsWithTransparencyParams {
   /** `pagination.next_cursor` from the previous page; empty for the first page. */
   cursor?: string;
   /** Search text. */
