@@ -1897,6 +1897,7 @@ export interface NewPair {
   dexscr_boost_ts?: number;
   dexscr_update_link_ts?: number;
   telegram_dup?: number;
+  hidden_count?: number;
   s_qsafe?: string;
 }
 
@@ -1945,11 +1946,11 @@ export interface NewPairBaseToken {
   is_honeypot?: string;
   total_buy_tax?: number;
   total_sell_tax?: number;
-  tax_allocation?: Record<string, unknown>;
+  tax_allocation?: NewPairTaxAllocation;
   holder_reward_fee_bps?: number;
   bonus_category?: string[];
   is_open_source?: number;
-  lockInfo?: unknown | null;
+  lockInfo?: NewPairLockInfo | null;
   dexscr_ad: number;
   dexscr_update_link: number;
   cto_flag: number;
@@ -1981,10 +1982,48 @@ export interface NewPairBaseToken {
   sell_tax?: string;
 }
 
+export interface NewPairLockInfo {
+  isLock: boolean;
+  lockTag: string[];
+  lockPercent: number;
+  leftLockPercent: number;
+}
+
 export interface NewPairSocialLinks {
   twitter_username?: string;
   website?: string;
   telegram?: string;
+}
+
+export interface NewPairTaxAllocation {
+  type?: string;
+  marketing?: number;
+  market_address?: string;
+  marketing_recipients?: NewPairTaxRecipient[];
+  marketing_recipients_alias?: NewPairTaxRecipientAlias;
+  dividend?: number;
+  burn_rate?: number;
+  liquidity?: number;
+  dividend_tokens?: TrendingTokenDividendToken[];
+  is_vault?: boolean;
+  vault_factory?: string;
+}
+
+export interface NewPairTaxRecipient {
+  address: string;
+  share: number;
+  alias?: NewPairTaxRecipientAlias;
+  role?: string;
+  platform?: string;
+  platform_id?: string;
+  platform_username?: string;
+  designated_use?: string;
+}
+
+export interface NewPairTaxRecipientAlias {
+  en: string;
+  zhCN: string;
+  zhTW?: string;
 }
 
 export type NewPairsOrderBy = "open_timestamp" | "creation_timestamp" | "market_cap" | "holder_count" | "liquidity" | "volume" | "swaps" | "progress" | "price_change_percent1h";
