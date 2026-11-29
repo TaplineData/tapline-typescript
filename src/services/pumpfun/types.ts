@@ -96,18 +96,6 @@ export interface Baseamount {
   decimals: number;
 }
 
-export interface Bestcallout {
-  coinMint: string;
-  multiple: number;
-  calloutTimestamp: number;
-}
-
-export interface Bestrank {
-  periodLabel: string;
-  periodType: number;
-  rank: number;
-}
-
 export interface BoostFactor {
   reason: string;
   multiplier: number;
@@ -337,11 +325,6 @@ export interface CalloutImage {
   width: number;
   height: number;
   blurhash: string;
-}
-
-export interface CalloutLeaderboardStatsParams {
-  /** Wallet address (Solana or EVM) or pump.fun user id (UUID). */
-  address: string;
 }
 
 export interface CalloutLikersParams {
@@ -1249,11 +1232,6 @@ export interface Finishe {
   periodStart: string;
 }
 
-export interface Firstappearance {
-  periodLabel: string;
-  periodType: number;
-}
-
 export type FollowSort = "followers" | "recent";
 
 export interface FollowSuggestionsParams {
@@ -1458,17 +1436,6 @@ export interface GetBountyTopSpendersResponseItem {
   totalSpentUsd: number;
   payoutCount: number;
   lastPayedOutAt: string;
-}
-
-export interface GetCalloutLeaderboardStatsResponse {
-  userId: string;
-  user_uuid: string;
-  weekly: Weekly;
-  monthly: Weekly;
-  bestCallout: Bestcallout;
-  snapshotAt: number;
-  bestRank?: Bestrank;
-  firstAppearance?: Firstappearance;
 }
 
 export interface GetCalloutLikersResponse {
@@ -1862,10 +1829,6 @@ export interface GetHomeFeedResponseCoin {
   positions?: HomeFeedLegacyPosition[];
 }
 
-export interface GetHotCoinResponse {
-  hotCoin: null;
-}
-
 export interface GetInMemoryCoinResponse {
   mint: string;
   chain: string;
@@ -2169,22 +2132,6 @@ export interface GetNewCalloutsFeedResponseCoin {
   narrative: null;
   position: CoinPosition;
   followedHolders: null;
-}
-
-export interface GetOnboardingSuggestionsResponse {
-  entries: GetOnboardingSuggestionsResponseEntry[];
-}
-
-export interface GetOnboardingSuggestionsResponseEntry {
-  walletAddress: string;
-  userId: string;
-  resolvedAvatarDecoration?: string | null;
-  username: string;
-  profileImage: string;
-  isVerified: boolean;
-  verifiedBadgeVisible: boolean;
-  pnlUsd: number;
-  followers: number;
 }
 
 export interface GetPayoutsLeaderboardResponse {
@@ -3246,15 +3193,6 @@ export type LeaderboardPeriod = "daily" | "weekly" | "monthly";
 
 export type LeaderboardSort = "realized" | "unrealized" | "combined";
 
-export interface LeaderboardTierStats {
-  appearances: number;
-  currentStreak: number;
-  longestStreak: number;
-  firstPlaceFinishes: number;
-  topThreeFinishes: number;
-  averageRank?: number;
-}
-
 export interface Legsbymint {
   mintAddress: string;
   rewardVaultAddress: string;
@@ -3893,11 +3831,6 @@ export interface NewCalloutsFeedParams {
   min_market_cap_usd?: number | null;
   /** Keep coins whose current market cap in USD is at most this. */
   max_market_cap_usd?: number | null;
-}
-
-export interface OnboardingSuggestionsParams {
-  /** Maximum traders to return. */
-  limit?: number;
 }
 
 export interface OperatorWarning {
@@ -5854,12 +5787,6 @@ export interface WalletTransactionsParams {
   include_evm?: boolean;
   /** Cursor from a previous page. */
   cursor?: string | null;
-}
-
-export interface Weekly {
-  top10: LeaderboardTierStats;
-  top25: LeaderboardTierStats;
-  top50: LeaderboardTierStats;
 }
 
 export interface Winner {

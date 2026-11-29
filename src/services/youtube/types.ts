@@ -457,10 +457,6 @@ export interface SubtitleMetadata {
   duration: number | null;
   /** Chapters the uploader listed in the description, with start and end times in seconds. Null when it lists none. */
   chapters: ChapterItem[] | null;
-  /** URL of the video's thumbnail, largest size. */
-  thumbnail: string | null;
-  /** The video's thumbnail in each size. */
-  thumbnails: ThumbnailItem[] | null;
 }
 
 export interface SubtitleResponse {
