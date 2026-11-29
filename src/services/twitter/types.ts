@@ -399,13 +399,13 @@ export interface TwitterProfileResponse {
   user_seed_post_count?: number;
   /** Business affiliates count: accounts affiliated with this business account; 0 when X lists none. */
   business_affiliate_count?: number;
-  /** Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   like_count?: number | null;
-  /** Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   listed_count?: number | null;
-  /** Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   fast_follower_count?: number | null;
-  /** Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   normal_follower_count?: number | null;
   /** Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it. */
   is_unavailable: false;
@@ -423,9 +423,9 @@ export interface TwitterProfileResponse {
   has_hidden_subscriptions?: boolean;
   /** Can highlight posts: the account can add posts to a Highlights tab. */
   can_highlight_posts?: boolean;
-  /** Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   can_dm?: boolean | null;
-  /** Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   can_media_tag?: boolean | null;
   /** Account created: when the account joined X, ISO 8601 UTC. */
   created_at?: string;
@@ -452,15 +452,15 @@ export interface TwitterProfileResponse {
   parody_commentary_fan_label?: string;
   /** Profile translatable: X offers a translation of the bio. */
   is_profile_translatable?: boolean;
-  /** Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   is_translator?: boolean | null;
-  /** Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   has_custom_timelines?: boolean | null;
-  /** Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   has_graduated_access?: boolean | null;
   /** Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata; absent on community members and creator, which x.com sends without a profile. */
   profile_interstitial_type?: string | null;
-  /** Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   has_default_profile?: boolean | null;
   /** Default profile image: true when the account keeps X's anonymous default picture. */
   has_default_profile_image?: boolean;
@@ -625,13 +625,13 @@ export interface TwitterUser {
   user_seed_post_count?: number;
   /** Business affiliates count: accounts affiliated with this business account; 0 when X lists none. */
   business_affiliate_count?: number;
-  /** Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   like_count?: number | null;
-  /** Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   listed_count?: number | null;
-  /** Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   fast_follower_count?: number | null;
-  /** Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   normal_follower_count?: number | null;
   /** Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it. */
   is_unavailable: false;
@@ -649,9 +649,9 @@ export interface TwitterUser {
   has_hidden_subscriptions?: boolean;
   /** Can highlight posts: the account can add posts to a Highlights tab. */
   can_highlight_posts?: boolean;
-  /** Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   can_dm?: boolean | null;
-  /** Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   can_media_tag?: boolean | null;
   /** Account created: when the account joined X, ISO 8601 UTC. */
   created_at?: string;
@@ -678,15 +678,15 @@ export interface TwitterUser {
   parody_commentary_fan_label?: string;
   /** Profile translatable: X offers a translation of the bio. */
   is_profile_translatable?: boolean;
-  /** Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   is_translator?: boolean | null;
-  /** Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   has_custom_timelines?: boolean | null;
-  /** Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   has_graduated_access?: boolean | null;
   /** Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata; absent on community members and creator, which x.com sends without a profile. */
   profile_interstitial_type?: string | null;
-  /** Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X's guest API did not answer in time. */
+  /** Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
   has_default_profile?: boolean | null;
   /** Default profile image: true when the account keeps X's anonymous default picture. */
   has_default_profile_image?: boolean;
