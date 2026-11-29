@@ -75,7 +75,8 @@
     "build": "tsc && tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
     "prepublishOnly": "npm run build",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json",
-    "test": "tsx scripts/test-retry.ts && tsx scripts/test-bigint.ts && tsx scripts/test-relative-dates.ts",
+    "test": "tsx scripts/test-retry.ts && tsx scripts/test-bigint.ts && tsx scripts/test-relative-dates.ts && tsx scripts/test-client-header.ts",
+    "version": "tsx scripts/write-version.ts",
     "smoke": "tsx scripts/smoke.ts"
   },
   "files": [

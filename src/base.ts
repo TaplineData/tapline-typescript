@@ -2,6 +2,7 @@ import axios, { type AxiosError, type AxiosInstance, type AxiosResponse } from '
 import { parse as parseLossless } from 'lossless-json';
 import type { ApiErrorBody, RetryConfig, TaplineClientConfig } from './types.js';
 import { MissingApiKeyError, TaplineError } from './errors.js';
+import { CLIENT_VERSION } from './version.js';
 
 export const DEFAULT_BASE_URL = 'https://api.tapline.sh';
 
@@ -73,6 +74,7 @@ export class BaseClient {
       headers: {
         'Content-Type': 'application/json',
         'X-API-Key': apiKey,
+        'X-Tapline-Client': `typescript/${CLIENT_VERSION}`,
         ...config.headers,
       },
       responseType: 'text',
