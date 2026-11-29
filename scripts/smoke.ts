@@ -26,6 +26,7 @@ import { run as runFacebookMarketplace } from './smoke-facebook_marketplace.js';
 import { run as runGoogleMaps } from './smoke-google_maps.js';
 import { run as runAccount } from './smoke-account.js';
 import { run as runBing } from './smoke-bing.js';
+import { run as runDuckduckgo } from './smoke-duckduckgo.js';
 
 const RUNNERS: Record<string, (client: TaplineClient) => Promise<number>> = {
   'airbnb': runAirbnb,
@@ -53,6 +54,7 @@ const RUNNERS: Record<string, (client: TaplineClient) => Promise<number>> = {
   'google_maps': runGoogleMaps,
   'account': runAccount,
   'bing': runBing,
+  'duckduckgo': runDuckduckgo,
 };
 
 const services = process.argv.slice(2);
