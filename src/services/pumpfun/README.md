@@ -31,19 +31,19 @@ Every method is on `tapline.pumpfun`. Each method's docstring and the API refere
 
 | Area | Methods |
 | --- | --- |
-| Coins | `coin`, `coins`, `coinsBatch`, `coinBoard`, `trendingCoins`, `hotCoin`, `liveCoins`, `similarCoins`, `coinSummary`, `coinPools`, `coinRecommendations`, `majorCoins`, `customPairCoins`, `quoteAssets`, `stocks`, `topTokenMints`, `topTokenMintChains`, `inMemoryCoin`, `approvedCreator`, `vanityCheck` |
+| Coins | `coin`, `coins`, `coinsBatch`, `coinBoard`, `trendingCoins`, `liveCoins`, `similarCoins`, `coinSummary`, `coinPools`, `coinRecommendations`, `majorCoins`, `customPairCoins`, `quoteAssets`, `stocks`, `topTokenMints`, `topTokenMintChains`, `inMemoryCoin`, `approvedCreator`, `vanityCheck` |
 | Coin trading and holders | `topTraderTrades`, `marketActivity`, `marketActivityBatch`, `tokenHolderCount`, `holderStats`, `coinHolderPnl`, `mintPositions`, `coinTopCallouts`, `coinClips`, `clipCounts`, `coinMayhemState`, `mayhemStats` |
-| Chain data | `chainCandles`, `chainPriceLine`, `chainTrades`, `chainTopHolders`, `coinFeeEvents`, `poolStats`, `tokenMetadataBatch`, `solPrice`, `globalParams` |
+| Chain data | `chainCandles`, `chainPriceLine`, `chainTrades`, `chainTopHolders`, `coinFeeEvents`, `poolStats`, `solPrice`, `globalParams` |
 | Boards and feeds | `moversBoard`, `trendingBoard`, `homeFeed`, `newCalloutsFeed`, `newCalloutsCount`, `videoFeed`, `topClips`, `clipsBatch` |
 | Search | `searchCoins`, `searchRecentCoins`, `searchQuoteFacets`, `searchUsers`, `searchGroups`, `resolveIdentifiers`, `usernameExists` |
 | Calls | `exploreCalls`, `exploreCallsStats` |
 | Perps | `perps`, `perpsNews`, `perpPriceLevels` |
 | Predictions | `predictions`, `predictionTopics`, `predictionEvent` |
 | Callouts | `callout`, `calloutLikers`, `calloutQuotes`, `calloutReplies`, `calloutReposters`, `calloutTailers`, `replyThread`, `replyLikers`, `replyReposters` |
-| Users | `users`, `user`, `usersBatch`, `userOverview`, `userActivity`, `userBadges`, `profilePin`, `userAchievements`, `banStatus`, `userCreatedCoins`, `userCallouts`, `userCalloutReplies`, `userCoinCallout`, `calloutStats`, `calloutLeaderboardStats`, `userReposts`, `userTrades`, `userPositions`, `userPortfolio`, `portfolioSummary`, `portfolioValueChart`, `perpOrders`, `perpTrades`, `followers`, `followersCount`, `searchFollowers`, `following`, `followingCount`, `searchFollowing`, `topProfiles`, `verifiedProfiles` |
+| Users | `users`, `user`, `usersBatch`, `userOverview`, `userActivity`, `userBadges`, `profilePin`, `userAchievements`, `banStatus`, `userCreatedCoins`, `userCallouts`, `userCalloutReplies`, `userCoinCallout`, `calloutStats`, `userReposts`, `userTrades`, `userPositions`, `userPortfolio`, `portfolioSummary`, `portfolioValueChart`, `perpOrders`, `perpTrades`, `followers`, `followersCount`, `searchFollowers`, `following`, `followingCount`, `searchFollowing`, `topProfiles`, `verifiedProfiles` |
 | Wallets | `walletOverview`, `walletBalances`, `walletBalanceSummary`, `walletBalancesBatch`, `walletTrades`, `walletTransactions`, `walletPnlBatch`, `walletTokenPnl`, `walletReplay`, `walletScreening`, `walletCards` |
 | Fees and revenue | `creatorFees`, `creatorUnsweptFees`, `shareholderFees`, `shareholderFeeSeries`, `holderRewards`, `referralFees`, `swapFeeRates`, `pumpTokenRevenue` |
-| Leaderboards and groups | `pnlLeaderboard`, `pnlLeaderboardPositions`, `payoutsLeaderboard`, `groupPnlLeaderboard`, `groupMembers`, `groupMembersPnl`, `followSuggestions`, `onboardingSuggestions` |
+| Leaderboards and groups | `pnlLeaderboard`, `pnlLeaderboardPositions`, `payoutsLeaderboard`, `groupPnlLeaderboard`, `groupMembers`, `groupMembersPnl`, `followSuggestions` |
 | Competitions and mayhem | `competitions`, `competition`, `competitionHighlights`, `competitionEntry`, `competitionEntryHighlights`, `competitionEntryPositions`, `mayhemOverview`, `mayhemCoins`, `mayhemTopCoins`, `mayhemTopTraders`, `mayhemCoinTopTraders` |
 | Bounties | `bountyTasks`, `bountySubmissions`, `bountySubmissionCount`, `bountyFeedRecent`, `bountyFeedTrending`, `bountyRecentPayouts`, `bountyStats`, `bountyTopCoins`, `bountyTopEarners`, `bountyTopSpenders` |
 | Livestreams | `livestream`, `livestreamHistory`, `playlistMap` |
@@ -80,7 +80,7 @@ Pass `chain: 'hypercore'` and a perp name such as `'BTC'` to read Hyperliquid pe
 
 - Each method's docstring says how it pages.
 - pump.fun leaves out fields it has no value for, so read optional fields as optional.
-- The API retired `coinNarratives` (use `coinSummary`), `coinsRawBatch` (use `coinsBatch`) and `tradesBatch` (use `walletTrades` per wallet). They answer 410 and are not in this client.
+- The API retired `coinNarratives` (use `coinSummary`), `coinsRawBatch` (use `coinsBatch`), `tradesBatch` (use `chainTrades` with `wallets`), `tokenMetadataBatch` (use `coinsBatch` with `chain`), `hotCoin` (use `trendingBoard`: entries with `ih` true are hot), `onboardingSuggestions` (use `followSuggestions`) and `calloutLeaderboardStats` (use `calloutStats`). They answer 410 and are not in this client.
 
 ## Handle errors and check costs
 

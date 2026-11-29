@@ -86,18 +86,6 @@ export interface Baseamount {
   decimals: number;
 }
 
-export interface Bestcallout {
-  coinMint: string;
-  multiple: number;
-  calloutTimestamp: number;
-}
-
-export interface Bestrank {
-  periodLabel: string;
-  periodType: number;
-  rank: number;
-}
-
 export type BoostMode = "NONE" | "IN_PROGRESS" | "COMPLETED";
 
 export interface Bounty {
@@ -314,11 +302,6 @@ export interface CalloutAuthor {
   userName: string;
   profileImage: string;
   accountKind: string;
-}
-
-export interface CalloutLeaderboardStatsParams {
-  /** Wallet address (Solana or EVM) or pump.fun user id (UUID). */
-  address: string;
 }
 
 export interface CalloutLikersParams {
@@ -566,6 +549,8 @@ export interface ChainTradesParams {
   pool?: string | null;
   /** `pump` keeps trades made through a pump.fun surface. */
   venue?: TradeVenue;
+  /** Keep trades by these wallets only (Solana or EVM), at most 30. */
+  wallets?: string[] | null;
 }
 
 export interface Chainconfigsnapshot {
@@ -1006,16 +991,16 @@ export interface CoinsBatch {
   name: string;
   symbol: string;
   image_uri: string;
-  metadata_uri: string;
+  metadata_uri?: string;
   twitter: string;
-  bonding_curve: string;
-  associated_bonding_curve: string;
+  bonding_curve?: string;
+  associated_bonding_curve?: string;
   creator: string;
   created_timestamp: number;
   complete: boolean;
   virtual_sol_reserves?: number;
   virtual_token_reserves?: number;
-  total_supply: number;
+  total_supply?: number;
   website: string;
   show_name: boolean;
   last_trade_timestamp?: number;
@@ -1023,7 +1008,7 @@ export interface CoinsBatch {
   nsfw: boolean;
   inverted?: boolean;
   is_banned: boolean;
-  pump_swap_pool: string;
+  pump_swap_pool?: string;
   real_sol_reserves?: number;
   real_token_reserves?: number;
   updated_at?: number;
@@ -1033,8 +1018,8 @@ export interface CoinsBatch {
   ath_market_cap: number;
   ath_market_cap_timestamp: number;
   hide_banner: boolean;
-  program: string;
-  token_program: string;
+  program?: string;
+  token_program?: string;
   quote_mint: string;
   base_decimals: number;
   quote_decimals: number;
@@ -1072,6 +1057,8 @@ export interface CoinsBatch {
   source?: string;
   volume_24h_usd?: number;
   price_change_24h_bps?: number;
+  marked_timestamp?: number;
+  is_validated_mint?: boolean;
 }
 
 export interface CoinsBatchRequest {
@@ -1079,6 +1066,8 @@ export interface CoinsBatchRequest {
   mints: string[];
   /** Has no effect: pump.fun returns flagged coins on this read either way. */
   include_nsfw?: boolean;
+  /** Look every mint up on this chain and leave out those not on it. Omit to let pump.fun pick each mint's chain. */
+  chain?: MultichainTokenChain | null;
 }
 
 export interface CoinsCreatedByMode {
@@ -1535,11 +1524,6 @@ export interface Finishe {
   periodStart: string;
 }
 
-export interface Firstappearance {
-  periodLabel: string;
-  periodType: number;
-}
-
 export type FollowSort = "followers" | "recent";
 
 export interface FollowSuggestionsParams {
@@ -1742,17 +1726,6 @@ export interface GetBountyTopSpendersResponseItem {
   totalSpentUsd: number;
   payoutCount: number;
   lastPayedOutAt: string;
-}
-
-export interface GetCalloutLeaderboardStatsResponse {
-  userId: string;
-  user_uuid: string;
-  weekly: Weekly;
-  monthly: Weekly;
-  bestCallout: Bestcallout;
-  snapshotAt: number;
-  bestRank?: Bestrank;
-  firstAppearance?: Firstappearance;
 }
 
 export interface GetCalloutLikersResponse {
@@ -2191,10 +2164,6 @@ export interface GetHomeFeedResponseCoin {
   positions?: HomeFeedLegacyPosition[];
 }
 
-export interface GetHotCoinResponse {
-  hotCoin: null;
-}
-
 export interface GetInMemoryCoinResponse {
   mint: string;
   chain: string;
@@ -2498,22 +2467,6 @@ export interface GetNewCalloutsFeedResponseCoin {
   narrative: null;
   position: CoinPosition;
   followedHolders: null;
-}
-
-export interface GetOnboardingSuggestionsResponse {
-  entries: GetOnboardingSuggestionsResponseEntry[];
-}
-
-export interface GetOnboardingSuggestionsResponseEntry {
-  walletAddress: string;
-  userId: string;
-  resolvedAvatarDecoration?: string | null;
-  username: string;
-  profileImage: string;
-  isVerified: boolean;
-  verifiedBadgeVisible: boolean;
-  pnlUsd: number;
-  followers: number;
 }
 
 export interface GetPackMachinesResponse {
@@ -2865,10 +2818,6 @@ export interface GetTokenHolderCountResponse {
   holderCount: number;
 }
 
-export interface GetTokenMetadataBatchResponse {
-  tokens: MultichainToken[];
-}
-
 export interface GetTopTokenMintChainsResponse {
   mints: string[];
   chains: Record<string, string[]>;
@@ -3014,6 +2963,7 @@ export interface GetUserCalloutsResponseCallout {
   authorIsDev?: boolean;
   v2BoostFactors?: unknown[];
   v2BoostReasons?: unknown[];
+  evmChain?: string;
 }
 
 export interface GetUserCoinCalloutResponse {
@@ -3658,15 +3608,6 @@ export type LeaderboardPeriod = "daily" | "weekly" | "monthly";
 
 export type LeaderboardSort = "realized" | "unrealized" | "combined";
 
-export interface LeaderboardTierStats {
-  appearances: number;
-  currentStreak: number;
-  longestStreak: number;
-  firstPlaceFinishes: number;
-  topThreeFinishes: number;
-  averageRank?: number;
-}
-
 export interface Legsbymint {
   mintAddress: string;
   rewardVaultAddress: string;
@@ -4236,50 +4177,6 @@ export interface MultiChainBreakdown {
   elysium?: Solana;
 }
 
-export interface MultichainToken {
-  address: string;
-  poolAddress: string | null;
-  totalSupply: string | null;
-  circulatingSupply: string | null;
-  chain: string;
-  name: string;
-  symbol: string;
-  decimals: number;
-  imageUri: string | null;
-  highResImageUri: string | null;
-  bannerImageUri: string | null;
-  videoUri: string | null;
-  description: string | null;
-  launchpad: string | null;
-  launchpadProgram: string | null;
-  twitter: string | null;
-  telegram: string | null;
-  discord: string | null;
-  website: string | null;
-  instagram: string | null;
-  facebook: string | null;
-  email: string | null;
-  other: Record<string, string>;
-  creatorAddress: string | null;
-  createTransactionHash: string | null;
-  createdAt: number | null;
-  migrationCompleted: boolean | null;
-  migratedAt: number | null;
-  migratedPoolAddress: string | null;
-  nonMajorPoolSelected: boolean | null;
-  potentialScamReasons: unknown[] | null;
-  isValidated: boolean;
-  operatorBypass: boolean;
-  operatorBlacklist: boolean;
-  operatorWarning: null;
-  isHolderReward?: boolean;
-  assetClass: string | null;
-  issuer: string | null;
-  canonicalStock: boolean | null;
-  underlyingSymbol: string | null;
-  imageBackdrop?: string | null;
-}
-
 export type MultichainTokenChain = "solana" | "base" | "bsc" | "ethereum" | "monad" | "robinhood" | "hyperevm" | "ink" | "arc" | "megaeth" | "xlayer" | "polygon" | "arbitrum" | "avalanche" | "optimism" | "sei" | "tron" | "elysium" | "unichain";
 
 export interface Nativeasset {
@@ -4352,11 +4249,6 @@ export interface NormalizedProfile {
   headerImageUrl: string;
   resolvedAvatarDecoration: string | null;
   generatedMedia: Generatedmedia | null;
-}
-
-export interface OnboardingSuggestionsParams {
-  /** Maximum traders to return. */
-  limit?: number;
 }
 
 export type OrderDirection = "asc" | "desc";
@@ -4675,7 +4567,7 @@ export interface Pool {
 export interface PoolStatsParams {
   /** Chain the pool trades on. */
   chain: MultichainTokenChain;
-  /** Pool address: a base58 address on Solana; on an EVM chain a 0x pair address, or a 32-byte 0x pool id for Uniswap v4 pools. `poolAddress` on `/tokens/batch`. */
+  /** Pool address: a base58 address on Solana; on an EVM chain a 0x pair address, or a 32-byte 0x pool id for Uniswap v4 pools. */
   pool: string;
   /** Token the pool is read for. On Solana pump.fun then answers that token's main pool whatever `pool` says; EVM chains ignore it. */
   token_address?: string | null;
@@ -5352,6 +5244,7 @@ export interface RepostCallout {
   symbol: string;
   marketCap: number | null;
   position: Position;
+  evmChain?: string;
 }
 
 export interface RepostReposter {
@@ -5426,11 +5319,11 @@ export interface ResultCoin {
   name: string;
   symbol: string;
   description?: string;
-  image_uri: string;
-  metadata_uri: string;
-  twitter: string;
-  bonding_curve: string;
-  associated_bonding_curve: string;
+  image_uri?: string;
+  metadata_uri?: string;
+  twitter?: string;
+  bonding_curve?: string;
+  associated_bonding_curve?: string;
   creator: string;
   created_timestamp: number;
   complete: boolean;
@@ -5439,15 +5332,15 @@ export interface ResultCoin {
   virtual_sol_reserves?: number;
   /** pump.fun stopped sending this in October 2026; absent from current answers. */
   virtual_token_reserves?: number;
-  total_supply: number;
-  website: string;
+  total_supply?: number;
+  website?: string;
   show_name: boolean;
-  last_trade_timestamp: number;
+  last_trade_timestamp?: number;
   market_cap?: number;
   nsfw: boolean;
   inverted?: boolean;
   is_banned: boolean;
-  pump_swap_pool: string;
+  pump_swap_pool?: string;
   /** pump.fun stopped sending this in October 2026; absent from current answers. */
   real_sol_reserves?: number;
   /** pump.fun stopped sending this in October 2026; absent from current answers. */
@@ -5458,11 +5351,11 @@ export interface ResultCoin {
   /** pump.fun stopped sending this in October 2026; absent from current answers. */
   reply_count?: number;
   is_currently_live: boolean;
-  ath_market_cap: number;
-  ath_market_cap_timestamp: number;
+  ath_market_cap?: number;
+  ath_market_cap_timestamp?: number;
   hide_banner: boolean;
-  program: string;
-  token_program: string;
+  program?: string;
+  token_program?: string;
   quote_mint: string;
   base_decimals: number;
   quote_decimals: number;
@@ -5474,13 +5367,13 @@ export interface ResultCoin {
   multichain_family: number;
   protocol: string;
   is_charity?: boolean;
-  total_supply_str: string;
-  market_cap_usd: number;
+  total_supply_str?: string;
+  market_cap_usd?: number;
   /** pump.fun stopped sending this in October 2026; absent from current answers. */
   virtual_quote_reserves?: number;
   /** pump.fun stopped sending this in October 2026; absent from current answers. */
   real_quote_reserves?: number;
-  market_cap_quote: number;
+  market_cap_quote?: number;
   canonical_pool_liquidity_usd?: number;
   boost_mode: string;
   verified: boolean;
@@ -5489,9 +5382,9 @@ export interface ResultCoin {
   is_backfill?: boolean;
   transfer_fee_bps?: number;
   transfer_hook_program?: string;
-  depth: number;
+  depth?: number;
   security_verdict?: SecurityVerdict;
-  usd_market_cap: number;
+  usd_market_cap?: number;
   telegram?: string;
 }
 
@@ -5973,6 +5866,8 @@ export interface SimilarCoinResult {
   tokenized_agent?: boolean;
   recommendation_id?: string;
   recommendation_rank?: number;
+  volume_24h_usd?: number;
+  price_change_24h_bps?: number;
 }
 
 export interface SimilarCoinsParams {
@@ -6153,13 +6048,6 @@ export interface TokenMember {
   buySpendUsd: number;
 }
 
-export interface TokenMetadataBatchRequest {
-  /** Token addresses (Solana mints or EVM tokens) on any mix of chains, 1 to 50. EVM addresses come back lowercased; addresses pump.fun cannot resolve are left out. */
-  addresses: string[];
-  /** Look every address up on this chain and leave out those not on it. Omit to let pump.fun pick each address's chain. */
-  chain?: MultichainTokenChain | null;
-}
-
 export interface TokenizedStock {
   mint: string;
   name: string;
@@ -6307,8 +6195,8 @@ export interface Trade {
   pool: Pool | null;
   trader: Trader | null;
   baseAmount: Baseamount;
-  quoteAmount: Baseamount;
-  quote: TradeQuote;
+  quoteAmount: Baseamount | null;
+  quote: TradeQuote | null;
   priceUsd: string | null;
   priceQuote: string | null;
   quotePriceUsd: string | null;
@@ -6802,6 +6690,7 @@ export interface VideoFeedCoin {
   indexed_by_pump?: boolean;
   is_backfill?: boolean;
   tokenized_agent?: boolean;
+  video_uri?: string;
 }
 
 export type VodPeriod = "hourly" | "daily" | "weekly" | "monthly";
@@ -6932,12 +6821,6 @@ export interface WalletTransactionsParams {
   include_evm?: boolean;
   /** `nextCursor` from the previous page; omit for the first page. */
   cursor?: string | null;
-}
-
-export interface Weekly {
-  top10: LeaderboardTierStats;
-  top25: LeaderboardTierStats;
-  top50: LeaderboardTierStats;
 }
 
 export interface Winner {
