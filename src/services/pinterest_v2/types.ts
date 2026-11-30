@@ -49,11 +49,18 @@ export interface PinterestV2Article {
   published_at?: string;
 }
 
+/** Who the pin's content comes from; a photo credit names the photographer in `author_name` and the site in `provider_name`. */
 export interface PinterestV2AttributionData {
   id?: string;
   name?: string;
   url?: string;
+  /** Profile page of the credited photographer or author. */
+  author_url: string | null;
+  /** Photographer or author the source credits. */
+  author_name: string | null;
   type?: string;
+  /** Site or service that supplies the credited work. */
+  provider_name: string | null;
   image_url?: string;
 }
 

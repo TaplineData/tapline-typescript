@@ -51,7 +51,7 @@ const METHODS: Record<string, Method> = {
   get_weather: { response: 'GoogleMapsWeather', isArray: false, call: (c, i) => c.googleMaps.getWeather(i.params as unknown as GetWeatherParams) },
 };
 
-const SUCCESS_UNAVAILABLE = new Set<string>();
+const SUCCESS_UNAVAILABLE = new Set(['get_contributor']);
 
 function acceptLosslessNumbers(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(acceptLosslessNumbers);

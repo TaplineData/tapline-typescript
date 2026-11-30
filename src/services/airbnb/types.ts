@@ -72,6 +72,14 @@ export interface Money {
   formatted: string | null;
 }
 
+/** The place's map box; pass its corners to `/search` as ne_lat, ne_long, sw_lat and sw_long. */
+export interface ParsedAutocompleteBoundingBox {
+  ne_lat: number | null;
+  ne_lng: number | null;
+  sw_lat: number | null;
+  sw_lng: number | null;
+}
+
 export interface ParsedAutocompleteResponse {
   suggestions: ParsedAutocompleteSuggestion[];
 }
@@ -84,6 +92,8 @@ export interface ParsedAutocompleteSuggestion {
   display_name: string | null;
   latitude: number | null;
   longitude: number | null;
+  country_code: string | null;
+  bounding_box: ParsedAutocompleteBoundingBox | null;
 }
 
 export interface ParsedBreakdownItem {
@@ -123,6 +133,20 @@ export interface ParsedDetailsAmenity {
   subtitle: string | null;
 }
 
+/** The legal details Airbnb shows for a host that offers the listing as a business. */
+export interface ParsedDetailsBusiness {
+  name: string | null;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  fields: ParsedDetailsBusinessField[];
+}
+
+export interface ParsedDetailsBusinessField {
+  label: string;
+  value: string;
+}
+
 export interface ParsedDetailsCalendarInfo {
   localized_location: string | null;
 }
@@ -155,6 +179,15 @@ export interface ParsedDetailsHost {
   host_response_rate: number | null;
   host_response_time: HostResponseTime | null;
   cohosts: ParsedDetailsPerson[];
+  host_type: string | null;
+  business: ParsedDetailsBusiness | null;
+}
+
+/** One house rule: `type` names the rule (pets, smoking_allowed, quiet_hours...), `title` and `description` say what it allows. */
+export interface ParsedDetailsHouseRule {
+  type: string | null;
+  title: string | null;
+  description: string | null;
 }
 
 export interface ParsedDetailsImage {
@@ -172,6 +205,14 @@ export interface ParsedDetailsLocation {
   lat: number | null;
   lng: number | null;
   address: string | null;
+  is_exact: boolean | null;
+  details: ParsedDetailsLocationDetail[] | null;
+}
+
+/** A text block the host writes about the area, such as "Neighborhood highlights" or "Getting around". */
+export interface ParsedDetailsLocationDetail {
+  title: string | null;
+  text: string | null;
 }
 
 export interface ParsedDetailsPerson {
@@ -186,8 +227,15 @@ export interface ParsedDetailsPolicies {
   check_in_time: string | null;
   check_in_end: string | null;
   check_out_time: string | null;
+  house_rules: ParsedDetailsHouseRule[] | null;
   safety_and_property: string[];
   cancellation_policy: CancellationPolicy | null;
+}
+
+/** The share of reviews that gave the listing this many stars. */
+export interface ParsedDetailsRatingShare {
+  stars: number | null;
+  percentage: number | null;
 }
 
 export interface ParsedDetailsRatingSummary {
@@ -195,6 +243,8 @@ export interface ParsedDetailsRatingSummary {
   overall_count: number | null;
   is_guest_favorite: boolean | null;
   category_ratings: ParsedDetailsCategoryRating[];
+  rating_distribution: ParsedDetailsRatingShare[] | null;
+  review_tags: ParsedDetailsReviewTag[] | null;
 }
 
 export interface ParsedDetailsResponse {
@@ -228,12 +278,21 @@ export interface ParsedDetailsResponse {
   calendar_info?: ParsedDetailsCalendarInfo | null;
 }
 
+/** A topic guests mention in reviews, with the number of reviews that mention it. */
+export interface ParsedDetailsReviewTag {
+  name: string | null;
+  label: string | null;
+  count: number | null;
+}
+
 export interface ParsedListing {
   room_id: string | null;
   url: string | null;
   name: string | null;
   title: string | null;
+  subtitle: string | null;
   coordinates: ParsedCoordinates;
+  neighborhood: string | null;
   price: ParsedListingPrice;
   rating: number | null;
   review_count: number | null;
@@ -259,12 +318,21 @@ export interface ParsedListingPrice {
   currency: string | null;
   original: Money | null;
   nights: number | null;
+  line_items: ParsedPriceLineItem[] | null;
 }
 
 export interface ParsedPagination {
   next_cursor: string | null;
   previous_cursor: string | null;
   page_cursors: string[];
+}
+
+/** One line of Airbnb's price details: the nightly rate times the nights, a fee, a tax, a discount (a negative amount) or the total. */
+export interface ParsedPriceLineItem {
+  label: string | null;
+  amount: number | null;
+  formatted: string | null;
+  original: Money | null;
 }
 
 export interface ParsedPriceResponse {
@@ -279,6 +347,7 @@ export interface ParsedPriceResponse {
   message?: string | null;
   max_guest_capacity?: number | null;
   can_instant_book?: boolean | null;
+  cancellation_terms: string | null;
   pets_allowed?: boolean | null;
   max_pet_count?: number | null;
   pet_disclaimer?: string | null;
@@ -293,7 +362,9 @@ export interface ParsedRateDetails {
   rate: Money | null;
   base_price: Money | null;
   discounts: ParsedRateDiscount[];
+  fees: ParsedRateFee[] | null;
   final_price: Money | null;
+  original_price: Money | null;
 }
 
 export type ParsedRateDetailsUnit = "night" | "month";
@@ -305,6 +376,12 @@ export interface ParsedRateDiscount {
 }
 
 export type ParsedRateDiscountType = "weekly_stay_discount" | "monthly_stay_discount" | "long_stay_discount" | "early_booking_discount" | "special_offer" | "airbnb_monthly_stay_savings" | "unknown";
+
+/** A charge Airbnb adds to the stay price, such as taxes, a cleaning fee or a service fee. */
+export interface ParsedRateFee {
+  label: string | null;
+  amount: Money;
+}
 
 export interface ParsedReviewItem {
   id: string | null;
@@ -319,8 +396,12 @@ export interface ParsedReviewItem {
   reviewer_location: string | null;
   reviewer_tenure: string | null;
   reviewer_is_superhost: boolean | null;
+  stay_highlight: string | null;
+  room_name: string | null;
+  translated_comments: string | null;
   review_photo_urls: string[];
   response: string | null;
+  response_localized_date: string | null;
 }
 
 export interface ParsedReviewsResponse {

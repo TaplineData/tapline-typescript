@@ -45,6 +45,13 @@ export interface GetTweetParams {
   cache_max_age?: "1d" | "3d" | "7d" | "14d" | "30d" | null;
 }
 
+export interface GetUserHighlightsParams {
+  /** X handle, with or without a leading @: 1 to 15 letters, digits or underscores. x.com's own page names (explore, home, search, ...) are rejected. */
+  handle: string;
+  /** The `pagination.next_cursor` of the previous page, passed back unchanged. Leave it empty for the first page. */
+  cursor?: string;
+}
+
 export interface GetUserTweetsParams {
   /** X handle, with or without a leading @: 1 to 15 letters, digits or underscores. x.com's own page names (explore, home, search, ...) are rejected. */
   handle: string;
@@ -122,6 +129,8 @@ export interface TwitterAssetPricePoint {
 export interface TwitterBioEntities {
   urls?: TwitterUrlEntity[];
   user_mentions?: TwitterBioMention[];
+  /** Bio hashtags: each hashtag in the bio, without the #; null when the bio has none. */
+  hashtags: TwitterTextEntity[] | null;
 }
 
 export interface TwitterBioMention {
@@ -203,6 +212,8 @@ export interface TwitterCommunityResponse {
   rules?: TwitterCommunityRule[];
   topic?: string;
   join_policy?: string;
+  /** Join question: the question the community asks people who join; empty when it asks none; null when X sends none. */
+  join_question: string | null;
   default_banner?: TwitterCommunityImage;
   custom_banner?: TwitterCommunityImage;
 }
@@ -225,9 +236,23 @@ export interface TwitterEntities {
   smart_tags?: TwitterSmartTag[];
 }
 
+export interface TwitterHighlightsPagination {
+  /** Pass back as `cursor` for the next page; null on the last page. */
+  next_cursor: string | null;
+}
+
+export interface TwitterHighlightsResponse {
+  tweets: TwitterPost[];
+  pagination: TwitterHighlightsPagination;
+}
+
 export interface TwitterMedia {
   id?: string;
   source_post_id?: string;
+  /** Video title the author gave the media; null when none. */
+  title: string | null;
+  /** Video description the author gave the media; null when none. */
+  description: string | null;
   /** Alt text the author wrote for the image. */
   alt_text?: string;
   expanded_url?: string;
@@ -255,6 +280,8 @@ export interface TwitterMedia {
 
 export interface TwitterMediaTag {
   user_id?: string;
+  /** The tagged account's X handle; null when X sends none. */
+  handle: string | null;
   name?: string;
   type?: string;
 }
@@ -318,6 +345,8 @@ export interface TwitterPost {
   is_note_post: boolean;
   /** Edited: the post has more than one version. */
   is_edited?: boolean;
+  /** Is translatable: X offers a translation of the post; only where X says, as on the `/tweet` post. */
+  is_translatable?: boolean;
   /** Is paid promotion: the author marked the post as a paid promotion. */
   is_paid_promotion?: boolean;
   /** The post's media is marked as AI-generated. */
@@ -346,6 +375,8 @@ export interface TwitterProfileResponse {
   name?: string;
   /** Bio: the profile description. */
   bio?: string;
+  /** Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none; absent on community members and creator, which x.com sends without a profile. */
+  bio_language?: string | null;
   /** Profile URL on x.com. */
   url?: string;
   /** Website: the link in the profile's website field. */
@@ -366,8 +397,18 @@ export interface TwitterProfileResponse {
   highlighted_post_count?: number;
   /** Seed post count X reports for the account. */
   user_seed_post_count?: number;
-  /** Business affiliates count: accounts affiliated with this business account. */
+  /** Business affiliates count: accounts affiliated with this business account; 0 when X lists none. */
   business_affiliate_count?: number;
+  /** Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  like_count?: number | null;
+  /** Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  listed_count?: number | null;
+  /** Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  fast_follower_count?: number | null;
+  /** Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  normal_follower_count?: number | null;
+  /** Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it. */
+  is_unavailable: false;
   /** Protected: true when only approved followers see the account's posts. */
   is_protected?: boolean;
   /** Possibly sensitive: X marks the account's media as possibly sensitive. */
@@ -382,6 +423,10 @@ export interface TwitterProfileResponse {
   has_hidden_subscriptions?: boolean;
   /** Can highlight posts: the account can add posts to a Highlights tab. */
   can_highlight_posts?: boolean;
+  /** Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  can_dm?: boolean | null;
+  /** Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  can_media_tag?: boolean | null;
   /** Account created: when the account joined X, ISO 8601 UTC. */
   created_at?: string;
   /** Verified since: when the account's verification started, ISO 8601 UTC. */
@@ -391,6 +436,8 @@ export interface TwitterProfileResponse {
   location?: string;
   bio_entities?: TwitterBioEntities;
   identity_label?: TwitterUserLabel;
+  /** Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot; absent on community members and creator, which x.com sends without a profile. */
+  is_automated?: boolean | null;
   /** Verified type (account type): `Business` or `Government` for a gold or grey checkmark. */
   verified_type?: string;
   /** Professional account type, `Business` or `Creator`; left out for a personal account. */
@@ -405,6 +452,16 @@ export interface TwitterProfileResponse {
   parody_commentary_fan_label?: string;
   /** Profile translatable: X offers a translation of the bio. */
   is_profile_translatable?: boolean;
+  /** Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  is_translator?: boolean | null;
+  /** Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  has_custom_timelines?: boolean | null;
+  /** Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  has_graduated_access?: boolean | null;
+  /** Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata; absent on community members and creator, which x.com sends without a profile. */
+  profile_interstitial_type?: string | null;
+  /** Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  has_default_profile?: boolean | null;
   /** Default profile image: true when the account keeps X's anonymous default picture. */
   has_default_profile_image?: boolean;
   /** Profile image shape: `Circle`, or `Square` for a business account. */
@@ -441,6 +498,10 @@ export interface TwitterSmartTag {
 export interface TwitterTextEntity {
   text?: string;
   indices?: number[];
+}
+
+export interface TwitterTrendingResponse {
+  tweets: TwitterPost[];
 }
 
 export interface TwitterTweetResponse {
@@ -501,6 +562,8 @@ export interface TwitterTweetResponse {
   is_note_post: boolean;
   /** Edited: the post has more than one version. */
   is_edited?: boolean;
+  /** Is translatable: X offers a translation of the post; only where X says, as on the `/tweet` post. */
+  is_translatable?: boolean;
   /** Is paid promotion: the author marked the post as a paid promotion. */
   is_paid_promotion?: boolean;
   /** The post's media is marked as AI-generated. */
@@ -538,6 +601,8 @@ export interface TwitterUser {
   name?: string;
   /** Bio: the profile description. */
   bio?: string;
+  /** Bio language: the language code X detected for the bio, `und` when it could not tell; null when X sends none; absent on community members and creator, which x.com sends without a profile. */
+  bio_language?: string | null;
   /** Profile URL on x.com. */
   url?: string;
   /** Website: the link in the profile's website field. */
@@ -558,8 +623,18 @@ export interface TwitterUser {
   highlighted_post_count?: number;
   /** Seed post count X reports for the account. */
   user_seed_post_count?: number;
-  /** Business affiliates count: accounts affiliated with this business account. */
+  /** Business affiliates count: accounts affiliated with this business account; 0 when X lists none. */
   business_affiliate_count?: number;
+  /** Likes: how many posts the account has liked; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  like_count?: number | null;
+  /** Listed count: how many public lists include the account; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  listed_count?: number | null;
+  /** Fast followers: followers X counts in its fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  fast_follower_count?: number | null;
+  /** Normal followers: followers outside X's fast-follower tier; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  normal_follower_count?: number | null;
+  /** Unavailable: false for an account X shows; a community lists a suspended or deactivated member as `{id, is_unavailable: true}`, and `/profile` answers 403 for it. */
+  is_unavailable: false;
   /** Protected: true when only approved followers see the account's posts. */
   is_protected?: boolean;
   /** Possibly sensitive: X marks the account's media as possibly sensitive. */
@@ -574,6 +649,10 @@ export interface TwitterUser {
   has_hidden_subscriptions?: boolean;
   /** Can highlight posts: the account can add posts to a Highlights tab. */
   can_highlight_posts?: boolean;
+  /** Can DM: anyone can send the account a direct message; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  can_dm?: boolean | null;
+  /** Can tag media: other accounts can tag the account in photos; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  can_media_tag?: boolean | null;
   /** Account created: when the account joined X, ISO 8601 UTC. */
   created_at?: string;
   /** Verified since: when the account's verification started, ISO 8601 UTC. */
@@ -583,6 +662,8 @@ export interface TwitterUser {
   location?: string;
   bio_entities?: TwitterBioEntities;
   identity_label?: TwitterUserLabel;
+  /** Is automated: X labels the account as a bot run by another account, named in `identity_label`; null when X sends no label slot; absent on community members and creator, which x.com sends without a profile. */
+  is_automated?: boolean | null;
   /** Verified type (account type): `Business` or `Government` for a gold or grey checkmark. */
   verified_type?: string;
   /** Professional account type, `Business` or `Creator`; left out for a personal account. */
@@ -597,6 +678,16 @@ export interface TwitterUser {
   parody_commentary_fan_label?: string;
   /** Profile translatable: X offers a translation of the bio. */
   is_profile_translatable?: boolean;
+  /** Is translator: the account is an X volunteer translator; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  is_translator?: boolean | null;
+  /** Has custom timelines: the account made custom timelines; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  has_custom_timelines?: boolean | null;
+  /** Graduated access: X granted the account graduated access; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  has_graduated_access?: boolean | null;
+  /** Profile interstitial type: the warning X shows before the profile, such as `sensitive_media` or `fake_account`; empty when there is none; null when X sends no profile metadata; absent on community members and creator, which x.com sends without a profile. */
+  profile_interstitial_type?: string | null;
+  /** Default profile: the account keeps X's default theme and banner; only on `/profile` by handle and the account's own posts on `/user-tweets`, null when X sends none. */
+  has_default_profile?: boolean | null;
   /** Default profile image: true when the account keeps X's anonymous default picture. */
   has_default_profile_image?: boolean;
   /** Profile image shape: `Circle`, or `Square` for a business account. */

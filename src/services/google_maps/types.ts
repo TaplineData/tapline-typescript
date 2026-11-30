@@ -1040,11 +1040,15 @@ export interface GoogleMapsReview {
   edited_at: string | null;
   /** Published ago, such as `2 weeks ago`. */
   relative_date: string | null;
+  /** Month the reviewer visited, ISO 8601 year and month, such as `2026-11`. */
+  visit_date: string | null;
   author: GoogleMapsContributorSummary | null;
   place: GoogleMapsPlaceSummary | null;
   details: GoogleMapsReviewDetail[];
   owner_response: GoogleMapsReviewOwnerResponse | null;
   source: GoogleMapsReviewSource | null;
+  /** Visit date as Google prints it, such as `Visited in November`. */
+  visit_label: string | null;
   photos: GoogleMapsPhoto[];
 }
 
@@ -1066,6 +1070,8 @@ export interface GoogleMapsReviewDetail {
 
 export interface GoogleMapsReviewOwnerResponse {
   text: string | null;
+  /** The reply in the answer's language, when Google translates it. */
+  translated_text: string | null;
   language: string | null;
   report_url: string | null;
   created_at: string | null;
@@ -1107,9 +1113,13 @@ export interface GoogleMapsReviewTopic {
   mention_breakdown: GoogleMapsTopicMentionCount[];
 }
 
-/** Up to `limit` reviews a page (1 to 60, default 20) in `sort` order; `pagination.next_cursor` asks for the next page. The place's overall rating and review count come from `/v1/google-maps/places/{feature_id}`. */
+/** Up to `limit` reviews a page (1 to 60, default 20) in `sort` order; `pagination.next_cursor` asks for the next page. `rating` and `review_count` are the place's own overall rating and total review count, null when Google has no such place. */
 export interface GoogleMapsReviewsPage {
   reviews: GoogleMapsReview[];
+  /** The place's overall rating, 1 to 5. */
+  rating: number | null;
+  /** The place's total review count. */
+  review_count: number | null;
   query: GoogleMapsReviewsQuery;
   pagination: GoogleMapsCursorPagination;
 }

@@ -8,7 +8,7 @@ import type { AnySchema } from 'ajv';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 
 import type { TaplineClient } from '../src/index.js';
-import type { GetAdParams, GetAdReportParams, GetAdTransparencyParams, GetAdvertiserAudienceParams, GetAdvertiserParams, ListAdReportAdvertisersParams, ListAdVersionsParams, SearchAdsParams, SearchAdvertisersParams } from '../src/services/facebook_ad_library/types.js';
+import type { GetAdParams, GetAdReportParams, GetAdTransparencyParams, GetAdvertiserAudienceParams, GetAdvertiserParams, ListAdReportAdvertisersParams, ListAdVersionsParams, SearchAdsParams, SearchAdsWithTransparencyParams, SearchAdvertisersParams } from '../src/services/facebook_ad_library/types.js';
 import { TaplineError } from '../src/errors.js';
 import { typeAt, unknownKeys, valueAt } from './schema-walk.js';
 
@@ -31,6 +31,7 @@ interface Method {
 
 const METHODS: Record<string, Method> = {
   search_ads: { response: 'FacebookAdSearchPage', isArray: false, call: (c, i) => c.facebookAdLibrary.searchAds(i.params as unknown as SearchAdsParams) },
+  search_ads_with_transparency: { response: 'FacebookAdSearchPageWithTransparency', isArray: false, call: (c, i) => c.facebookAdLibrary.searchAdsWithTransparency(i.params as unknown as SearchAdsWithTransparencyParams) },
   get_ad: { response: 'FacebookAd', isArray: false, call: (c, i) => c.facebookAdLibrary.getAd(i.params as unknown as GetAdParams) },
   get_ad_transparency: { response: 'FacebookAdTransparency', isArray: false, call: (c, i) => c.facebookAdLibrary.getAdTransparency(i.params as unknown as GetAdTransparencyParams) },
   search_advertisers: { response: 'FacebookAdvertiserSuggestions', isArray: false, call: (c, i) => c.facebookAdLibrary.searchAdvertisers(i.params as unknown as SearchAdvertisersParams) },

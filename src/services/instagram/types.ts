@@ -221,23 +221,48 @@ export interface InstagramCaption {
   has_translation?: boolean | null;
 }
 
+/** An Instagram comment: its text, likes, time, link, hashtags, mentions, GIF and its commenter (author). */
 export interface InstagramComment {
+  /** Comment ID. */
   id: string;
   parent_comment_id?: string | null;
+  /** Text of the comment; empty for a GIF alone. */
   text: string;
+  /** Comment link. */
   url: string;
+  /** Likes on the comment. */
   like_count?: number | null;
+  /** Replies count; logged-out Instagram does not send it, so it is null. */
   reply_count?: number | null;
   restriction_reason?: string | null;
+  /** Posted at: when the comment was written. */
   created_at?: string | null;
+  /** Commenter: the author's user ID, username, profile picture and verified flag. */
   author?: InstagramUser | null;
+  /** Hashtags written in the comment. */
   hashtags?: string[];
+  /** Mentions: the usernames the comment tags. */
   mentions?: string[];
   has_translation?: boolean | null;
+  /** Media: the GIF the comment carries; null for a text comment. */
+  gif_media?: InstagramCommentGif | null;
 }
 
+/** A GIF attached to a comment. */
+export interface InstagramCommentGif {
+  /** GIF ID. */
+  id: string;
+  /** The GIF file on Instagram's own CDN. */
+  url?: string | null;
+}
+
+/** A page of a post's comments, newest first, each with its commenter in `author`. */
 export interface InstagramCommentsResponse {
+  /** Comments: up to 24 per page, each with its commenter. */
   comments: InstagramComment[];
+  /** Total comments: the post's comment count; null when Instagram shows the post to logged-in viewers only. */
+  total_comment_count: number | null;
+  /** Next page: pass next_cursor as cursor while has_more is true. */
   pagination: InstagramPagination;
 }
 
@@ -569,6 +594,8 @@ export interface InstagramStory {
   expires_at?: string | null;
   owner?: InstagramUser | null;
   collaborators?: InstagramUser[] | null;
+  /** The account whose post the story reshares; null for a story that reshares nothing. */
+  reshared_post_author?: InstagramUser | null;
   audio?: InstagramAudio | null;
   mentions?: InstagramStoryMention[] | null;
   attributions?: InstagramAttribution[] | null;

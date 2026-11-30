@@ -61,6 +61,33 @@ export interface FacebookAdCard {
   moderation: FacebookAdModeration;
 }
 
+/** One Ad Library ad with its transparency: reach estimate, gender and age split, beneficiary and payers, targeted or reached countries, and the advertiser's page entity type and profile-page flag. */
+export interface FacebookAdCardWithTransparency {
+  /** Ad archive ID: the ad's Ad Library ID. */
+  ad_archive_id: string | null;
+  ad_id: string | null;
+  /** Ad text: headline, body, caption and link description. */
+  text: FacebookAdText;
+  /** Ad Library URL of the ad. */
+  url: string | null;
+  /** Advertiser: the page that runs the ad. */
+  page: FacebookPage;
+  regulation: FacebookAdRegulation;
+  /** Collation ID and count: versions of one creative. */
+  collation: FacebookAdCollation;
+  /** Ad categories, such as political or housing. */
+  categories: FacebookCode[];
+  disclaimer: FacebookAdDisclaimer;
+  /** Media and call to action: images, videos, cards, link and display format. */
+  creative: FacebookAdCreative;
+  performance: FacebookAdPerformance;
+  /** Ad status, run dates and platforms. */
+  delivery: FacebookAdDelivery;
+  moderation: FacebookAdModeration;
+  /** The ad's transparency, as `/ad-library/ads/{ad_id}/transparency` answers it; null when Facebook has no transparency for this ad. */
+  transparency: FacebookAdTransparency | null;
+}
+
 /** One carousel card: its own copy, link, call to action and image or video. */
 export interface FacebookAdCarouselCard {
   title: string | null;
@@ -84,6 +111,8 @@ export interface FacebookAdCreative {
   link_url: string | null;
   extra_links: string[];
   branded_content: FacebookPage | null;
+  /** The creator's page or Instagram account a partnership ad runs as; null when the ad runs as the advertiser. */
+  creator_page: FacebookPage | null;
   /** Display format, such as `IMAGE`, `VIDEO` or `DCO`. */
   display_format: FacebookCode;
   /** Call to action type and text, such as `LEARN_MORE` / `Learn more`. */
@@ -109,7 +138,7 @@ export interface FacebookAdDelivery {
   is_active: boolean | null;
   /** Start date the ad began running, ISO 8601. */
   start_at: string | null;
-  /** End date: when the ad stopped, or the last day seen running. */
+  /** End date: when the ad stopped; null while it runs (see last_seen_at). */
   end_at: string | null;
   last_seen_at: string | null;
   /** Platforms the ad runs on, such as Facebook and Instagram. */
@@ -211,15 +240,21 @@ export interface FacebookAdSearchPage {
   pagination: FacebookCursorPagination;
 }
 
+/** One page of Ad Library ads, 10 ads per page, each with its transparency, and the cursor for the next page. */
+export interface FacebookAdSearchPageWithTransparency {
+  ads: FacebookAdCardWithTransparency[];
+  pagination: FacebookCursorPagination;
+}
+
 /** The ad's copy: headline (title), ad text (body), link caption and link description. */
 export interface FacebookAdText {
-  /** Ad title (headline). */
+  /** Ad title (headline); the first card's when the ad has only a `{{product.name}}` placeholder or none. */
   title: string | null;
-  /** Ad text (body copy). */
+  /** Ad text (body copy); the first card's when the ad has only a placeholder or none. */
   body: string | null;
   /** Link caption, such as the site's domain. */
   caption: string | null;
-  /** Link description under the headline. */
+  /** Link description under the headline; the first card's when the ad has only a placeholder or none. */
   link_description: string | null;
   extra_texts: string[];
 }
@@ -227,6 +262,8 @@ export interface FacebookAdText {
 export interface FacebookAdTransparency {
   ad_archive_id: string;
   status: FacebookAdTransparencyStatus;
+  /** Advertiser: the page that runs the ad, with its entity type. */
+  advertiser: FacebookAdTransparencyAdvertiser | null;
   payer_beneficiary: FacebookPayerBeneficiary[];
   targets_eu: boolean | null;
   eu: FacebookRegionTransparency | null;
@@ -236,6 +273,19 @@ export interface FacebookAdTransparency {
   financial_services: FacebookFinancialServicesDisclosure[];
   verified_voice_types: FacebookCode[];
   violation_types: string[];
+}
+
+/** The page that runs the ad: its about text, political spend, profile-page flag and cover photo. */
+export interface FacebookAdTransparencyAdvertiser {
+  spend: FacebookAdvertiserSpend;
+  is_restricted: boolean | null;
+  page: FacebookPage;
+  /** The page's about text. */
+  about: string | null;
+  /** Whether the page is shown as a profile. */
+  is_profile_page: boolean | null;
+  is_delegate_page_with_linked_primary_profile: boolean | null;
+  cover_photo_url: string | null;
 }
 
 export interface FacebookAdTransparencyStatus {
@@ -708,6 +758,35 @@ export type ReportPeriod = "yesterday" | "last_7_days" | "last_30_days" | "last_
 export type ReportSort = "spend" | "ads";
 
 export interface SearchAdsParams {
+  /** `pagination.next_cursor` from the previous page; empty for the first page. */
+  cursor?: string;
+  /** Search text. */
+  query?: string | null;
+  /** Only this advertiser's ads: `advertisers[].page.page_id` from `/ad-library/advertisers/search`. Send this or `query`. */
+  page_id?: string | null;
+  /** Match any of the words or the exact phrase. */
+  match?: AdMatch;
+  /** ISO 3166-1 alpha-2 country, upper case, or `ALL`. */
+  country?: string;
+  /** Running, stopped or both. */
+  status?: AdStatus;
+  /** Ad category. */
+  ad_type?: AdType;
+  /** Creative format. */
+  media_type?: AdMediaType;
+  /** Only ads shown on these platforms; repeat the parameter for several. */
+  platforms?: AdPlatform[];
+  /** Only ads in these ISO 639-1 languages, such as `en`; repeat for several. */
+  languages?: string[];
+  /** Only ads shown on this day or later. */
+  delivered_after?: string | null;
+  /** Only ads shown on this day or earlier. */
+  delivered_before?: string | null;
+  /** Result order. */
+  sort?: AdSort;
+}
+
+export interface SearchAdsWithTransparencyParams {
   /** `pagination.next_cursor` from the previous page; empty for the first page. */
   cursor?: string;
   /** Search text. */

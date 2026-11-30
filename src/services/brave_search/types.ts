@@ -317,7 +317,7 @@ export interface BraveSearchGoggleRules {
   boost: number;
   downrank: number;
   discard: number;
-  default: string | null;
+  default?: string | null;
 }
 
 export interface BraveSearchIcon {
@@ -411,7 +411,7 @@ export interface BraveSearchNewsPage {
   pagination: BraveSearchCursorPagination;
 }
 
-/** One news article: title, snippet (description), link, publisher (source, site), how long ago it was published (age_label) and its thumbnail image. */
+/** One news article: title, snippet (description), link, publisher (source, site), publish date (published_at, age_label) and its thumbnail image. */
 export interface BraveSearchNewsResult {
   /** Headline. */
   title: string;
@@ -421,6 +421,8 @@ export interface BraveSearchNewsResult {
   /** Article URL. */
   url: string;
   is_live: boolean;
+  /** Publish date, ISO 8601 UTC, read from age_label at fetch time: `3 hours ago` gives that time to the minute, `October 21, 2026` gives midnight UTC that day. */
+  published_at: string | null;
   /** Publish date as Brave prints it, such as `1 day ago`. */
   age_label: string | null;
   /** Site the article is on: hostname and favicon. */
@@ -429,7 +431,7 @@ export interface BraveSearchNewsResult {
   source: BraveSearchSource | null;
   /** Rank of the result on the page, from 1. */
   position?: number;
-  /** Article image (thumbnail). */
+  /** Article image (thumbnail): the source image (url) and Brave's copy (proxied_url). */
   thumbnail: BraveSearchImage | null;
 }
 
@@ -977,6 +979,7 @@ export interface BraveSearchSportsFixture {
   bulletins?: BraveSearchUnobservedObject | null;
   sport: string;
   type: string;
+  video?: BraveSearchSportsFixtureVideo | null;
 }
 
 export interface BraveSearchSportsFixtureEventsItem {
@@ -1817,6 +1820,13 @@ export interface BraveSearchSportsFixtureTeamsHome {
   logo_url: string;
 }
 
+export interface BraveSearchSportsFixtureVideo {
+  url: string;
+  duration_seconds: number | null;
+  type: string;
+  thumbnail: string | null;
+}
+
 export interface BraveSearchSportsGames {
   games: BraveSearchGame[];
   team?: BraveSearchTeam;
@@ -1893,7 +1903,7 @@ export interface BraveSearchStandingsGroup {
   stage?: string;
 }
 
-/** One autocomplete suggestion: the completed query (text) and its type (query or entity); an entity also has a name, description, category and image. */
+/** One autocomplete suggestion: the completed query (text), its type (query or entity) and its relevance rank (position); an entity also has a name, description, category and image. */
 export interface BraveSearchSuggestion {
   /** Entity name. */
   name?: string;
@@ -1906,6 +1916,8 @@ export interface BraveSearchSuggestion {
   /** Type: `query` or `entity`. */
   type: string;
   is_logo?: boolean;
+  /** Relevance rank in Brave's list, from 1: the most relevant suggestion is 1. */
+  position: number;
   /** Entity image. */
   image_url?: string;
 }
@@ -2531,6 +2543,7 @@ export interface BraveSearchWebPageRichResultsItem {
   subtype: string;
   provider: BraveSearchWebPageRichResultsItemProvider;
   flights: BraveSearchUnobservedObject | null;
+  flightstatus?: BraveSearchUnobservedObject | null;
   definitions: BraveSearchWebPageRichResultsItemDefinitions | null;
   web3: BraveSearchWebPageRichResultsItemWeb3 | null;
   stock: BraveSearchWebPageRichResultsItemStock | null;
@@ -2548,6 +2561,7 @@ export interface BraveSearchWebPageRichResultsItem {
   timezones: BraveSearchWebPageRichResultsItemTimezones | null;
   colorpicker: BraveSearchWebPageRichResultsItemColorpicker | null;
   football?: BraveSearchWebPageRichResultsItemFootball;
+  us_midterms?: BraveSearchWebPageRichResultsItemUsMidterms | null;
 }
 
 export interface BraveSearchWebPageRichResultsItemAiAnswer {
@@ -2558,6 +2572,41 @@ export interface BraveSearchWebPageRichResultsItemAiAnswer {
   trigger: boolean;
   possible: boolean;
   context: BraveSearchUnobservedObject[];
+  cached?: BraveSearchWebPageRichResultsItemAiAnswerCachedItem[];
+}
+
+/** One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `followups` and `enrichments`. */
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItem {
+  title?: string;
+  snippet?: string;
+  text?: string;
+  url?: string;
+  type: string;
+  enrichments?: BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments;
+  followups?: string[];
+  delta?: string;
+  favicon_url?: string;
+}
+
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments {
+  urls: string[];
+  reference_urls: string[];
+  context_urls: string[];
+  entities: BraveSearchUnobservedObject[];
+  raw_response: string;
+  references: BraveSearchUnobservedObject[];
+  qa: BraveSearchUnobservedObject[];
+  context: BraveSearchUnobservedObject[];
+  context_results: BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsContextResultsItem[];
+  images: BraveSearchUnobservedObject[];
+}
+
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsContextResultsItem {
+  title: string;
+  description: string;
+  url: string;
+  hostname: string;
+  favicon_url: string;
 }
 
 export interface BraveSearchWebPageRichResultsItemCalculator {
@@ -2651,6 +2700,7 @@ export interface BraveSearchWebPageRichResultsItemData {
   coin_id?: string;
   from_language?: string;
   to_language?: string;
+  names_language?: boolean;
   lang?: string;
   answer?: number;
   duration_seconds?: number | null;
@@ -2660,6 +2710,7 @@ export interface BraveSearchWebPageRichResultsItemData {
   word?: string;
   non_altered_word?: string | null;
   type?: string | null;
+  from_query?: boolean;
   phrase?: string;
   is_generic?: boolean;
   subintent?: string;
@@ -2976,6 +3027,53 @@ export interface BraveSearchWebPageRichResultsItemUnixtimestampConversion {
   input_ts: number;
 }
 
+export interface BraveSearchWebPageRichResultsItemUsMidterms {
+  source_url: string;
+  updated_at: string | null;
+  races: BraveSearchWebPageRichResultsItemUsMidtermsRace[];
+  mode: string;
+  stale: boolean;
+  source: string;
+  chambers: BraveSearchWebPageRichResultsItemUsMidtermsChamber[];
+  house_calls: Record<string, string>;
+  house_leading: Record<string, string>;
+}
+
+export interface BraveSearchWebPageRichResultsItemUsMidtermsCandidate {
+  name: string;
+  party: string | null;
+  votes: number | null;
+  pct: number | null;
+  winner: boolean;
+  incumbent: boolean;
+}
+
+export interface BraveSearchWebPageRichResultsItemUsMidtermsChamber {
+  total: number;
+  office: string;
+  majority: number;
+  seats_up: number;
+  won: Record<string, number>;
+  not_up: Record<string, number>;
+  uncalled: number;
+  net: Record<string, number>;
+}
+
+export interface BraveSearchWebPageRichResultsItemUsMidtermsRace {
+  id: string;
+  state: string;
+  office: string;
+  district?: number;
+  special: boolean;
+  candidates: BraveSearchWebPageRichResultsItemUsMidtermsCandidate[];
+  pct_reporting: number | null;
+  called: boolean;
+  runoff: boolean;
+  competitive: boolean;
+  polls_close_utc?: string | null;
+  held_by?: string | null;
+}
+
 export interface BraveSearchWebPageRichResultsItemWeather {
   location: BraveSearchWebPageRichResultsItemWeatherLocation;
   current_time_iso: string;
@@ -3182,6 +3280,7 @@ export interface BraveSearchWebResult {
   software: BraveSearchWebResultSoftware | null;
   content_type: string | null;
   boosted?: boolean;
+  untranslated_src?: string | null;
   organization?: BraveSearchWebResultOrganization;
   /** Rank of the result on the page, from 1. */
   position: number;
@@ -3213,17 +3312,32 @@ export interface BraveSearchWebResultArticlePublisher {
   thumbnail?: BraveSearchImage;
 }
 
+/** A book: title, price, rating, publication date (date), authors and page count; Brave omits each part it does not know. */
 export interface BraveSearchWebResultBook {
   title: string;
-  rating: BraveSearchRating;
+  price?: BraveSearchWebResultBookPrice;
+  rating?: BraveSearchRating;
+  /** Publication date as Brave sends it, such as `1925`. */
+  date?: string | null;
+  date_as_sent?: boolean | number | string | BraveSearchUnobservedObject;
   author: BraveSearchWebResultBookAuthorItem[];
-  pages: number;
+  pages?: number;
 }
 
 export interface BraveSearchWebResultBookAuthorItem {
   name: string;
-  url: string;
+  url?: string;
   type: string;
+}
+
+export interface BraveSearchWebResultBookPrice {
+  price: BraveSearchWebResultBookPricePrice;
+}
+
+export interface BraveSearchWebResultBookPricePrice {
+  amount: number | null;
+  amount_as_sent?: boolean | number | string | BraveSearchUnobservedObject;
+  currency: string;
 }
 
 export interface BraveSearchWebResultCreativeWork {
