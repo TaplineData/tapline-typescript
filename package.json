@@ -1,6 +1,6 @@
 {
   "name": "@tapline/client",
-  "version": "0.2.28",
+  "version": "0.2.29",
   "description": "Typed TypeScript SDK for Tapline's web scraping APIs for YouTube, Airbnb, GMGN, GeckoTerminal, GoPlus Security, Pons Family, Twitter (X), Pinterest, Instagram, Pump.fun, TikTok, Birdeye, LinkedIn, imovelweb, Zillow, Expedia, Brave Search, Bing, Indeed, Facebook Ad Library, Facebook Marketplace, Facebook, Google Maps and DuckDuckGo.",
   "license": "MIT",
   "type": "module",
