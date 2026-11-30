@@ -1821,6 +1821,7 @@ export interface BraveSearchSportsFixtureTeamsHome {
 }
 
 export interface BraveSearchSportsFixtureVideo {
+  title?: string;
   url: string;
   duration_seconds: number | null;
   type: string;
