@@ -26,6 +26,8 @@ import { FacebookAdLibraryClient } from './services/facebook_ad_library/client.j
 import { FacebookMarketplaceClient } from './services/facebook_marketplace/client.js';
 import { GoogleMapsClient } from './services/google_maps/client.js';
 import { AccountClient } from './services/account/client.js';
+import { BingClient } from './services/bing/client.js';
+import { DuckduckgoClient } from './services/duckduckgo/client.js';
 
 export class TaplineClient {
   readonly airbnb: AirbnbClient;
@@ -52,6 +54,8 @@ export class TaplineClient {
   readonly facebookMarketplace: FacebookMarketplaceClient;
   readonly googleMaps: GoogleMapsClient;
   readonly account: AccountClient;
+  readonly bing: BingClient;
+  readonly duckduckgo: DuckduckgoClient;
 
   constructor(config: TaplineClientConfig = {}) {
     const base = new BaseClient(config);
@@ -79,5 +83,7 @@ export class TaplineClient {
     this.facebookMarketplace = new FacebookMarketplaceClient(base);
     this.googleMaps = new GoogleMapsClient(base);
     this.account = new AccountClient(base);
+    this.bing = new BingClient(base);
+    this.duckduckgo = new DuckduckgoClient(base);
   }
 }
