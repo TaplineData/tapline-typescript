@@ -28,6 +28,7 @@ import { GoogleMapsClient } from './services/google_maps/client.js';
 import { AccountClient } from './services/account/client.js';
 import { BingClient } from './services/bing/client.js';
 import { DuckduckgoClient } from './services/duckduckgo/client.js';
+import { GeminiClient } from './services/gemini/client.js';
 
 export class TaplineClient {
   readonly airbnb: AirbnbClient;
@@ -56,6 +57,7 @@ export class TaplineClient {
   readonly account: AccountClient;
   readonly bing: BingClient;
   readonly duckduckgo: DuckduckgoClient;
+  readonly gemini: GeminiClient;
 
   constructor(config: TaplineClientConfig = {}) {
     const base = new BaseClient(config);
@@ -85,5 +87,6 @@ export class TaplineClient {
     this.account = new AccountClient(base);
     this.bing = new BingClient(base);
     this.duckduckgo = new DuckduckgoClient(base);
+    this.gemini = new GeminiClient(base);
   }
 }
