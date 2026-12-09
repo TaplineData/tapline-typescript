@@ -24,6 +24,8 @@ export interface ChatGPTAnswer {
   text: string;
   /** The tables in `markdown`, as rows. */
   tables: ChatGPTAnswerTable[];
+  /** Link that opens ChatGPT with the prompt filled in, to check the answer by hand. Not a share link: guest chats cannot be shared. */
+  check_url: string;
   cited_sources: ChatGPTAnswerSource[];
   /** Every result ChatGPT's searches returned, the cited ones included. */
   retrieved_sources: ChatGPTAnswerSource[];
