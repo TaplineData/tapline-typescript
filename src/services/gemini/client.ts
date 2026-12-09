@@ -6,7 +6,7 @@ import type { AnswerParams, GeminiAnswer } from './types.js';
 export class GeminiClient {
   constructor(private readonly base: BaseClient) {}
 
-  /** Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 2 credits. */
+  /** Ask Gemini a question and get its answer with the sources it cites. A failed answer is not charged. Costs 5 credits. */
   async answer(params: AnswerParams): Promise<GeminiAnswer> {
     return this.base.get<GeminiAnswer>('/v1/gemini/answer', { ...params });
   }

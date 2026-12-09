@@ -29,7 +29,7 @@ If you omit `apiKey`, the client reads `TAPLINE_API_KEY` in Node.js. Keep the ke
 
 | Method | What it does | Inputs | Credits |
 | --- | --- | --- | --- |
-| `answer` | Ask Gemini a question and get its answer with the sources it cites | `prompt`, optional `country` and `retry_on_refusal` | 2 |
+| `answer` | Ask Gemini a question and get its answer with the sources it cites | `prompt`, optional `country` and `retry_on_refusal` | 5 |
 
 ## Ask a question
 
