@@ -47,7 +47,7 @@ for (const question of answer.follow_up_questions) {
 }
 ```
 
-An answer takes about 10 seconds. Send several at once with `Promise.all`.
+An answer takes 10 to 30 seconds, and a failed answer can take up to about 90 seconds, so set `maxRetries` low (for example `new TaplineClient({ maxRetries: 0 })`). Send several at once with `Promise.all`.
 
 ## Read the response
 

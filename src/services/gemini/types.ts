@@ -96,9 +96,9 @@ export interface GeminiAnswerCitation {
   snippet: string | null;
   /** Source URL with the text fragment that highlights the quoted passage. */
   highlight_url: string | null;
-  /** Start of `matched_text` in `markdown`, counted in characters. */
+  /** Start of `matched_text` in `markdown`, counted in Unicode code points. */
   start_index: number;
-  /** End of `matched_text` in `markdown`, counted in characters. */
+  /** End of `matched_text` in `markdown`, counted in Unicode code points. */
   end_index: number;
 }
 
@@ -218,15 +218,15 @@ export interface GeminiAnswerLocation {
 }
 
 export interface GeminiAnswerPayloadValues {
-  reply_14: boolean | null;
-  reply_23: boolean | null;
-  reply_43: boolean | null;
-  reply_46: number | null;
-  reply_57: boolean | null;
-  reply_58: number | null;
-  reply_59: number | null;
-  reply_63: number | null;
-  answer_8: number | null;
+  unlabeled_reply_14: boolean | null;
+  unlabeled_reply_23: boolean | null;
+  unlabeled_reply_43: boolean | null;
+  unlabeled_reply_46: number | null;
+  unlabeled_reply_57: boolean | null;
+  unlabeled_reply_58: number | null;
+  unlabeled_reply_59: number | null;
+  unlabeled_reply_63: number | null;
+  unlabeled_answer_8: number | null;
 }
 
 export interface GeminiAnswerPricePoint {
@@ -320,9 +320,10 @@ export interface GeminiAnswerSource {
   thumbnail_url: string | null;
 }
 
-export interface GeminiAnswerSourceValue {
+export interface GeminiAnswerSourceCode {
   url: string | null;
-  value: number | null;
+  /** Gemini's unlabeled number for the source, as sent. */
+  unlabeled_code: number | null;
 }
 
 export interface GeminiAnswerStep {
@@ -341,9 +342,9 @@ export interface GeminiAnswerTable {
 export interface GeminiAnswerTermDefinition {
   term: string;
   definition: string;
-  /** Start of `term` in `markdown`. */
+  /** Start of `term` in `markdown`, counted in Unicode code points. */
   start_index: number;
-  /** End of `term` in `markdown`. */
+  /** End of `term` in `markdown`, counted in Unicode code points. */
   end_index: number;
 }
 
@@ -382,7 +383,7 @@ export interface GeminiAnswerUnlabeledFlags {
   /** Flag Gemini sends beside the location line. */
   location_line: (boolean | null)[];
   /** Gemini's number on each cited source (9 or 0 seen), with the source URL. */
-  cited_source_values: GeminiAnswerSourceValue[];
+  cited_source_values: GeminiAnswerSourceCode[];
   /** Answer-level values Gemini sends, named by their place in its reply. */
   payload_values: GeminiAnswerPayloadValues;
 }
