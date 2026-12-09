@@ -29,7 +29,7 @@ If you omit `apiKey`, the client reads `TAPLINE_API_KEY` in Node.js. Keep the ke
 
 | Method | What it does | Inputs | Credits |
 | --- | --- | --- | --- |
-| `answer` | Ask Gemini a question and get its answer with the sources it cites | `prompt`, optional `country` | 2 |
+| `answer` | Ask Gemini a question and get its answer with the sources it cites | `prompt`, optional `country` and `retry_on_refusal` | 2 |
 
 ## Ask a question
 
@@ -47,7 +47,7 @@ for (const question of answer.follow_up_questions) {
 }
 ```
 
-An answer takes 10 to 30 seconds, and a failed answer can take up to about 90 seconds, so set `maxRetries` low (for example `new TaplineClient({ maxRetries: 0 })`). Send several at once with `Promise.all`.
+An answer takes 10 to 30 seconds, and a failed answer can take up to about 90 seconds, so set `retry.maxRetries` low (for example `new TaplineClient({ retry: { maxRetries: 0 } })`). Send several at once with `Promise.all`.
 
 ## Read the response
 
@@ -56,6 +56,7 @@ An answer takes 10 to 30 seconds, and a failed answer can take up to about 90 se
 - Tables, steps, images, videos, finance cards and follow-up questions have their own fields. A field Gemini did not send is an empty list or `null`.
 - `country` sets where Gemini thinks you are (`location`). Write the prompt in the language you want the answer in.
 - Keys shared with the other AI-answer APIs that Gemini never fills, such as `usage` and `products`, are always `null` or empty.
+- `is_refused` is true when Gemini sent a canned refusal in place of an answer. Pass `retry_on_refusal: true` to ask once more. Each answered attempt is charged.
 
 ## Handle errors and check costs
 

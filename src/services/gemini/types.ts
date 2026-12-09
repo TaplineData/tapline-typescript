@@ -5,6 +5,8 @@ export interface AnswerParams {
   prompt: string;
   /** Country to ask from, any letter case, such as `us`. */
   country?: GeminiCountry;
+  /** Ask once more when Gemini refuses the prompt. Each answered attempt is charged, so a retried refusal costs twice. */
+  retry_on_refusal?: boolean;
 }
 
 export interface ErrorDetail {
@@ -62,8 +64,10 @@ export interface GeminiAnswer {
   /** Questions Gemini asks back before a tailored answer. */
   follow_up_form: GeminiAnswerFormQuestion[];
   finance_cards: GeminiAnswerFinanceCard[];
-  /** True when Gemini declined to make an image for a signed-out user. */
+  /** Gemini's own decline flag, set on some canned refusals and on images it cannot make for a signed-out user. Use `is_refused` to find every canned refusal. */
   is_image_generation_refused: boolean;
+  /** True when Gemini sent a canned refusal in place of an answer. Send `retry_on_refusal=true` to ask once more. */
+  is_refused: boolean;
   web_search_used: boolean;
   /** When the answer was received, ISO 8601 UTC; Gemini sends no answer time. */
   generated_at: string;
