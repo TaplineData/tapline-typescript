@@ -52,11 +52,12 @@ An answer takes 10 to 30 seconds, and a failed answer can take up to about 90 se
 ## Read the response
 
 - `markdown` has `[n]` after each cited passage. The source in `cited_sources` whose `citation_number` is n is the page behind `[n]`, and each source's `citations` give the cited text with its offsets in `markdown`. `text` is the same answer without markdown or marks.
+- Offsets count Unicode code points, not UTF-16 units: slice with `Array.from(markdown).slice(start, end).join('')`.
 - `retrieved_sources` lists every page Gemini's search returned, cited or not.
 - Tables, steps, images, videos, finance cards and follow-up questions have their own fields. A field Gemini did not send is an empty list or `null`.
 - `country` sets where Gemini thinks you are (`location`). Write the prompt in the language you want the answer in.
 - Keys shared with the other AI-answer APIs that Gemini never fills, such as `usage` and `products`, are always `null` or empty.
-- `is_refused` is true when Gemini sent a canned refusal in place of an answer. Pass `retry_on_refusal: true` to ask once more. Each answered attempt is charged.
+- `is_refused` is true when Gemini sent a canned refusal or declined to make an image for a signed-out user. Pass `retry_on_refusal: true` to ask once more after a canned refusal; an image decline is never retried. Each answered attempt is charged.
 
 ## Handle errors and check costs
 

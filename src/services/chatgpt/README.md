@@ -52,6 +52,7 @@ An answer takes 10 to 30 seconds, and a failed answer can take up to about 90 se
 ## Read the response
 
 - `markdown` has `[n]` after each cited passage. The source in `cited_sources` whose `citation_number` is n is the page behind `[n]`, and each source's `citations` give the cited text with its offsets in `markdown`. `text` is the same answer without markdown or marks.
+- Offsets count Unicode code points, not UTF-16 units: slice with `Array.from(markdown).slice(start, end).join('')`.
 - `retrieved_sources` lists every page ChatGPT's searches returned, cited or not. `search_queries` lists the searches it ran.
 - Tables, products, local businesses, charts, stock charts, weather forecasts and the follow-up form have their own fields. A field ChatGPT did not send is an empty list or `null`.
 - `turn_use_case` says what kind of answer ChatGPT gave, such as `search`, `shopping`, `local` or `text`.

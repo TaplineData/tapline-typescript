@@ -64,9 +64,9 @@ export interface GeminiAnswer {
   /** Questions Gemini asks back before a tailored answer. */
   follow_up_form: GeminiAnswerFormQuestion[];
   finance_cards: GeminiAnswerFinanceCard[];
-  /** Gemini's own decline flag, set on some canned refusals and on images it cannot make for a signed-out user. Use `is_refused` to find every canned refusal. */
+  /** Gemini's own decline flag, set on some canned refusals and when it cannot make an image for a signed-out user. `is_refused` is true for both. */
   is_image_generation_refused: boolean;
-  /** True when Gemini sent a canned refusal in place of an answer. Send `retry_on_refusal=true` to ask once more. */
+  /** True when Gemini sent a canned refusal or declined to make an image for a signed-out user. Set `retry_on_refusal` to ask once more after a canned refusal; an image decline is never retried. */
   is_refused: boolean;
   web_search_used: boolean;
   /** When the answer was received, ISO 8601 UTC; Gemini sends no answer time. */
@@ -219,18 +219,6 @@ export interface GeminiAnswerLocation {
   /** The code in words, e.g. "your internet address"; null for an unknown code. */
   source_label: string | null;
   map_image_url: string | null;
-}
-
-export interface GeminiAnswerPayloadValues {
-  unlabeled_reply_14: boolean | null;
-  unlabeled_reply_23: boolean | null;
-  unlabeled_reply_43: boolean | null;
-  unlabeled_reply_46: number | null;
-  unlabeled_reply_57: boolean | null;
-  unlabeled_reply_58: number | null;
-  unlabeled_reply_59: number | null;
-  unlabeled_reply_63: number | null;
-  unlabeled_answer_8: number | null;
 }
 
 export interface GeminiAnswerPricePoint {
@@ -387,9 +375,21 @@ export interface GeminiAnswerUnlabeledFlags {
   /** Flag Gemini sends beside the location line. */
   location_line: (boolean | null)[];
   /** Gemini's number on each cited source (9 or 0 seen), with the source URL. */
-  cited_source_values: GeminiAnswerSourceCode[];
+  cited_source_codes: GeminiAnswerSourceCode[];
   /** Answer-level values Gemini sends, named by their place in its reply. */
-  payload_values: GeminiAnswerPayloadValues;
+  unlabeled_payload_flags: GeminiAnswerUnlabeledPayloadFlags;
+}
+
+export interface GeminiAnswerUnlabeledPayloadFlags {
+  unlabeled_reply_14: boolean | null;
+  unlabeled_reply_23: boolean | null;
+  unlabeled_reply_43: boolean | null;
+  unlabeled_reply_46: number | null;
+  unlabeled_reply_57: boolean | null;
+  unlabeled_reply_58: number | null;
+  unlabeled_reply_59: number | null;
+  unlabeled_reply_63: number | null;
+  unlabeled_answer_8: number | null;
 }
 
 export interface GeminiAnswerUsage {

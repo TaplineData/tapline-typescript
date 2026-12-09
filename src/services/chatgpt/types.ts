@@ -49,7 +49,7 @@ export interface ChatGPTAnswer {
   status: string;
   /** Why the model stopped: `stop` when the answer is complete. */
   finish_reason: string | null;
-  /** True when ChatGPT's moderation blocked the answer, so the ChatGPT app hides it. The text is still returned. Send `retry_on_refusal=true` to ask once more. */
+  /** True when ChatGPT's moderation blocked the answer, so the ChatGPT app hides it. The text is still returned. Set `retry_on_refusal` to ask once more. */
   is_refused: boolean;
   web_search_used: boolean;
   /** When ChatGPT started the answer, ISO 8601 UTC. */
@@ -221,10 +221,15 @@ export interface ChatGPTAnswerLocalBusiness {
   tags: string[];
   /** ChatGPT's data feed for the place. */
   provider: string | null;
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   attributes: string | null;
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   reviews: string | null;
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   review_highlights: string | null;
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   reservation_providers: string | null;
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   service_providers: string | null;
   hours: ChatGPTAnswerOpeningHours[];
   special_hours: ChatGPTAnswerSpecialHours[];
@@ -232,8 +237,10 @@ export interface ChatGPTAnswerLocalBusiness {
   image_url: string | null;
   image_urls: string[];
   thumbnail_urls: string[];
-  provider_images: string[] | null;
-  selected_images: string[] | null;
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
+  provider_images: string | null;
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
+  selected_images: string | null;
 }
 
 export interface ChatGPTAnswerOffer {
@@ -302,24 +309,24 @@ export interface ChatGPTAnswerProduct {
   original_price_text: string | null;
   rating: number | null;
   reviews_count: number | null;
-  /** Null in every sample so far. */
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   rating_grouped_citation: string | null;
-  /** Null in every sample so far. */
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   price_history: string | null;
-  /** Null in every sample so far. */
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   popularity_metadata: string | null;
   /** ChatGPT offers a virtual try-on for it. */
   is_try_on_eligible: boolean | null;
   merchant: string | null;
   offers: ChatGPTAnswerOffer[];
-  /** Null in every sample so far. */
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   merchant_badges: string | null;
   featured_tag: string | null;
-  /** Null in every sample so far. */
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   specs: string | null;
-  /** Null in every sample so far. */
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   consumer_safety: string | null;
-  /** Null in every sample so far. */
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   variants: string | null;
   thumbnail_url: string | null;
   image_urls: string[];
@@ -447,6 +454,7 @@ export interface ChatGPTAnswerWeatherForecast {
   daily: ChatGPTAnswerWeatherReading[];
   hourly: ChatGPTAnswerWeatherReading[];
   severe: string[];
+  /** Null in every sample so far; JSON text when ChatGPT sends a structure. */
   historical: string | null;
   utc_offset_seconds: number | null;
 }
@@ -476,7 +484,7 @@ export interface ChatGPTAnswerWeatherReading {
   condition_type: string | null;
 }
 
-export type ChatGPTCountry = "us" | "gb" | "ca" | "au" | "nz" | "ie" | "de" | "at" | "ch" | "fr" | "be" | "nl" | "es" | "pt" | "it" | "se" | "no" | "dk" | "fi" | "pl" | "br" | "mx" | "ar" | "cl" | "co" | "in" | "jp" | "kr" | "sg" | "ph" | "my" | "id" | "za" | "ae";
+export type ChatGPTCountry = "ae" | "ar" | "at" | "au" | "be" | "br" | "ca" | "ch" | "cl" | "co" | "de" | "dk" | "es" | "fi" | "fr" | "gb" | "id" | "ie" | "in" | "it" | "jp" | "kr" | "mx" | "my" | "nl" | "no" | "nz" | "ph" | "pl" | "pt" | "se" | "sg" | "us" | "za";
 
 export interface ErrorDetail {
   type?: string | null;
