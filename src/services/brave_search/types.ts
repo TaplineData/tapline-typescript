@@ -28,10 +28,20 @@ export interface BraveSearchAggregateScore {
 export interface BraveSearchAiAnswer {
   conversation_id: string;
   markdown: string;
+  /** The answer as plain text, without markdown. */
+  text: string;
+  /** Tables in the answer, cell text as written. */
+  tables: BraveSearchAiAnswerTable[];
   urls: string[];
   entities: BraveSearchUnobservedObject[];
   blocks: BraveSearchAiAnswerBlock[];
   sources: BraveSearchAiAnswerSource[];
+  /** `sources` in the shared AI-answer source shape. */
+  cited_sources: BraveSearchAiAnswerCitedSource[];
+  /** Always empty: Brave lists only the sources it read. */
+  retrieved_sources: BraveSearchAiAnswerCitedSource[];
+  /** Always empty: Brave does not send the searches it ran. */
+  search_queries: string[];
   follow_up_questions: string[];
   references: BraveSearchUnobservedObject[];
   qa: BraveSearchUnobservedObject[];
@@ -43,6 +53,16 @@ export interface BraveSearchAiAnswer {
   usage: BraveSearchAiAnswerUsage | null;
   other_events: BraveSearchAiAnswerOtherEvent[];
   images: BraveSearchUnobservedObject[];
+  /** Always null: Brave sends no refusal flag. */
+  is_refused: boolean | null;
+  /** Always null: Brave does not say whether it searched. */
+  web_search_used: boolean | null;
+  /** When the answer was received, ISO 8601 UTC; Brave sends no answer time. */
+  generated_at: string;
+  /** Always null: Brave does not name its model. */
+  model: string | null;
+  engine: string;
+  query: BraveSearchAiAnswerQuery;
 }
 
 export interface BraveSearchAiAnswerBlock {
@@ -68,6 +88,48 @@ export interface BraveSearchAiAnswerCitation {
   favicon_url: string;
 }
 
+export interface BraveSearchAiAnswerCitedSource {
+  /** 1-based place of the source in its list. */
+  position: number;
+  /** Always null: Brave's answer shows no `[n]` marks. */
+  citation_number: number | null;
+  /** Always null: Brave gives sources no id. */
+  ref_id: string | null;
+  title: string | null;
+  /** Always null on Brave. */
+  site_name: string | null;
+  /** Always null on Brave. */
+  citation_label: string | null;
+  /** The source text Brave read, as sent. */
+  snippet: string | null;
+  url: string | null;
+  /** Host of `url`, as written in the URL. */
+  domain: string | null;
+  /** Always null on Brave. */
+  domain_in_answer: string | null;
+  /** Always null on Brave. */
+  attribution: string | null;
+  /** Always null on Brave. */
+  attribution_in_answer: string | null;
+  /** True when a block of the answer cites the source (`blocks[].citations[].source_index`). */
+  is_cited: boolean;
+  /** Always null: Brave sends no publication date. */
+  published_at: string | null;
+  /** Always null on Brave. */
+  published_at_in_answer: string | null;
+  /** Always empty: Brave links no passage to a source here; each block's citations are in `blocks[].citations`. */
+  citations: BraveSearchAiAnswerSourceCitation[];
+  /** Always null: Brave gives sources no type. */
+  source_type: string | null;
+  /** Always null on Brave. */
+  result_type: string | null;
+  /** Always null on Brave. */
+  thumbnail_source: string | null;
+  favicon_url: string | null;
+  /** Always null: Brave sends only a favicon. */
+  thumbnail_url: string | null;
+}
+
 /** A non-text stream event that cannot be attached to an answer block. */
 export interface BraveSearchAiAnswerOtherEvent {
   name?: string;
@@ -78,6 +140,13 @@ export interface BraveSearchAiAnswerOtherEvent {
   sig?: string | null;
 }
 
+export interface BraveSearchAiAnswerQuery {
+  /** Always null: the answer stream does not repeat the question; the search's `ai_answer.question` has it. */
+  text: string | null;
+  /** Always null on Brave. */
+  country: string | null;
+}
+
 export interface BraveSearchAiAnswerSource {
   title: string;
   description: string;
@@ -85,6 +154,22 @@ export interface BraveSearchAiAnswerSource {
   url: string;
   hostname: string;
   favicon_url: string;
+}
+
+export interface BraveSearchAiAnswerSourceCitation {
+  span_id: string | null;
+  matched_text: string;
+  snippet: string | null;
+  highlight_url: string | null;
+  /** Start of `matched_text` in `markdown`, counted in Unicode code points. */
+  start_index: number;
+  /** End of `matched_text` in `markdown`, counted in Unicode code points. */
+  end_index: number;
+}
+
+export interface BraveSearchAiAnswerTable {
+  headers: string[];
+  rows: string[][];
 }
 
 export interface BraveSearchAiAnswerToolCallsItem {
@@ -2576,16 +2661,20 @@ export interface BraveSearchWebPageRichResultsItemAiAnswer {
   cached?: BraveSearchWebPageRichResultsItemAiAnswerCachedItem[];
 }
 
-/** One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `followups` and `enrichments`. */
+/** One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `inline_entity` (name, conversation), `augment_with_news` (query, tool_use), `followups` and `enrichments`. */
 export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItem {
   title?: string;
+  name?: string;
   snippet?: string;
   text?: string;
   url?: string;
+  tool_use?: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUse;
   type: string;
   enrichments?: BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments;
   followups?: string[];
   delta?: string;
+  conversation?: string;
+  query?: string;
   favicon_url?: string;
 }
 
@@ -2608,6 +2697,26 @@ export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsC
   url: string;
   hostname: string;
   favicon_url: string;
+}
+
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUse {
+  id: string;
+  name: string;
+  type: string;
+  arguments: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseArguments;
+  signed_params: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseSignedParams;
+}
+
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseArguments {
+  q: string;
+}
+
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseSignedParams {
+  conversation: string;
+  index: number;
+  q: string;
+  sig: string;
+  nonce: string;
 }
 
 export interface BraveSearchWebPageRichResultsItemCalculator {
@@ -3680,7 +3789,7 @@ export interface ListSportsGamesParams {
 }
 
 export interface ListSuggestionsParams {
-  /** Search text. Operators such as `site:`, quotes and `-term` work; `intitle:`, `inurl:`, `intext:` and `inanchor:` don't. */
+  /** Search text with Brave's operators: `site:`, quotes, `+`/`-`, `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`); `intitle:` is refused. */
   query: string;
 }
 
@@ -3701,9 +3810,9 @@ export interface SearchGogglesParams {
 }
 
 export interface SearchImagesParams {
-  /** Search text. Operators such as `site:`, quotes and `-term` work; `intitle:`, `inurl:`, `intext:` and `inanchor:` don't. */
+  /** Search text with Brave's operators: `site:`, quotes, `+`/`-`, `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`); `intitle:` is refused. */
   query: string;
-  /** Country to search from. */
+  /** Country to search from, any letter case. */
   country?: BraveSearchCountry;
   /** Adult-content filter. */
   safe_search?: BraveSearchSafeSearch;
@@ -3712,9 +3821,9 @@ export interface SearchImagesParams {
 export interface SearchNewsParams {
   /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same filters. Brave serves 6 pages on `/search` and 2 on `/news` and `/videos`. */
   cursor?: string;
-  /** Search text. Operators such as `site:`, quotes and `-term` work; `intitle:`, `inurl:`, `intext:` and `inanchor:` don't. */
+  /** Search text with Brave's operators: `site:`, quotes, `+`/`-`, `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`); `intitle:` is refused. */
   query: string;
-  /** Country to search from. */
+  /** Country to search from, any letter case. */
   country?: BraveSearchCountry;
   /** Adult-content filter. */
   safe_search?: BraveSearchSafeSearch;
@@ -3724,7 +3833,7 @@ export interface SearchNewsParams {
   date_from?: string | null;
   /** End of a published-date range, `YYYY-MM-DD`; send with `date_from`. */
   date_to?: string | null;
-  /** Language to rank results toward; it moves results mostly outside `country=us`. */
+  /** Language to rank results toward, any letter case; it moves results mostly outside `country=us`. */
   search_language?: BraveSearchLanguage;
 }
 
@@ -3735,9 +3844,9 @@ export interface SearchParams {
   goggle_url?: string | null;
   /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same filters. Brave serves 6 pages on `/search` and 2 on `/news` and `/videos`. */
   cursor?: string;
-  /** Search text. Operators such as `site:`, quotes and `-term` work; `intitle:`, `inurl:`, `intext:` and `inanchor:` don't. */
+  /** Search text with Brave's operators: `site:`, quotes, `+`/`-`, `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`); `intitle:` is refused. */
   query: string;
-  /** Country to search from. */
+  /** Country to search from, any letter case. */
   country?: BraveSearchCountry;
   /** Adult-content filter. */
   safe_search?: BraveSearchSafeSearch;
@@ -3747,7 +3856,7 @@ export interface SearchParams {
   date_from?: string | null;
   /** End of a published-date range, `YYYY-MM-DD`; send with `date_from`. */
   date_to?: string | null;
-  /** Language to rank results toward; it moves results mostly outside `country=us`. */
+  /** Language to rank results toward, any letter case; it moves results mostly outside `country=us`. */
   search_language?: BraveSearchLanguage;
 }
 
@@ -3763,14 +3872,14 @@ export interface SearchPlacesParams {
 export interface SearchVideosParams {
   /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same filters. Brave serves 6 pages on `/search` and 2 on `/news` and `/videos`. */
   cursor?: string;
-  /** Search text. Operators such as `site:`, quotes and `-term` work; `intitle:`, `inurl:`, `intext:` and `inanchor:` don't. */
+  /** Search text with Brave's operators: `site:`, quotes, `+`/`-`, `AND`/`OR`/`NOT`, `inbody:`, `inpage:`, `loc:` (sets `country`); `intitle:` is refused. */
   query: string;
-  /** Country to search from. */
+  /** Country to search from, any letter case. */
   country?: BraveSearchCountry;
   /** Adult-content filter. */
   safe_search?: BraveSearchSafeSearch;
   /** Only videos from the past day, week, month or year. */
   freshness?: BraveSearchFreshness;
-  /** Language to rank results toward; it moves results mostly outside `country=us`. */
+  /** Language to rank results toward, any letter case; it moves results mostly outside `country=us`. */
   search_language?: BraveSearchLanguage;
 }

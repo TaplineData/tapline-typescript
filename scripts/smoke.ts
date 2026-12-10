@@ -27,6 +27,8 @@ import { run as runGoogleMaps } from './smoke-google_maps.js';
 import { run as runAccount } from './smoke-account.js';
 import { run as runBing } from './smoke-bing.js';
 import { run as runDuckduckgo } from './smoke-duckduckgo.js';
+import { run as runGemini } from './smoke-gemini.js';
+import { run as runChatgpt } from './smoke-chatgpt.js';
 
 const RUNNERS: Record<string, (client: TaplineClient) => Promise<number>> = {
   'airbnb': runAirbnb,
@@ -55,6 +57,8 @@ const RUNNERS: Record<string, (client: TaplineClient) => Promise<number>> = {
   'account': runAccount,
   'bing': runBing,
   'duckduckgo': runDuckduckgo,
+  'gemini': runGemini,
+  'chatgpt': runChatgpt,
 };
 
 const services = process.argv.slice(2);

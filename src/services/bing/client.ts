@@ -37,7 +37,7 @@ export class BingClient {
     return this.base.get<BingHotelsPage>('/v1/bing/hotels', { ...params });
   }
 
-  /** Search images. Queries with `site:` are refused with 422 and not charged. Costs 5 credits. */
+  /** Search images. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 5 credits. */
   async searchImages(params: SearchImagesParams): Promise<BingImagesPage> {
     return this.base.get<BingImagesPage>('/v1/bing/images', { ...params });
   }
@@ -47,12 +47,12 @@ export class BingClient {
     return this.base.get<BingVisualSearch>('/v1/bing/images/visual-search', { ...params });
   }
 
-  /** Search news articles. Queries with `site:` are refused with 422 and not charged. Costs 5 credits. */
+  /** Search news articles. Costs 5 credits. */
   async searchNews(params: SearchNewsParams): Promise<BingNewsPage> {
     return this.base.get<BingNewsPage>('/v1/bing/news', { ...params });
   }
 
-  /** Search news articles and read each one's full text from its publisher. Queries with `site:` are refused with 422 and not charged. Costs 7 credits per 1 results. */
+  /** Search news articles and read each one's full text from its publisher. Costs 7 credits per 1 results. */
   async newsArticles(params: NewsArticlesParams): Promise<BingNewsArticles> {
     return this.base.get<BingNewsArticles>('/v1/bing/news/articles', { ...params });
   }
@@ -85,7 +85,7 @@ export class BingClient {
     return this.base.get<BingPlaceReviews>(`/v1/bing/places/${encodeURIComponent(place_id)}/reviews`, query);
   }
 
-  /** Search the web. Queries with `site:` or `inurl:` are refused with 422 and not charged. Costs 4 credits. */
+  /** Search the web. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 4 credits. */
   async search(params: SearchParams): Promise<BingWebPage> {
     return this.base.get<BingWebPage>('/v1/bing/search', { ...params });
   }
@@ -100,7 +100,7 @@ export class BingClient {
     return this.base.get<BingRelatedQuestionsPage>('/v1/bing/search/related-questions', { ...params });
   }
 
-  /** Search products with prices and sellers. Costs 3 credits. */
+  /** Search products with prices and sellers. Queries with `site:` or an unsupported operator are refused with 422 and not charged. Costs 3 credits. */
   async searchShopping(params: SearchShoppingParams): Promise<BingShoppingPage> {
     return this.base.get<BingShoppingPage>('/v1/bing/shopping', { ...params });
   }
@@ -133,12 +133,12 @@ export class BingClient {
     return this.base.get<BingSuggestions>('/v1/bing/suggestions', { ...params });
   }
 
-  /** Search videos. Queries with `site:` are refused with 422 and not charged. Costs 5 credits. */
+  /** Search videos. `site:` runs as `domain:`; queries with an unsupported operator are refused with 422 and not charged. Costs 5 credits. */
   async searchVideos(params: SearchVideosParams): Promise<BingVideosPage> {
     return this.base.get<BingVideosPage>('/v1/bing/videos', { ...params });
   }
 
-  /** Search short vertical videos. Queries with `site:` are refused with 422 and not charged. Costs 2 credits. */
+  /** Search short vertical videos. Costs 2 credits. */
   async searchShorts(params: SearchShortsParams): Promise<BingShortsPage> {
     return this.base.get<BingShortsPage>('/v1/bing/videos/shorts', { ...params });
   }
