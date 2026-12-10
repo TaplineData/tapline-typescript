@@ -41,7 +41,7 @@ export class LinkedinClient {
     return this.base.get<LinkedinJobsSearchWithDetailsResponse>('/v1/linkedin/jobs/search/with-details', { ...params });
   }
 
-  /** Searches public profiles by keyword, such as a role and a city, about 15 people per page. Costs 20 credits. */
+  /** Finds public profiles by keyword, such as a role and a city, from the Bing and DuckDuckGo web indexes. About 15 people per page. Costs 20 credits. */
   async searchLinkedinPeople(params: SearchLinkedinPeopleParams): Promise<LinkedinPeopleSearchResponse> {
     return this.base.get<LinkedinPeopleSearchResponse>('/v1/linkedin/people/search', { ...params });
   }
