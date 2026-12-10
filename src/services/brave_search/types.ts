@@ -2661,16 +2661,20 @@ export interface BraveSearchWebPageRichResultsItemAiAnswer {
   cached?: BraveSearchWebPageRichResultsItemAiAnswerCachedItem[];
 }
 
-/** One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `followups` and `enrichments`. */
+/** One event of the answer stream Brave already ran, by type: `text_start`, `text_delta` (delta), `text_stop` (text), `augment_with_inline_citation` (title, snippet, url, favicon_url), `inline_entity` (name, conversation), `augment_with_news` (query, tool_use), `followups` and `enrichments`. */
 export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItem {
   title?: string;
+  name?: string;
   snippet?: string;
   text?: string;
   url?: string;
+  tool_use?: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUse;
   type: string;
   enrichments?: BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichments;
   followups?: string[];
   delta?: string;
+  conversation?: string;
+  query?: string;
   favicon_url?: string;
 }
 
@@ -2693,6 +2697,26 @@ export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemEnrichmentsC
   url: string;
   hostname: string;
   favicon_url: string;
+}
+
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUse {
+  id: string;
+  name: string;
+  type: string;
+  arguments: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseArguments;
+  signed_params: BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseSignedParams;
+}
+
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseArguments {
+  q: string;
+}
+
+export interface BraveSearchWebPageRichResultsItemAiAnswerCachedItemToolUseSignedParams {
+  conversation: string;
+  index: number;
+  q: string;
+  sig: string;
+  nonce: string;
 }
 
 export interface BraveSearchWebPageRichResultsItemCalculator {
