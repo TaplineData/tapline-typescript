@@ -996,7 +996,7 @@ export interface SearchJobsWithDetailsParams {
 }
 
 export interface SearchLinkedinPeopleParams {
-  /** Words to find in public LinkedIn profiles, such as a role, an industry and a city. Quotes and `-term` work; operators such as `site:` don't. */
+  /** Words to find in public LinkedIn profiles, such as a role, an industry and a city. Quotes and `-term` work. */
   query: string;
   /** Country to search from, any letter case; local searches find more people from that country. */
   country?: LinkedinPeopleSearchCountry;

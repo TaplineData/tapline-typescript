@@ -36,12 +36,12 @@ export class InstagramClient {
     return this.base.get<InstagramPostCountResponse>('/v1/instagram/profile/post-count', { ...params });
   }
 
-  /** Returns popular posts and page context. Context fields are null on later pages because only the first page carries them. Costs 3 credits. */
+  /** Returns popular posts and page context; context fields are null after page 1. Only common topics have a popular page: other phrases answer 404 and cost nothing. User search finds accounts for any words. Costs 3 credits. */
   async searchPopular(params: SearchPopularParams): Promise<InstagramPopularSearchResponse> {
     return this.base.get<InstagramPopularSearchResponse>('/v1/instagram/search/popular', { ...params });
   }
 
-  /** Searches public accounts by keyword, such as a niche and a city, about 20 per page. Costs 7 credits. */
+  /** Finds public accounts by keyword, such as a niche and a city, from the Brave and DuckDuckGo web indexes. About 20 per page. Costs 7 credits. */
   async searchInstagramUsers(params: SearchInstagramUsersParams): Promise<InstagramUserSearchResponse> {
     return this.base.get<InstagramUserSearchResponse>('/v1/instagram/search/users', { ...params });
   }
