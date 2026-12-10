@@ -8,7 +8,7 @@ import type { AnySchema } from 'ajv';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 
 import type { TaplineClient } from '../src/index.js';
-import type { GetAdParams, GetCompanyParams, GetCompanyPostsParams, GetJobParams, GetPostParams, GetPostTranscriptParams, GetProfileParams, SearchAdsParams, SearchJobsParams, SearchJobsWithDetailsParams, SearchLinkedinPeopleParams, SearchLinkedinPostsParams } from '../src/services/linkedin/types.js';
+import type { GetAdParams, GetCompanyParams, GetCompanyPostsParams, GetJobParams, GetPostParams, GetPostTranscriptParams, GetProfileParams, SearchAdsParams, SearchJobsParams, SearchJobsWithDetailsParams, SearchLinkedinPeopleParams, SearchPostsParams } from '../src/services/linkedin/types.js';
 import { TaplineError } from '../src/errors.js';
 import { typeAt, unknownKeys, valueAt } from './schema-walk.js';
 
@@ -41,7 +41,7 @@ const METHODS: Record<string, Method> = {
   search_linkedin_people: { response: 'LinkedinPeopleSearchResponse', isArray: false, call: (c, i) => c.linkedin.searchLinkedinPeople(i.params as unknown as SearchLinkedinPeopleParams) },
   get_post: { response: 'LinkedinPostResponse', isArray: false, call: (c, i) => c.linkedin.getPost(i.params as unknown as GetPostParams) },
   get_post_transcript: { response: 'LinkedinPostTranscriptResponse', isArray: false, call: (c, i) => c.linkedin.getPostTranscript(i.params as unknown as GetPostTranscriptParams) },
-  search_linkedin_posts: { response: 'BraveSearchLinkedinPostsPage', isArray: false, call: (c, i) => c.linkedin.searchLinkedinPosts(i.params as unknown as SearchLinkedinPostsParams) },
+  search_posts: { response: 'LinkedinPostsSearchResponse', isArray: false, call: (c, i) => c.linkedin.searchPosts(i.params as unknown as SearchPostsParams) },
   get_profile: { response: 'LinkedinProfileResponse', isArray: false, call: (c, i) => c.linkedin.getProfile(i.params as unknown as GetProfileParams) },
 };
 
