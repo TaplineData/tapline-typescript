@@ -75,7 +75,7 @@ export interface GetPostParams {
   trim?: boolean;
   /** Must be false. Tapline does not re-host media. */
   download_media?: false | null;
-  /** Set to false to return the `metrics` play and view counts as null and skip the extra lookup they need. Defaults to true. Only videos carry a play count. */
+  /** Set to false to return the `metrics` play and view counts as null and skip the extra lookup they need. Defaults to true. Only reels carry a play count. */
   include_play_count?: boolean;
   /** Ignored. Every request fetches a fresh response and is charged. */
   cache_max_age?: GetPostParamsCacheMaxAge | null;
@@ -574,6 +574,20 @@ export interface InstagramRestrictions {
   integrity_review_decision?: string | null;
 }
 
+/** A public Instagram account web search found, with the counts and bio start its profile page showed then. */
+export interface InstagramSearchUser {
+  /** Username, without the @. */
+  handle: string;
+  /** Display name. */
+  name: string | null;
+  /** Bio: its start, as far as the search result shows it. */
+  biography: string | null;
+  /** Followers when the page was indexed; large counts are rounded, such as 323K. */
+  follower_count: number | null;
+  following_count: number | null;
+  post_count: number | null;
+}
+
 export interface InstagramSponsorship {
   sponsors?: InstagramUser[] | null;
   is_ad?: boolean | null;
@@ -699,6 +713,22 @@ export interface InstagramUserReelsResponse {
   pagination: InstagramPagination;
 }
 
+/** Countries both Brave and DuckDuckGo can search from. */
+export type InstagramUserSearchCountry = "ar" | "at" | "au" | "be" | "br" | "ca" | "ch" | "cl" | "cn" | "de" | "dk" | "es" | "fi" | "fr" | "gb" | "gr" | "hk" | "id" | "in" | "it" | "jp" | "kr" | "mx" | "my" | "nl" | "no" | "nz" | "ph" | "pl" | "pt" | "ru" | "sa" | "se" | "sg" | "tr" | "tw" | "us" | "za";
+
+/** The same keys as every other Instagram route's pagination. */
+export interface InstagramUserSearchPagination {
+  next_cursor: string | null;
+  has_more: boolean;
+}
+
+export interface InstagramUserSearchResponse {
+  /** About 20 accounts, most relevant first, each once. Pass a handle to /v1/instagram/profile for the full profile. */
+  users: InstagramSearchUser[];
+  query: string;
+  pagination: InstagramUserSearchPagination;
+}
+
 export interface InstagramVideo {
   url: string;
   expires_at?: string | null;
@@ -711,6 +741,15 @@ export interface InstagramVideo {
 }
 
 export type PublicError = "blocked" | "concurrency_exceeded" | "timeout" | "extraction_failed" | "upstream_blocked" | "upstream_unavailable" | "upstream_response_invalid" | "invalid_url_scheme" | "invalid_url_host" | "unauthenticated" | "forbidden" | "resource_forbidden" | "not_found" | "endpoint_retired" | "rate_limited" | "invalid_request" | "invalid_cursor" | "insufficient_credits" | "internal_error" | "demo_input_not_allowed" | "turnstile_failed" | "turnstile_unavailable";
+
+export interface SearchInstagramUsersParams {
+  /** Words to find in public Instagram accounts' names, handles and bios, such as a niche and a city. Quotes and `-term` work; operators such as `site:` don't. */
+  query: string;
+  /** Country to search from, any letter case. */
+  country?: InstagramUserSearchCountry;
+  /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country. */
+  cursor?: string;
+}
 
 export interface SearchPopularParams {
   /** The topic to look up, such as basketball. */

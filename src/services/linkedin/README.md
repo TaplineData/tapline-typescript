@@ -36,6 +36,10 @@ If you omit `apiKey`, the client reads `TAPLINE_API_KEY` in Node.js. Keep the ke
 | `getPostTranscript` | `url`: a post with a native video | 1 | `LinkedinPostTranscriptResponse`: the video's captions as plain text |
 | `searchJobs` | `keywords`, `location` or `geo_id`, `distance`, `posted_within`, `company_ids`, `easy_apply`, `cursor` | 1 | `LinkedinJobsSearchResponse`: 10 `jobs` per page and `pagination` |
 | `getJob` | `url`: a `/jobs/view/<id>/` URL | 1 | `LinkedinJobResponse`: title, company, location, applicants, salary when published, description, seniority, employment type, industries, `easyApply` |
+| `searchLinkedinPeople` | `query` (a role and a city), `country`, `cursor` | 20 | `LinkedinPeopleSearchResponse`: about 15 `people` per page with `url`, `publicIdentifier`, name, headline, location, followers, connections, company and school, and `pagination` |
+| `searchLinkedinPosts` | `query`, `date_posted`, `cursor` | 5 | `BraveSearchLinkedinPostsPage`: 20 public `posts` per page with author, date and snippet, and `pagination` |
+| `searchAds` | `advertiser`, `keyword`, `payer`, `countries`, `date_range` or `start_date` and `end_date`, `cursor` | 3 | `LinkedinAdsSearchResponse`: 24 Ad Library `ads` per page and `pagination` |
+| `getAd` | `url`: an `/ad-library/detail/<id>` URL | 3 | `LinkedinAdResponse`: one ad's creative, call to action, run dates, impressions by country and targeting |
 
 Field names follow Scrape Creators' LinkedIn endpoints where both exist, without their status and credit metadata. Fields LinkedIn leaves out for a page are `null`.
 

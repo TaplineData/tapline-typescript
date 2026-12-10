@@ -8,7 +8,7 @@ import type { AnySchema } from 'ajv';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 
 import type { TaplineClient } from '../src/index.js';
-import type { GetAudioReelsParams, GetBasicProfileParams, GetEmbedParams, GetHighlightDetailParams, GetHighlightsParams, GetPostCommentsParams, GetPostCountParams, GetPostParams, GetProfileParams, GetUserPostsParams, GetUserReelsParams, SearchPopularParams } from '../src/services/instagram/types.js';
+import type { GetAudioReelsParams, GetBasicProfileParams, GetEmbedParams, GetHighlightDetailParams, GetHighlightsParams, GetPostCommentsParams, GetPostCountParams, GetPostParams, GetProfileParams, GetUserPostsParams, GetUserReelsParams, SearchInstagramUsersParams, SearchPopularParams } from '../src/services/instagram/types.js';
 import { TaplineError } from '../src/errors.js';
 import { typeAt, unknownKeys, valueAt } from './schema-walk.js';
 
@@ -38,6 +38,7 @@ const METHODS: Record<string, Method> = {
   get_profile: { response: 'InstagramProfileResponse', isArray: false, call: (c, i) => c.instagram.getProfile(i.params as unknown as GetProfileParams) },
   get_post_count: { response: 'InstagramPostCountResponse', isArray: false, call: (c, i) => c.instagram.getPostCount(i.params as unknown as GetPostCountParams) },
   search_popular: { response: 'InstagramPopularSearchResponse', isArray: false, call: (c, i) => c.instagram.searchPopular(i.params as unknown as SearchPopularParams) },
+  search_instagram_users: { response: 'InstagramUserSearchResponse', isArray: false, call: (c, i) => c.instagram.searchInstagramUsers(i.params as unknown as SearchInstagramUsersParams) },
   get_embed: { response: 'InstagramEmbedResponse', isArray: false, call: (c, i) => c.instagram.getEmbed(i.params as unknown as GetEmbedParams) },
   get_highlight_detail: { response: 'InstagramHighlightDetailResponse', isArray: false, call: (c, i) => c.instagram.getHighlightDetail(i.params as unknown as GetHighlightDetailParams) },
   get_highlights: { response: 'InstagramHighlightsResponse', isArray: false, call: (c, i) => c.instagram.getHighlights(i.params as unknown as GetHighlightsParams) },

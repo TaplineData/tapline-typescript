@@ -1,6 +1,6 @@
 # Instagram with the Tapline TypeScript SDK
 
-Use the Instagram client to read public profiles, posts, reels, comments, highlights, audio pages, popular topics, profile embeds, and post counts. Profiles, posts and `pagination` have the same shape on every route that returns them. Ids are strings, timestamps are ISO 8601, and durations are in seconds.
+Use the Instagram client to read public profiles, posts, reels, comments, highlights, audio pages, popular topics, account search, profile embeds, and post counts. Profiles, posts and `pagination` have the same shape on every route that returns them. Ids are strings, timestamps are ISO 8601, and durations are in seconds.
 
 [Package guide](../../../README.md) · [Instagram API reference](https://tapline.sh/docs?utm_source=typescript_client&utm_medium=referral&utm_campaign=developer_acquisition&utm_content=instagram_readme#/instagram)
 
@@ -37,6 +37,7 @@ The client reads `TAPLINE_API_KEY` in Node.js. You can also pass `apiKey` when c
 | `getHighlightDetail` | `id` | 1 |
 | `getAudioReels` | `audio_id`, `cursor` | 1 |
 | `searchPopular` | `query`, `cursor` | 3 |
+| `searchInstagramUsers` | `query`, `country`, `cursor` | 7 |
 | `getEmbed` | `handle` | 1 |
 
 `getProfile` also returns the first page of recent posts, and `recent_posts_status` says whether that timeline is available, private, or unavailable. `getProfile`, `getPost`, `getUserPosts` and `getUserReels` accept `trim`, which removes nothing.
