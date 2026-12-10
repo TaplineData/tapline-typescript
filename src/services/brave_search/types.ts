@@ -57,8 +57,8 @@ export interface BraveSearchAiAnswer {
   is_refused: boolean | null;
   /** Always null: Brave does not say whether it searched. */
   web_search_used: boolean | null;
-  /** Always null: Brave sends no answer time. */
-  generated_at: string | null;
+  /** When the answer was received, ISO 8601 UTC; Brave sends no answer time. */
+  generated_at: string;
   /** Always null: Brave does not name its model. */
   model: string | null;
   engine: string;
@@ -117,7 +117,7 @@ export interface BraveSearchAiAnswerCitedSource {
   published_at: string | null;
   /** Always null on Brave. */
   published_at_in_answer: string | null;
-  /** Always empty: the passages that cite a source are in `blocks[].citations`. */
+  /** Always empty: Brave links no passage to a source here; each block's citations are in `blocks[].citations`. */
   citations: BraveSearchAiAnswerSourceCitation[];
   /** Always null: Brave gives sources no type. */
   source_type: string | null;

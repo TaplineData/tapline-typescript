@@ -98,6 +98,7 @@ export interface DuckDuckGoAiAnswer {
   follow_up_questions: string[];
   is_refused: boolean | null;
   web_search_used: boolean | null;
+  /** When DuckDuckGo made the answer, ISO 8601 UTC; when it sends no time, when the answer was received. */
   generated_at: string | null;
   search_country: string | null;
   model: string | null;
@@ -121,6 +122,7 @@ export interface DuckDuckGoAiAnswerCitedSource {
   is_cited: boolean;
   published_at: string | null;
   published_at_in_answer: string | null;
+  /** Always empty: DuckDuckGo does not link passages of the answer to its sources. */
   citations: DuckDuckGoAiAnswerSourceCitation[];
   source_type: string | null;
   result_type: string | null;

@@ -221,8 +221,8 @@ export interface BingCopilotAnswer {
   follow_up_questions: string[];
   /** Always null: Copilot does not say whether it searched. */
   web_search_used: boolean | null;
-  /** Always null: Copilot sends no answer time. */
-  generated_at: string | null;
+  /** When the answer was received, ISO 8601 UTC; Copilot sends no answer time. */
+  generated_at: string;
   /** Always null: Copilot does not name its model. */
   model: string | null;
   engine: string;
@@ -231,9 +231,13 @@ export interface BingCopilotAnswer {
 }
 
 export interface BingCopilotCitation {
+  /** Always null: Bing gives passages no id. */
   span_id: string | null;
+  /** The passage that cites the source, as it reads in `markdown`. */
   matched_text: string;
+  /** Always null: Bing quotes no source text. */
   snippet: string | null;
+  /** Always null on Bing Copilot. */
   highlight_url: string | null;
   /** Start of `matched_text` in `markdown`, counted in Unicode code points. */
   start_index: number;
@@ -292,12 +296,13 @@ export interface BingCopilotSource {
   attribution: string | null;
   /** Always null on Bing Copilot. */
   attribution_in_answer: string | null;
+  /** True when a passage of the answer cites the source. */
   is_cited: boolean;
   /** Always null: Bing sends no publication date. */
   published_at: string | null;
   /** Always null on Bing Copilot. */
   published_at_in_answer: string | null;
-  /** Always empty: the blocks that cite a source list its `citation_number` in `blocks[].citation_numbers`. */
+  /** Each passage that cites the source: a paragraph, heading, list item or table, as it reads in `markdown`. */
   citations: BingCopilotCitation[];
   /** Always null: Bing gives sources no type. */
   source_type: string | null;
