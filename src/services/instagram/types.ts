@@ -460,6 +460,21 @@ export interface InstagramPostResponse {
   comments_preview_pagination?: InstagramPagination | null;
 }
 
+export interface InstagramPostSearchPagination {
+  next_cursor: string | null;
+  has_more: boolean;
+}
+
+export interface InstagramPostSearchResponse {
+  /** About 30 reels or posts, most relevant first, each once. */
+  posts: InstagramSearchPost[];
+  query: string;
+  pagination: InstagramPostSearchPagination;
+}
+
+/** Which Instagram links a post search keeps: /reel/ links, /p/ links or both. */
+export type InstagramPostSearchType = "reel" | "post" | "all";
+
 export type InstagramPostType = "image" | "video" | "carousel";
 
 /** An Instagram account: bio, bio links, Facebook link, follower, following and post counts, verification, category, business contact (public_email, public_phone_number, biography_emails), address, account flags and profile pictures. */
@@ -573,6 +588,40 @@ export interface InstagramRestrictions {
   deleted_reason?: number | null;
   integrity_review_decision?: string | null;
 }
+
+/** A public Instagram reel or post web search found, keyed as /v1/instagram/post keys it. */
+export interface InstagramSearchPost {
+  shortcode: string;
+  caption: InstagramSearchPostCaption | null;
+  /** The post URL; `/v1/instagram/post` reads it in full. */
+  url: string;
+  metrics: InstagramSearchPostMetrics;
+  /** Day posted, `YYYY-MM-DD`, when the search result shows it. */
+  taken_at: string | null;
+  author: InstagramSearchPostAuthor;
+  /** `reel` for a /reel/ or /tv/ link, `post` for a /p/ link; a /p/ link can hold a video. */
+  type: InstagramSearchPostType;
+}
+
+export interface InstagramSearchPostAuthor {
+  /** Username, without the @. */
+  handle: string | null;
+  /** Display name. */
+  name: string | null;
+}
+
+export interface InstagramSearchPostCaption {
+  /** Caption start, as far as the search result shows it. */
+  text: string;
+}
+
+/** Counts when the page was indexed; most results don't show them. */
+export interface InstagramSearchPostMetrics {
+  like_count: number | null;
+  comment_count: number | null;
+}
+
+export type InstagramSearchPostType = "reel" | "post";
 
 /** A public Instagram account web search found, with the counts and bio start its profile page showed then. */
 export interface InstagramSearchUser {
@@ -742,12 +791,23 @@ export interface InstagramVideo {
 
 export type PublicError = "blocked" | "concurrency_exceeded" | "timeout" | "extraction_failed" | "upstream_blocked" | "upstream_unavailable" | "upstream_response_invalid" | "invalid_url_scheme" | "invalid_url_host" | "unauthenticated" | "forbidden" | "resource_forbidden" | "not_found" | "endpoint_retired" | "rate_limited" | "invalid_request" | "invalid_cursor" | "insufficient_credits" | "internal_error" | "demo_input_not_allowed" | "turnstile_failed" | "turnstile_unavailable";
 
+export interface SearchInstagramPostsParams {
+  /** Words to find in public Instagram reel and post captions, such as a topic and a city. Quotes and `-term` work. */
+  query: string;
+  /** `reel` for /reel/ links, `post` for /p/ links, `all` for both. */
+  type?: InstagramPostSearchType;
+  /** Country to search from, any letter case. */
+  country?: InstagramUserSearchCountry;
+  /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, country and type. */
+  cursor?: string;
+}
+
 export interface SearchInstagramUsersParams {
   /** Words to find in public Instagram accounts' names, handles and bios, such as a niche and a city. Quotes and `-term` work. */
   query: string;
   /** Country to search from, any letter case. */
   country?: InstagramUserSearchCountry;
-  /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country. */
+  /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, country and type. */
   cursor?: string;
 }
 
