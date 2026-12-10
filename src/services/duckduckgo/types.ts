@@ -84,17 +84,91 @@ export interface DuckDuckGoAdRelevancy {
 }
 
 export interface DuckDuckGoAiAnswer {
+  conversation_id: string | null;
   answer: string;
+  markdown: string;
+  text: string;
+  tables: DuckDuckGoAiAnswerTable[];
   language: string | null;
   sources: DuckDuckGoAiAnswerSource[];
+  cited_sources: DuckDuckGoAiAnswerCitedSource[];
+  retrieved_sources: DuckDuckGoAiAnswerCitedSource[];
+  images: DuckDuckGoAiAnswerImage[];
+  search_queries: string[];
+  follow_up_questions: string[];
+  is_refused: boolean | null;
+  web_search_used: boolean | null;
   generated_at: string | null;
   search_country: string | null;
+  model: string | null;
+  engine: string;
+  query: DuckDuckGoAiAnswerQuery;
+}
+
+export interface DuckDuckGoAiAnswerCitedSource {
+  position: number;
+  citation_number: number | null;
+  ref_id: string | null;
+  title: string | null;
+  site_name: string | null;
+  citation_label: string | null;
+  snippet: string | null;
+  url: string | null;
+  domain: string | null;
+  domain_in_answer: string | null;
+  attribution: string | null;
+  attribution_in_answer: string | null;
+  is_cited: boolean;
+  published_at: string | null;
+  published_at_in_answer: string | null;
+  citations: DuckDuckGoAiAnswerSourceCitation[];
+  source_type: string | null;
+  result_type: string | null;
+  thumbnail_source: string | null;
+  favicon_url: string | null;
+  thumbnail_url: string | null;
+}
+
+export interface DuckDuckGoAiAnswerImage {
+  ref_ids: string[];
+  title: string | null;
+  site_name: string | null;
+  caption: string | null;
+  carousel_caption: string | null;
+  search_query: string | null;
+  page_url: string | null;
+  width: number | null;
+  height: number | null;
+  image_url: string | null;
+  original_image_url: string | null;
+  thumbnail_url: string | null;
+  thumbnail_width: number | null;
+  thumbnail_height: number | null;
+}
+
+export interface DuckDuckGoAiAnswerQuery {
+  text: string;
+  country: string;
 }
 
 export interface DuckDuckGoAiAnswerSource {
   title: string | null;
   url: string | null;
   site: string | null;
+}
+
+export interface DuckDuckGoAiAnswerSourceCitation {
+  span_id: string | null;
+  matched_text: string;
+  snippet: string | null;
+  highlight_url: string | null;
+  start_index: number;
+  end_index: number;
+}
+
+export interface DuckDuckGoAiAnswerTable {
+  headers: string[];
+  rows: string[][];
 }
 
 export interface DuckDuckGoCoordinatesEcho {
@@ -1253,14 +1327,14 @@ export interface ListProductOffersParams {
 export interface ListSuggestionsParams {
   /** Start of a search to complete. */
   query: string;
-  /** Region to search from; `wt-wt` searches every region. */
+  /** Region to search from, any letter case; `wt-wt` searches every region. */
   region?: DuckDuckGoRegion;
 }
 
 export interface NewsArticlesParams {
-  /** Search text; quoted phrases work. */
+  /** Search text; quotes, `-word`, `site:` and `!safeoff` work; other operators and `!bangs` are refused. */
   query: string;
-  /** Region to search from; `wt-wt` searches every region. */
+  /** Region to search from, any letter case; `wt-wt` searches every region. */
   region?: DuckDuckGoRegion;
   /** Adult-content filter; this vertical has no stricter level than `moderate`. */
   safe_search?: DuckDuckGoMediaSafeSearch;
@@ -1282,9 +1356,9 @@ export interface SearchHackerNewsParams {
 export interface SearchImagesParams {
   /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and filters. */
   cursor?: string;
-  /** Search text; quoted phrases work. */
+  /** Search text; quotes, `-word`, `site:` and `!safeoff` work; other operators and `!bangs` are refused. */
   query: string;
-  /** Region to search from; `wt-wt` searches every region. */
+  /** Region to search from, any letter case; `wt-wt` searches every region. */
   region?: DuckDuckGoRegion;
   /** Adult-content filter; this vertical has no stricter level than `moderate`. */
   safe_search?: DuckDuckGoMediaSafeSearch;
@@ -1305,9 +1379,9 @@ export interface SearchImagesParams {
 export interface SearchNewsParams {
   /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and filters. */
   cursor?: string;
-  /** Search text; quoted phrases work. */
+  /** Search text; quotes, `-word`, `site:` and `!safeoff` work; other operators and `!bangs` are refused. */
   query: string;
-  /** Region to search from; `wt-wt` searches every region. */
+  /** Region to search from, any letter case; `wt-wt` searches every region. */
   region?: DuckDuckGoRegion;
   /** Adult-content filter; this vertical has no stricter level than `moderate`. */
   safe_search?: DuckDuckGoMediaSafeSearch;
@@ -1320,9 +1394,9 @@ export interface SearchNewsParams {
 export interface SearchParams {
   /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and filters. */
   cursor?: string;
-  /** Search text; `-term` works. Quoted phrases and operators such as `site:` and `intitle:` are refused. */
+  /** Search text; quotes, `-word`, `site:`, `filetype:` and `!safeon` work; other operators and `!bangs` are refused. */
   query: string;
-  /** Region to search from; `wt-wt` searches every region. */
+  /** Region to search from, any letter case; `wt-wt` searches every region. */
   region?: DuckDuckGoRegion;
   /** Adult-content filter. */
   safe_search?: DuckDuckGoSafeSearch;
@@ -1350,7 +1424,7 @@ export interface SearchPlacesParams {
 }
 
 export interface SearchShoppingParams {
-  /** Product to search for. */
+  /** Product to search for; `!bangs` are refused. */
   query: string;
   /** `pagination.next_cursor`, or a filter, sort or explore option's `cursor`; empty for the first page. Send it with the query it searches: an explore cursor searches its own `text`. */
   cursor?: string;
@@ -1359,9 +1433,9 @@ export interface SearchShoppingParams {
 export interface SearchVideosParams {
   /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and filters. */
   cursor?: string;
-  /** Search text; quoted phrases work. */
+  /** Search text; quotes, `-word`, `site:` and `!safeoff` work; other operators and `!bangs` are refused. */
   query: string;
-  /** Region to search from; `wt-wt` searches every region. */
+  /** Region to search from, any letter case; `wt-wt` searches every region. */
   region?: DuckDuckGoRegion;
   /** Adult-content filter; this vertical has no stricter level than `moderate`. */
   safe_search?: DuckDuckGoMediaSafeSearch;
@@ -1372,9 +1446,9 @@ export interface SearchVideosParams {
 }
 
 export interface SearchWithPlacesParams {
-  /** Search text; `-term` works. Quoted phrases and operators such as `site:` and `intitle:` are refused. */
+  /** Search text; quotes, `-word`, `site:`, `filetype:` and `!safeon` work; other operators and `!bangs` are refused. */
   query: string;
-  /** Region to search from; `wt-wt` searches every region. */
+  /** Region to search from, any letter case; `wt-wt` searches every region. */
   region?: DuckDuckGoRegion;
   /** Adult-content filter. */
   safe_search?: DuckDuckGoSafeSearch;

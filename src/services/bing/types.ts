@@ -191,12 +191,18 @@ export interface BingCashbackOffer {
 }
 
 export interface BingCopilotAnswer {
+  /** Copilot's id for the conversation the question opened. */
+  conversation_id: string;
   /** Always null: Bing's answer stream carries no answer id. */
   answer_id: string | null;
   title: string | null;
   /** Bing's label for the kind of question, when it classifies it. */
   intent_title: string | null;
   markdown: string | null;
+  /** The answer as plain text, without markdown. */
+  text: string | null;
+  /** Tables in the answer, cell text as written. */
+  tables: BingCopilotTable[];
   /** Bing's description of that kind, when it classifies the question. */
   intent_description: string | null;
   blocks: BingAnswerBlock[];
@@ -207,10 +213,49 @@ export interface BingCopilotAnswer {
   cited_sources: BingCopilotSource[];
   /** Always empty: Bing's answer stream lists only the cited sources. */
   retrieved_sources: BingCopilotSource[];
+  /** Always empty: Copilot's answer stream shows no images. */
+  images: BingCopilotImage[];
   /** Always empty: Bing's answer stream does not list the searches Copilot ran. */
   search_queries: string[];
+  /** Always empty: Copilot's answer stream offers no follow-ups. */
+  follow_up_questions: string[];
+  /** Always null: Copilot does not say whether it searched. */
+  web_search_used: boolean | null;
+  /** Always null: Copilot sends no answer time. */
+  generated_at: string | null;
+  /** Always null: Copilot does not name its model. */
+  model: string | null;
+  engine: string;
   query: BingCopilotQuery;
   pipeline_steps: BingCopilotPipelineStep[];
+}
+
+export interface BingCopilotCitation {
+  span_id: string | null;
+  matched_text: string;
+  snippet: string | null;
+  highlight_url: string | null;
+  /** Start of `matched_text` in `markdown`, counted in Unicode code points. */
+  start_index: number;
+  /** End of `matched_text` in `markdown`, counted in Unicode code points. */
+  end_index: number;
+}
+
+export interface BingCopilotImage {
+  ref_ids: string[];
+  title: string | null;
+  site_name: string | null;
+  caption: string | null;
+  carousel_caption: string | null;
+  search_query: string | null;
+  page_url: string | null;
+  width: number | null;
+  height: number | null;
+  image_url: string | null;
+  original_image_url: string | null;
+  thumbnail_url: string | null;
+  thumbnail_width: number | null;
+  thumbnail_height: number | null;
 }
 
 export interface BingCopilotPipelineStep {
@@ -223,18 +268,50 @@ export interface BingCopilotPipelineStep {
 
 export interface BingCopilotQuery {
   text: string | null;
+  /** Country Bing is asked from; always `us`. */
+  country: string;
 }
 
 export interface BingCopilotSource {
+  /** 1-based place of the source in its list. */
+  position: number;
   /** The number the answer shows for a cited source; null on retrieved ones. */
   citation_number: number | null;
+  /** Always null: Bing gives sources no id. */
+  ref_id: string | null;
   title: string | null;
+  /** Always null on Bing Copilot. */
+  citation_label: string | null;
   snippet: string | null;
   url: string | null;
   site_name: string | null;
   domain: string | null;
+  /** Always null on Bing Copilot. */
+  domain_in_answer: string | null;
+  /** Always null on Bing Copilot. */
+  attribution: string | null;
+  /** Always null on Bing Copilot. */
+  attribution_in_answer: string | null;
+  is_cited: boolean;
+  /** Always null: Bing sends no publication date. */
+  published_at: string | null;
+  /** Always null on Bing Copilot. */
+  published_at_in_answer: string | null;
+  /** Always empty: the blocks that cite a source list its `citation_number` in `blocks[].citation_numbers`. */
+  citations: BingCopilotCitation[];
+  /** Always null: Bing gives sources no type. */
+  source_type: string | null;
+  /** Always null on Bing Copilot. */
+  result_type: string | null;
+  /** Always null on Bing Copilot. */
+  thumbnail_source: string | null;
   favicon_url: string | null;
   thumbnail_url: string | null;
+}
+
+export interface BingCopilotTable {
+  headers: string[];
+  rows: string[][];
 }
 
 /** Why a list has no next page. */
