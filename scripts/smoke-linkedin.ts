@@ -8,7 +8,7 @@ import type { AnySchema } from 'ajv';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 
 import type { TaplineClient } from '../src/index.js';
-import type { GetCompanyParams, GetCompanyPostsParams, GetJobParams, GetPostParams, GetPostTranscriptParams, GetProfileParams, SearchJobsParams, SearchJobsWithDetailsParams } from '../src/services/linkedin/types.js';
+import type { GetAdParams, GetCompanyParams, GetCompanyPostsParams, GetJobParams, GetPostParams, GetPostTranscriptParams, GetProfileParams, SearchAdsParams, SearchJobsParams, SearchJobsWithDetailsParams, SearchLinkedinPeopleParams, SearchLinkedinPostsParams } from '../src/services/linkedin/types.js';
 import { TaplineError } from '../src/errors.js';
 import { typeAt, unknownKeys, valueAt } from './schema-walk.js';
 
@@ -31,13 +31,17 @@ interface Method {
 }
 
 const METHODS: Record<string, Method> = {
+  get_ad: { response: 'LinkedinAdResponse', isArray: false, call: (c, i) => c.linkedin.getAd(i.params as unknown as GetAdParams) },
+  search_ads: { response: 'LinkedinAdsSearchResponse', isArray: false, call: (c, i) => c.linkedin.searchAds(i.params as unknown as SearchAdsParams) },
   get_company: { response: 'LinkedinCompanyResponse', isArray: false, call: (c, i) => c.linkedin.getCompany(i.params as unknown as GetCompanyParams) },
   get_company_posts: { response: 'LinkedinCompanyPostsResponse', isArray: false, call: (c, i) => c.linkedin.getCompanyPosts(i.params as unknown as GetCompanyPostsParams) },
   get_job: { response: 'LinkedinJobResponse', isArray: false, call: (c, i) => c.linkedin.getJob(i.params as unknown as GetJobParams) },
   search_jobs: { response: 'LinkedinJobsSearchResponse', isArray: false, call: (c, i) => c.linkedin.searchJobs(i.params as unknown as SearchJobsParams) },
   search_jobs_with_details: { response: 'LinkedinJobsSearchWithDetailsResponse', isArray: false, call: (c, i) => c.linkedin.searchJobsWithDetails(i.params as unknown as SearchJobsWithDetailsParams) },
+  search_linkedin_people: { response: 'LinkedinPeopleSearchResponse', isArray: false, call: (c, i) => c.linkedin.searchLinkedinPeople(i.params as unknown as SearchLinkedinPeopleParams) },
   get_post: { response: 'LinkedinPostResponse', isArray: false, call: (c, i) => c.linkedin.getPost(i.params as unknown as GetPostParams) },
   get_post_transcript: { response: 'LinkedinPostTranscriptResponse', isArray: false, call: (c, i) => c.linkedin.getPostTranscript(i.params as unknown as GetPostTranscriptParams) },
+  search_linkedin_posts: { response: 'BraveSearchLinkedinPostsPage', isArray: false, call: (c, i) => c.linkedin.searchLinkedinPosts(i.params as unknown as SearchLinkedinPostsParams) },
   get_profile: { response: 'LinkedinProfileResponse', isArray: false, call: (c, i) => c.linkedin.getProfile(i.params as unknown as GetProfileParams) },
 };
 
