@@ -203,6 +203,7 @@ export interface BirdeyeNewListing {
   telegram?: string;
   isCharity?: boolean;
   instagram?: string;
+  tagBlock?: number;
 }
 
 export interface BirdeyeNewListingCredit {
