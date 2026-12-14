@@ -429,7 +429,7 @@ export interface InstagramPost {
   facebook_tagged_users?: InstagramTag[] | null;
   attributions?: InstagramAttribution[] | null;
   /** Post type: image, video or carousel. */
-  type: InstagramPostType;
+  type: InstagramPostKind;
   product_type?: string | null;
   subtype?: string | null;
   available_autodub_languages?: string[] | null;
@@ -448,6 +448,9 @@ export interface InstagramPostCountResponse {
   post_count: number;
   is_estimated: boolean;
 }
+
+/** What an Instagram post holds: one image, one video, or a carousel of several. */
+export type InstagramPostKind = "image" | "video" | "carousel";
 
 export interface InstagramPostPage {
   posts: InstagramPost[];
@@ -473,9 +476,7 @@ export interface InstagramPostSearchResponse {
 }
 
 /** Which Instagram links a post search keeps: /reel/ links, /p/ links or both. */
-export type InstagramPostSearchType = "reel" | "post" | "all";
-
-export type InstagramPostType = "image" | "video" | "carousel";
+export type InstagramPostTypeFilter = "reel" | "post" | "all";
 
 /** An Instagram account: bio, bio links, Facebook link, follower, following and post counts, verification, category, business contact (public_email, public_phone_number, biography_emails), address, account flags and profile pictures. */
 export interface InstagramProfile {
@@ -795,7 +796,7 @@ export interface SearchInstagramPostsParams {
   /** Words to find in public Instagram reel and post captions, such as a topic and a city. Quotes and `-term` work. */
   query: string;
   /** `reel` for /reel/ links, `post` for /p/ links, `all` for both. */
-  type?: InstagramPostSearchType;
+  type?: InstagramPostTypeFilter;
   /** Country to search from, any letter case. */
   country?: InstagramUserSearchCountry;
   /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, type and country. */
@@ -817,6 +818,12 @@ export interface SearchPopularParams {
   /** The `cursor` from the previous page. Omit it for the first page. */
   cursor?: string | null;
 }
+
+/** @deprecated Use {@link InstagramPostTypeFilter}. */
+export type InstagramPostSearchType = InstagramPostTypeFilter;
+
+/** @deprecated Use {@link InstagramPostKind}. */
+export type InstagramPostType = InstagramPostKind;
 
 /** @deprecated Use {@link InstagramSearchPostLinkType}. */
 export type InstagramSearchPostType = InstagramSearchPostLinkType;

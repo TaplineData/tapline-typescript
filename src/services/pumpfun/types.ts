@@ -224,7 +224,7 @@ export interface BountyTasksParams {
   /** Bounties posted by this Solana wallet. */
   creator_address?: string | null;
   /** Bounties paying in these Solana token mints. Repeat for several. */
-  reward_mints?: string[] | null;
+  reward_mints?: SolanaAddress[] | null;
   /** Minimum reward in USD. */
   reward_total_usd_gte?: number | null;
   /** Maximum reward in USD. */
@@ -595,7 +595,7 @@ export interface ChainTradesParams {
   /** `pump` keeps trades made through a pump.fun surface. */
   venue?: TradeVenue;
   /** Keep trades by these wallets only (Solana or EVM), at most 30. */
-  wallets?: string[] | null;
+  wallets?: SolanaOrEvmAddress[] | null;
 }
 
 export interface Chainconfigsnapshot {
@@ -1110,7 +1110,7 @@ export interface CoinsBatch {
 
 export interface CoinsBatchRequest {
   /** Coin addresses (Solana mints or EVM tokens), at most 500. */
-  mints: string[];
+  mints: SolanaOrEvmAddress[];
   /** Has no effect: pump.fun returns flagged coins on this read either way. */
   include_nsfw?: boolean;
   /** Look every mint up on this chain and leave out those not on it. Omit to let pump.fun pick each mint's chain. */
@@ -3993,7 +3993,7 @@ export interface MarketActivityBatchEntry {
 
 export interface MarketActivityBatchRequest {
   /** Coin addresses (Solana mints or EVM tokens), 1 to 50. */
-  mints: string[];
+  mints: SolanaOrEvmAddress[];
   /** Rolling windows to aggregate. Defaults to 5m, 1h, 6h and 24h. */
   intervals?: MarketActivityInterval[] | null;
   /** Metrics to return per window. Defaults to every metric. */
@@ -4487,6 +4487,8 @@ export interface PerpMarket {
   assetGroup?: AssetGroup;
 }
 
+export type PerpNewsCoin = string;
+
 export interface PerpNewsEvent {
   id: string;
   title: string;
@@ -4582,7 +4584,7 @@ export interface PerpTradesParams {
 
 export interface PerpsNewsParams {
   /** Perp names such as `BTC` or `xyz:TSLA`, at most 200. Repeat the parameter for several. */
-  coins: string[];
+  coins: PerpNewsCoin[];
   /** Only stories published after this ISO 8601 time. Default 48 hours ago; pump.fun keeps 30 days. */
   since?: string | null;
   /** Maximum stories to return. */
@@ -6032,6 +6034,10 @@ export interface Solana {
   dust_value_usd?: number;
 }
 
+export type SolanaAddress = string;
+
+export type SolanaOrEvmAddress = string;
+
 export interface Status {
   key: string;
   count: number;
@@ -6848,7 +6854,7 @@ export interface WalletBalancesParams {
 
 export interface WalletBalancesRequest {
   /** Solana wallet addresses, 1 to 50. */
-  wallets: string[];
+  wallets: SolanaAddress[];
   /** Also return each wallet's first SOL funding transfer. */
   funding?: boolean;
 }
@@ -6880,7 +6886,7 @@ export interface WalletFunding {
 
 export interface WalletListRequest {
   /** Solana wallet addresses, 1 to 50. pump.fun refuses the whole batch if any wallet is an EVM address. */
-  wallets: string[];
+  wallets: SolanaAddress[];
 }
 
 export interface WalletPnlBatchParams {
@@ -6890,7 +6896,7 @@ export interface WalletPnlBatchParams {
 
 export interface WalletPnlBatchRequest {
   /** Solana mint addresses, 1 to 50. pump.fun refuses EVM tokens here. */
-  mints: string[];
+  mints: SolanaAddress[];
 }
 
 export interface WalletReplayParams {

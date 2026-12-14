@@ -380,13 +380,6 @@ export interface SearchParams {
   cursor?: string;
 }
 
-export interface SearchResponse {
-  query: string;
-  returned_count: number;
-  results: SearchResultItem[];
-  pagination: CursorPagination;
-}
-
 export interface SearchResultItem {
   /** Result type: video, channel, playlist or movie. */
   result_type: SearchResultType;
@@ -562,3 +555,13 @@ export interface VideoMetadataResponse {
   license?: string | null;
   media_type?: MediaType | null;
 }
+
+export interface YoutubeSearchResponse {
+  query: string;
+  returned_count: number;
+  results: SearchResultItem[];
+  pagination: CursorPagination;
+}
+
+/** @deprecated Use {@link YoutubeSearchResponse}. */
+export type SearchResponse = YoutubeSearchResponse;
