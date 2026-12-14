@@ -33,7 +33,7 @@ export class FacebookAdLibraryClient {
     return this.base.get<FacebookAdvertiserSuggestions>('/v1/facebook/ad-library/advertisers/search', { ...params });
   }
 
-  /** Get an advertiser's Ad Library profile and the first page of its active ads. `/ad-library/ads` with `page_id` pages through the rest. Costs 3 credits. */
+  /** Get an advertiser's Ad Library profile and its active ads, most impressions first; `cursor` pages through the ads. Costs 3 credits. */
   async getAdvertiser(params: GetAdvertiserParams): Promise<FacebookAdvertiser> {
     const { page_id, ...query } = params;
     return this.base.get<FacebookAdvertiser>(`/v1/facebook/ad-library/advertisers/${encodeURIComponent(page_id)}`, query);

@@ -86,6 +86,8 @@ export interface GetProfileVideosParams {
   handle?: string | null;
   /** The numeric TikTok user id (`user.id` from `/v1/tiktok/profile`). Send `handle` or `user_id`, not both. */
   user_id?: string | null;
+  /** The TikTok secUid (`user.sec_uid` from `/v1/tiktok/profile`), instead of `handle` or `user_id`; it skips the profile lookup, so a private account answers an empty page instead of a 403. */
+  sec_uid?: string | null;
 }
 
 export type GetProfileVideosParamsSortBy = "latest" | "popular";

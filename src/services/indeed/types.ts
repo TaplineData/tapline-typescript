@@ -20,16 +20,16 @@ export interface ErrorResponse {
 export interface GetCompanyParams {
   /** Indeed company key, from `/v1/indeed/companies/search` or a job's `company.key`. */
   company_key: string;
-  /** Indeed country site, as an ISO code (`gb` is the UK). */
+  /** Indeed country site, as an ISO code, any letter case (`gb` is the UK). */
   country?: IndeedCountry;
-  /** Label language; one the country site offers, defaulting to its main language. */
+  /** Label language, any letter case; one the country site offers, defaulting to its main language. */
   language?: IndeedLanguage | null;
 }
 
 export interface GetJobParams {
   /** Indeed job key: `key` of a search result, or `jk` in a viewjob URL. */
   job_key: string;
-  /** Indeed country site the job was posted on (`gb` is the UK); Indeed sends its pay only there. */
+  /** Indeed country site the job was posted on any letter case (`gb` is the UK); Indeed sends its pay only there. */
   country?: IndeedCountry;
 }
 
@@ -626,7 +626,7 @@ export interface ListCompanyDirectoryParams {
   query: string;
   /** City, state or country to keep to (`Houston, TX`); leave out for the whole country site. */
   location?: string | null;
-  /** Indeed country site, as an ISO code (`gb` is the UK). */
+  /** Indeed country site, as an ISO code, any letter case (`gb` is the UK). */
   country?: IndeedCountry;
   /** Companies to return. */
   limit?: number;
@@ -643,7 +643,7 @@ export interface ListCompanyJobsParams {
   radius?: number;
   /** Unit of `radius`: `miles` or `kilometers`. */
   radius_unit?: IndeedDistanceUnit;
-  /** Indeed country site, as an ISO code (`gb` is the UK). */
+  /** Indeed country site, as an ISO code, any letter case (`gb` is the UK). */
   country?: IndeedCountry;
   /** `relevance`, or `date` to favour recent postings; Indeed does not order the page strictly by date. */
   sort?: IndeedJobSort;
@@ -674,9 +674,9 @@ export interface ListCompanyJobsParams {
 export interface ListJobTitleSuggestionsParams {
   /** The text typed so far. */
   query: string;
-  /** Indeed country site, as an ISO code (`gb` is the UK). */
+  /** Indeed country site, as an ISO code, any letter case (`gb` is the UK). */
   country?: IndeedCountry;
-  /** Label language; one the country site offers, defaulting to its main language. */
+  /** Label language, any letter case; one the country site offers, defaulting to its main language. */
   language?: IndeedLanguage | null;
   /** Suggestions to return. */
   limit?: number;
@@ -685,18 +685,18 @@ export interface ListJobTitleSuggestionsParams {
 export interface ListLocationSuggestionsParams {
   /** City, state or postcode typed so far. */
   query: string;
-  /** Indeed country site, as an ISO code (`gb` is the UK). */
+  /** Indeed country site, as an ISO code, any letter case (`gb` is the UK). */
   country?: IndeedCountry;
-  /** Label language; one the country site offers, defaulting to its main language. */
+  /** Label language, any letter case; one the country site offers, defaulting to its main language. */
   language?: IndeedLanguage | null;
   /** Suggestions to return. */
   limit?: number;
 }
 
 export interface ListPopularSearchesParams {
-  /** Indeed country site, as an ISO code (`gb` is the UK). */
+  /** Indeed country site, as an ISO code, any letter case (`gb` is the UK). */
   country?: IndeedCountry;
-  /** Label language; one the country site offers, defaulting to its main language. */
+  /** Label language, any letter case; one the country site offers, defaulting to its main language. */
   language?: IndeedLanguage | null;
   /** Searches to return. */
   limit?: number;
@@ -707,9 +707,9 @@ export type PublicError = "blocked" | "concurrency_exceeded" | "timeout" | "extr
 export interface SearchCompaniesParams {
   /** Company name, or its start. */
   query: string;
-  /** Indeed country site, as an ISO code (`gb` is the UK). */
+  /** Indeed country site, as an ISO code, any letter case (`gb` is the UK). */
   country?: IndeedCountry;
-  /** Label language; one the country site offers, defaulting to its main language. */
+  /** Label language, any letter case; one the country site offers, defaulting to its main language. */
   language?: IndeedLanguage | null;
   /** Suggestions to return. */
   limit?: number;
@@ -724,7 +724,7 @@ export interface SearchJobsParams {
   radius?: number;
   /** Unit of `radius`: `miles` or `kilometers`. */
   radius_unit?: IndeedDistanceUnit;
-  /** Indeed country site, as an ISO code (`gb` is the UK). */
+  /** Indeed country site, as an ISO code, any letter case (`gb` is the UK). */
   country?: IndeedCountry;
   /** `relevance`, or `date` to favour recent postings; Indeed does not order the page strictly by date. */
   sort?: IndeedJobSort;

@@ -888,20 +888,6 @@ export interface GetSwapRankingsResponse {
   data: GetSwapRankingsData;
 }
 
-export interface GetTokenAiNarrativeData {
-  en: string;
-  zh_cn: string;
-  zh_tw: string;
-  source: number;
-}
-
-export interface GetTokenAiNarrativeResponse {
-  code: number;
-  reason: string;
-  message: string;
-  data: GetTokenAiNarrativeData;
-}
-
 export interface GetTokenBundlerStatData {
   bundler_count: number;
   bundler_swaps: number;
@@ -2383,11 +2369,6 @@ export interface TagCounts {
 }
 
 export type TimeWindow = "1h" | "24h";
-
-export interface TokenAiNarrativeParams {
-  chain: Chain;
-  token_address: string;
-}
 
 export interface TokenBrief {
   address: string;

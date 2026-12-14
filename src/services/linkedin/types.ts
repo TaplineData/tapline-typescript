@@ -231,6 +231,49 @@ export interface LinkedinCompanyEmployee {
   image: string | null;
 }
 
+/** A public LinkedIn profile web search found that names the company as its current employer. */
+export interface LinkedinCompanyEmployeeProfile {
+  /** The profile URL; `/v1/linkedin/profile` reads it in full. */
+  url: string;
+  /** The profile URL's `/in/<id>` part. */
+  publicIdentifier: string;
+  name: string | null;
+  /** The headline, cut where the search result cuts it. */
+  headline: string | null;
+  location: string | null;
+  /** The follower count. */
+  followers: number | null;
+  /** The connection count as LinkedIn prints it, such as `500+`. */
+  connections: string | null;
+  /** The search result's text about the person. */
+  description: string | null;
+  /** The current employer. */
+  company: string | null;
+  /** A school the profile lists. */
+  school: string | null;
+  /** Sales Navigator's seniority level, read from the headline: `owner`, `cxo`, `vp`, `director`, `manager`, `senior`, `entry` or `training`; null when the headline names no level. */
+  seniority: Seniority | null;
+}
+
+export interface LinkedinCompanyEmployeesCompany {
+  /** The company page URL. */
+  url: string;
+  /** The page's name, the name the people were matched on. */
+  name: string;
+}
+
+export interface LinkedinCompanyEmployeesPagination {
+  next_cursor: string | null;
+  completion: LinkedinPeopleSearchCompletion | null;
+}
+
+export interface LinkedinCompanyEmployeesResponse {
+  /** About 10 current employees, most relevant first. A later page can repeat a person. */
+  people: LinkedinCompanyEmployeeProfile[];
+  company: LinkedinCompanyEmployeesCompany;
+  pagination: LinkedinCompanyEmployeesPagination;
+}
+
 export interface LinkedinCompanyLocation {
   /** The headquarters' street. */
   street: string | null;
@@ -849,10 +892,14 @@ export interface LinkedinProfileResponse {
   /** The profile photo URL; null when the member hides the photo from guests. */
   image: string | null;
   location: string | null;
+  /** The ISO 3166-1 alpha-2 code of the member's country, such as `US`. */
+  countryCode: string | null;
   /** The follower count. */
   followers: number | null;
   /** The connection count as LinkedIn prints it, such as `500+`. */
   connections: string | null;
+  /** `connections` as a number; null for `500+`, since LinkedIn shows no exact count past 500. */
+  connectionCount: number | null;
   /** How many people recommended the member; guests see the first two in `recommendations`. */
   recommendationCount: number | null;
   /** The About section; LinkedIn can hide it from guests. */
@@ -861,7 +908,7 @@ export interface LinkedinProfileResponse {
   badges: string[];
   /** The member's posts and reposts, newest first, up to 9; no pagination. */
   recentPosts: LinkedinProfileActivity[];
-  /** Jobs, current first. */
+  /** Jobs, current first; each role at a company is its own entry. */
   experience: LinkedinProfileOrganization[];
   /** The member's newest articles, up to 10; no pagination. */
   articles: LinkedinProfileArticle[];
@@ -995,6 +1042,17 @@ export interface SearchJobsWithDetailsParams {
   easy_apply?: boolean;
 }
 
+export interface SearchLinkedinCompanyEmployeesParams {
+  /** Country to search from, any letter case; local searches find more people from that country. */
+  country?: LinkedinPeopleSearchCountry;
+  /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same url and seniority. */
+  cursor?: string;
+  /** A LinkedIn company, school or showcase page URL: `https://www.linkedin.com/company/<slug>/`, `/school/<slug>/` or `/showcase/<slug>/`, on any LinkedIn host. Trailing tabs such as `/about/` are ignored. Use the page's name URL: LinkedIn does not show numeric-id URLs such as `/company/1035/` to logged-out visitors, so those are rejected with 422. The scheme is optional (`linkedin.com/company/shopify`). */
+  url: string;
+  /** Comma-separated seniority levels, any letter case: only people whose headline names one. `owner` (founder, owner, partner), `cxo`, `vp`, `director` (director, head of), `manager` (manager, lead), `senior` (senior, staff, principal), `entry` (junior, associate, assistant), `training` (intern, trainee, apprentice). */
+  seniority?: string | null;
+}
+
 export interface SearchLinkedinPeopleParams {
   /** Words to find in public LinkedIn profiles, such as a role, an industry and a city. Quotes and `-term` work. */
   query: string;
@@ -1012,3 +1070,6 @@ export interface SearchPostsParams {
   /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same `query` and `date_posted`. Up to 6 pages. */
   cursor?: string;
 }
+
+/** Sales Navigator's seniority levels, read from the headline; Sales Navigator's Strategic has no title words, so it is left out. */
+export type Seniority = "owner" | "cxo" | "vp" | "director" | "manager" | "senior" | "entry" | "training";

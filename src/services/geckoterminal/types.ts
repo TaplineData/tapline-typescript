@@ -66,7 +66,8 @@ export interface DexMetricAttributes {
   swap_volume_usd_24h: string;
   swap_count_24h: number;
   swap_volume_usd_48h_24h: string;
-  swap_volume_percent_change_24h: number | string;
+  /** A decimal string; 0.0 when prior-day volume is zero. */
+  swap_volume_percent_change_24h: string | number;
   reserve_in_usd: string;
   rank_by_volume: number | null;
   pools_count: number;
@@ -1425,7 +1426,7 @@ export interface TokenResource {
 
 export interface TokenSecurityMetricAttributes {
   insightx_security_data: TokenSecurityMetricAttributesInsightxSecurityData;
-  holder_count: number;
+  holder_count: number | null;
   go_plus_token_security_updated_at: string | null;
   defi_scanner_updated_at: string | null;
   soul_scanner_updated_at: string | null;

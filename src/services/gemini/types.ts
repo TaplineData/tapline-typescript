@@ -280,11 +280,11 @@ export interface GeminiAnswerSource {
   /** Always null: Gemini gives sources no id. */
   ref_id: string | null;
   title: string | null;
-  /** Publisher name as Gemini sends it; null in `retrieved_sources`, where the search sends none. */
+  /** Publisher name as Gemini sends it with a citation; null for a page the answer does not cite, since the search sends none. */
   site_name: string | null;
   /** Always null on Gemini. */
   citation_label: string | null;
-  /** Source text quoted for its first citation, as sent; null when the answer does not cite it and in `retrieved_sources`. */
+  /** Source text quoted for its first citation, as sent; null when the answer does not cite it, since the search sends none. */
   snippet: string | null;
   url: string | null;
   /** Host of `url`, as written in the URL. */
