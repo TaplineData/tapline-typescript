@@ -600,7 +600,7 @@ export interface InstagramSearchPost {
   taken_at: string | null;
   author: InstagramSearchPostAuthor;
   /** `reel` for a /reel/ or /tv/ link, `post` for a /p/ link; a /p/ link can hold a video. */
-  type: InstagramSearchPostType;
+  link_type: InstagramSearchPostLinkType;
 }
 
 export interface InstagramSearchPostAuthor {
@@ -615,13 +615,13 @@ export interface InstagramSearchPostCaption {
   text: string;
 }
 
+export type InstagramSearchPostLinkType = "reel" | "post";
+
 /** Counts when the page was indexed; most results don't show them. */
 export interface InstagramSearchPostMetrics {
   like_count: number | null;
   comment_count: number | null;
 }
-
-export type InstagramSearchPostType = "reel" | "post";
 
 /** A public Instagram account web search found, with the counts and bio start its profile page showed then. */
 export interface InstagramSearchUser {
@@ -798,7 +798,7 @@ export interface SearchInstagramPostsParams {
   type?: InstagramPostSearchType;
   /** Country to search from, any letter case. */
   country?: InstagramUserSearchCountry;
-  /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, country and type. */
+  /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, type and country. */
   cursor?: string;
 }
 
@@ -807,7 +807,7 @@ export interface SearchInstagramUsersParams {
   query: string;
   /** Country to search from, any letter case. */
   country?: InstagramUserSearchCountry;
-  /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query, country and type. */
+  /** `pagination.next_cursor` from the previous page; empty for the first. Send it with the same query and country. */
   cursor?: string;
 }
 
@@ -817,3 +817,6 @@ export interface SearchPopularParams {
   /** The `cursor` from the previous page. Omit it for the first page. */
   cursor?: string | null;
 }
+
+/** @deprecated Use {@link InstagramSearchPostLinkType}. */
+export type InstagramSearchPostType = InstagramSearchPostLinkType;

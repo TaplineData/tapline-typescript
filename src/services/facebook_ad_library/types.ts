@@ -339,7 +339,10 @@ export interface FacebookAdvertiser {
 export interface FacebookAdvertiserAds {
   total_count: number | null;
   hidden_ad_count: number | null;
+  /** The ads of this page, most impressions first: up to 30 on the first page, 10 on each later one. */
   first_page: FacebookAdCard[];
+  /** Send `next_cursor` as `cursor` to this route for the next 10 ads. */
+  pagination: FacebookCursorPagination;
   has_blank_ads: boolean | null;
 }
 
@@ -725,6 +728,8 @@ export interface GetAdvertiserParams {
   page_id: string;
   /** ISO 3166-1 alpha-2 country, upper case, or `ALL`. */
   country?: string;
+  /** `ads.pagination.next_cursor` from the previous page; empty for the first page, the only one with the profile. */
+  cursor?: string;
 }
 
 export interface ListAdReportAdvertisersParams {

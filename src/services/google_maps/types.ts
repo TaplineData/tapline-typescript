@@ -1475,7 +1475,7 @@ export interface ListPostsParams {
 }
 
 export interface ListReviewsParams {
-  /** Google Maps feature id, `0x…:0x…`. */
+  /** Google Maps feature id, `0x…:0x…`, or Google place id, `ChIJ…`; address and coordinate place ids (`Ei…`, `GhIJ…`) answer not_found. */
   feature_id: string;
   /** Review order. */
   sort?: GoogleMapsReviewSort;

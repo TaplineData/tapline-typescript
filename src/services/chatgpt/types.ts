@@ -27,7 +27,7 @@ export interface ChatGPTAnswer {
   /** Link that opens ChatGPT with the prompt filled in, to check the answer by hand. Not a share link: guest chats cannot be shared. */
   check_url: string;
   cited_sources: ChatGPTAnswerSource[];
-  /** Every result ChatGPT's searches returned, the cited ones included. */
+  /** Every result ChatGPT's searches returned and its sources footnote lists, the cited ones included. */
   retrieved_sources: ChatGPTAnswerSource[];
   /** The link buttons in the answer. */
   links: ChatGPTAnswerLink[];

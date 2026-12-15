@@ -18,7 +18,7 @@ export class YoutubeClient {
     return this.base.get<ChannelVideosResponse>(`/v1/youtube/channels/${encodeURIComponent(channel_id)}/videos`, query);
   }
 
-  /** Get a playlist and its videos. Costs 2 credits. */
+  /** Get a playlist and its videos: about 100 per page. Costs 2 credits. */
   async getPlaylist(params: GetPlaylistParams): Promise<PlaylistResponse> {
     const { playlist_id, ...query } = params;
     return this.base.get<PlaylistResponse>(`/v1/youtube/playlist/${encodeURIComponent(playlist_id)}`, query);

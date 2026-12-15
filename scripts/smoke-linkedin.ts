@@ -8,7 +8,7 @@ import type { AnySchema } from 'ajv';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 
 import type { TaplineClient } from '../src/index.js';
-import type { GetAdParams, GetCompanyParams, GetCompanyPostsParams, GetJobParams, GetPostParams, GetPostTranscriptParams, GetProfileParams, SearchAdsParams, SearchJobsParams, SearchJobsWithDetailsParams, SearchLinkedinPeopleParams, SearchPostsParams } from '../src/services/linkedin/types.js';
+import type { GetAdParams, GetCompanyParams, GetCompanyPostsParams, GetJobParams, GetPostParams, GetPostTranscriptParams, GetProfileParams, SearchAdsParams, SearchJobsParams, SearchJobsWithDetailsParams, SearchLinkedinCompanyEmployeesParams, SearchLinkedinPeopleParams, SearchPostsParams } from '../src/services/linkedin/types.js';
 import { TaplineError } from '../src/errors.js';
 import { typeAt, unknownKeys, valueAt } from './schema-walk.js';
 
@@ -34,6 +34,7 @@ const METHODS: Record<string, Method> = {
   get_ad: { response: 'LinkedinAdResponse', isArray: false, call: (c, i) => c.linkedin.getAd(i.params as unknown as GetAdParams) },
   search_ads: { response: 'LinkedinAdsSearchResponse', isArray: false, call: (c, i) => c.linkedin.searchAds(i.params as unknown as SearchAdsParams) },
   get_company: { response: 'LinkedinCompanyResponse', isArray: false, call: (c, i) => c.linkedin.getCompany(i.params as unknown as GetCompanyParams) },
+  search_linkedin_company_employees: { response: 'LinkedinCompanyEmployeesResponse', isArray: false, call: (c, i) => c.linkedin.searchLinkedinCompanyEmployees(i.params as unknown as SearchLinkedinCompanyEmployeesParams) },
   get_company_posts: { response: 'LinkedinCompanyPostsResponse', isArray: false, call: (c, i) => c.linkedin.getCompanyPosts(i.params as unknown as GetCompanyPostsParams) },
   get_job: { response: 'LinkedinJobResponse', isArray: false, call: (c, i) => c.linkedin.getJob(i.params as unknown as GetJobParams) },
   search_jobs: { response: 'LinkedinJobsSearchResponse', isArray: false, call: (c, i) => c.linkedin.searchJobs(i.params as unknown as SearchJobsParams) },

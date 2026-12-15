@@ -262,8 +262,8 @@ export interface GetMetadataParams {
 export interface GetPlaylistParams {
   /** YouTube playlist ID (2–150 URL-safe characters). */
   playlist_id: string;
-  /** Maximum playlist entries to return (1–100). */
-  limit?: number;
+  /** `pagination.next_cursor` from the last page; empty for the first. */
+  cursor?: string;
 }
 
 export interface GetSubtitleTracksParams {
@@ -276,7 +276,7 @@ export interface GetSubtitleTracksParams {
 export interface GetSubtitlesParams {
   /** YouTube video ID or a supported video URL, normalized to the eleven-character video ID. URLs may use watch?v=, youtu.be/, shorts/, embed/, or live/ forms. */
   video_id: string;
-  /** YouTube-compatible language tag with a registered two- or three-letter primary code and optional script/region (for example pt-BR, es-419, zh-Hans, en-orig). Must exactly match a subtitle track the video has; YouTube auto-translation is not available. A track `id` from /subtitles/tracks (for example en.uYU-mmqFLq8) requests that exact track. */
+  /** YouTube-compatible language tag with a registered two- or three-letter primary code and optional script/region (for example pt-BR, es-419, zh-Hans, en-orig). Must exactly match a subtitle track the video has; YouTube auto-translation is not available. A track `id` from /subtitles/tracks (for example en.uYU-mmqFLq8) requests that exact track. Use `*` to accept any language, preferring the video's spoken language. */
   language?: string;
   /** Languages to try, in order, if the requested language is unavailable. Use `*` to accept any language, defaulting to the video's spoken language. */
   fallback_languages?: string[] | null;
@@ -346,6 +346,7 @@ export interface PlaylistResponse {
   webpage_url: string | null;
   returned_count: number;
   entries: VideoListItem[];
+  pagination: CursorPagination;
 }
 
 export type Protocol = "https" | "mhtml" | "m3u8_native" | "http_dash_segments";
@@ -468,6 +469,8 @@ export interface SubtitleResponse {
   track_id: string;
   /** Whether YouTube generated the track served. */
   is_auto_generated: boolean;
+  /** Whether the track served is not the requested language: a regional variant of it (en-IN for en) or an entry from fallback_languages. */
+  is_fallback: boolean;
   /** The video the subtitles belong to. */
   metadata: SubtitleMetadata;
   /** Every subtitle language the video has, by track kind. */

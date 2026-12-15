@@ -496,7 +496,7 @@ export interface BraveSearchNewsPage {
   pagination: BraveSearchCursorPagination;
 }
 
-/** One news article: title, snippet (description), link, publisher (source, site), publish date (published_at, age_label) and its thumbnail image. */
+/** One news article: title, snippet (description), link, publisher (source, site), publish date (published_at, published_at_precision, age_label) and its thumbnail image. */
 export interface BraveSearchNewsResult {
   /** Headline. */
   title: string;
@@ -506,8 +506,10 @@ export interface BraveSearchNewsResult {
   /** Article URL. */
   url: string;
   is_live: boolean;
-  /** Publish date, ISO 8601 UTC, read from age_label at fetch time: `3 hours ago` gives that time to the minute, `October 21, 2026` gives midnight UTC that day. */
+  /** Publish date, ISO 8601 UTC, read from age_label at fetch time and no more precise than it: `3 hours ago` gives a time to the minute; `2 weeks ago`, `1 month ago`, `2 years ago` and `October 21, 2026` give a date (`2026-11-10`). */
   published_at: string | null;
+  /** How exact published_at is: `minute` for ages in seconds, minutes or hours; `day` for days, weeks and printed dates; `month` and `year` for ages in months or years, whose date is only that close. */
+  published_at_precision: BraveSearchNewsResultPublishedAtPrecision | null;
   /** Publish date as Brave prints it, such as `1 day ago`. */
   age_label: string | null;
   /** Site the article is on: hostname and favicon. */
@@ -519,6 +521,8 @@ export interface BraveSearchNewsResult {
   /** Article image (thumbnail): the source image (url) and Brave's copy (proxied_url). */
   thumbnail: BraveSearchImage | null;
 }
+
+export type BraveSearchNewsResultPublishedAtPrecision = "minute" | "day" | "month" | "year";
 
 export interface BraveSearchOpeningHours {
   current_day: BraveSearchOpeningHoursCurrentDayItem[];
@@ -3656,7 +3660,7 @@ export interface BraveSearchWebResultSitelinksItem {
 export interface BraveSearchWebResultSoftware {
   name: string;
   programming_language: string;
-  author: string;
+  author?: string;
   is_npm: boolean;
   is_pypi: boolean;
   stars?: number;

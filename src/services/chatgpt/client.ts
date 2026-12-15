@@ -6,7 +6,7 @@ import type { AnswerParams, ChatGPTAnswer } from './types.js';
 export class ChatgptClient {
   constructor(private readonly base: BaseClient) {}
 
-  /** Ask ChatGPT a question and get its answer with the sources it cites. A failed answer is not charged. Costs 6 credits. */
+  /** Ask ChatGPT a question and get its answer with every source it cites or lists. A failed answer is not charged. Costs 6 credits. */
   async answer(params: AnswerParams): Promise<ChatGPTAnswer> {
     return this.base.get<ChatGPTAnswer>('/v1/chatgpt/answer', { ...params });
   }
