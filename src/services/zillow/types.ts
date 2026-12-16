@@ -121,7 +121,7 @@ export interface GetRentEstimateParams {
   state: string;
   /** Five-digit ZIP code. */
   zip: string;
-  /** Unit or apartment number. */
+  /** Unit or apartment number, such as `10D`. */
   unit?: string | null;
   /** Compare only with rentals that have these bedroom counts; `0` is a studio. Repeat the parameter for several. */
   bedrooms?: ZillowRentalBedrooms[] | null;
