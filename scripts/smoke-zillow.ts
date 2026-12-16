@@ -8,7 +8,7 @@ import type { AnySchema } from 'ajv';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 
 import type { TaplineClient } from '../src/index.js';
-import type { GetAgentParams, GetBuildingParams, GetHomeValueHistoryParams, GetHomeValuesParams, GetLenderParams, GetMortgageRatesParams, GetPropertyByAddressParams, GetPropertyByUrlParams, GetPropertyHistoryParams, GetPropertyParams, GetPropertyPaymentParams, GetPropertyRecordsParams, GetPropertyScoresParams, GetRentEstimateParams, GetRentalMarketParams, ListAgentListingsParams, ListAgentReviewsParams, ListComparablesParams, ListLenderReviewsParams, ListMapHomesParams, ListNearbyHomesParams, ListSimilarBuildingsParams, ListSimilarHomesParams, ParseSearchPromptParams, SearchAgentsParams, SearchHomesByBoundsParams, SearchHomesByMlsParams, SearchHomesByPolygonParams, SearchHomesByPromptParams, SearchHomesByRadiusParams, SearchHomesByUrlParams, SearchHomesInBulkParams, SearchHomesParams, SearchLendersParams, SearchLocationsParams, ZillowAddressBatchRequest } from '../src/services/zillow/types.js';
+import type { EstimateHomeValueAtPointParams, FindBuildingsByAddressParams, GetAgentParams, GetBuildingParams, GetHomeValueHistoryParams, GetHomeValuesParams, GetLenderParams, GetMortgageRatesParams, GetPropertyByAddressParams, GetPropertyByUrlParams, GetPropertyHistoryParams, GetPropertyParams, GetPropertyPaymentParams, GetPropertyRecordsParams, GetPropertyScoresParams, GetRegionBoundaryParams, GetRentEstimateParams, GetRentalMarketParams, ListAgentListingsParams, ListAgentReviewsParams, ListComparablesParams, ListFeedHomesParams, ListLenderReviewsParams, ListMapHomesParams, ListNearbyHomesParams, ListSimilarBuildingsParams, ListSimilarHomesParams, ParseSearchPromptParams, SearchAgentsParams, SearchHomesByBoundsParams, SearchHomesByMlsParams, SearchHomesByPolygonParams, SearchHomesByPromptParams, SearchHomesByRadiusParams, SearchHomesByUrlParams, SearchHomesInBulkParams, SearchHomesParams, SearchLendersParams, SearchLocationsParams, ZillowAddressBatchRequest, ZillowZpidBatchRequest } from '../src/services/zillow/types.js';
 import { TaplineError } from '../src/errors.js';
 import { typeAt, unknownKeys, valueAt } from './schema-walk.js';
 
@@ -35,11 +35,15 @@ const METHODS: Record<string, Method> = {
   list_agent_listings: { response: 'ZillowAgentListings', isArray: false, call: (c, i) => c.zillow.listAgentListings(i.params as unknown as ListAgentListingsParams) },
   list_agent_reviews: { response: 'ZillowAgentReviews', isArray: false, call: (c, i) => c.zillow.listAgentReviews(i.params as unknown as ListAgentReviewsParams) },
   get_agent: { response: 'ZillowAgentProfile', isArray: false, call: (c, i) => c.zillow.getAgent(i.params as unknown as GetAgentParams) },
+  get_region_boundary: { response: 'ZillowRegionBoundary', isArray: false, call: (c, i) => c.zillow.getRegionBoundary(i.params as unknown as GetRegionBoundaryParams) },
+  find_buildings_by_address: { response: 'ZillowAddressBuildings', isArray: false, call: (c, i) => c.zillow.findBuildingsByAddress(i.params as unknown as FindBuildingsByAddressParams) },
   get_building: { response: 'ZillowBuilding', isArray: false, call: (c, i) => c.zillow.getBuilding(i.params as unknown as GetBuildingParams) },
   list_similar_buildings: { response: 'ZillowSimilarBuildings', isArray: false, call: (c, i) => c.zillow.listSimilarBuildings(i.params as unknown as ListSimilarBuildingsParams) },
+  estimate_home_value_at_point: { response: 'ZillowPointEstimate', isArray: false, call: (c, i) => c.zillow.estimateHomeValueAtPoint(i.params as unknown as EstimateHomeValueAtPointParams) },
+  list_feed_homes: { response: 'ZillowStatusFeed', isArray: false, call: (c, i) => c.zillow.listFeedHomes(i.params as unknown as ListFeedHomesParams) },
   search_lenders: { response: 'ZillowLenderSearchPage', isArray: false, call: (c, i) => c.zillow.searchLenders(i.params as unknown as SearchLendersParams) },
   list_lender_reviews: { response: 'ZillowLenderReviews', isArray: false, call: (c, i) => c.zillow.listLenderReviews(i.params as unknown as ListLenderReviewsParams) },
-  get_lender: { response: 'ZillowLender', isArray: false, call: (c, i) => c.zillow.getLender(i.params as unknown as GetLenderParams) },
+  get_lender: { response: 'ZillowLenderProfile', isArray: false, call: (c, i) => c.zillow.getLender(i.params as unknown as GetLenderParams) },
   search_locations: { response: 'ZillowLocations', isArray: false, call: (c, i) => c.zillow.searchLocations(i.params as unknown as SearchLocationsParams) },
   match_addresses: { response: 'ZillowAddressMatches', isArray: false, call: (c, i) => c.zillow.matchAddresses(i.body as ZillowAddressBatchRequest) },
   list_map_homes: { response: 'ZillowMapHomes', isArray: false, call: (c, i) => c.zillow.listMapHomes(i.params as unknown as ListMapHomesParams) },
@@ -47,8 +51,9 @@ const METHODS: Record<string, Method> = {
   get_home_value_history: { response: 'ZillowHomeValueHistory', isArray: false, call: (c, i) => c.zillow.getHomeValueHistory(i.params as unknown as GetHomeValueHistoryParams) },
   get_rental_market: { response: 'ZillowRentalMarket', isArray: false, call: (c, i) => c.zillow.getRentalMarket(i.params as unknown as GetRentalMarketParams) },
   get_mortgage_rates: { response: 'ZillowMortgageRates', isArray: false, call: (c, i) => c.zillow.getMortgageRates(i.params as unknown as GetMortgageRatesParams) },
-  get_property_by_address: { response: 'ZillowProperty', isArray: false, call: (c, i) => c.zillow.getPropertyByAddress(i.params as unknown as GetPropertyByAddressParams) },
-  get_property_by_url: { response: 'ZillowProperty', isArray: false, call: (c, i) => c.zillow.getPropertyByUrl(i.params as unknown as GetPropertyByUrlParams) },
+  list_properties_by_zpids: { response: 'ZillowBatchHomes', isArray: false, call: (c, i) => c.zillow.listPropertiesByZpids(i.body as ZillowZpidBatchRequest) },
+  get_property_by_address: { response: 'ZillowParsedProperty', isArray: false, call: (c, i) => c.zillow.getPropertyByAddress(i.params as unknown as GetPropertyByAddressParams) },
+  get_property_by_url: { response: 'ZillowParsedProperty', isArray: false, call: (c, i) => c.zillow.getPropertyByUrl(i.params as unknown as GetPropertyByUrlParams) },
   get_property: { response: 'ZillowProperty', isArray: false, call: (c, i) => c.zillow.getProperty(i.params as unknown as GetPropertyParams) },
   list_comparables: { response: 'ZillowComparables', isArray: false, call: (c, i) => c.zillow.listComparables(i.params as unknown as ListComparablesParams) },
   get_property_history: { response: 'ZillowPropertyHistory', isArray: false, call: (c, i) => c.zillow.getPropertyHistory(i.params as unknown as GetPropertyHistoryParams) },

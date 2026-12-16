@@ -37,28 +37,31 @@ The property methods take `zpid`, Zillow's property id. It is the number before 
 | `searchHomesByBounds` | `north`, `south`, `east`, `west`, the `searchHomes` filters, `cursor` | 3 | a page of the homes inside a map box |
 | `searchHomesByPolygon` | `polygon`, the `searchHomes` filters, `cursor` | 3 | a page of the homes inside a polygon you draw |
 | `searchHomesByRadius` | `latitude`, `longitude`, `radius_miles`, the filters, `cursor` | 3 | a page of the homes inside a circle, with each home's distance |
-| `searchHomesInBulk` | `location`, `region_id` or a map box, the filters | 4 | up to about 500 homes as light map pins |
+| `searchHomesInBulk` | `location`, `region_id` or a map box, the filters, `limit` | 2 to 5 | up to about 500 homes as light map pins |
 | `searchHomesByMls` | `mls_id`, `status`, `home_types` | 3 | the homes that match an MLS number anywhere in the US |
 | `searchHomesByUrl` | `url`, `cursor` | 3 | one page of a Zillow search page URL |
 | `searchHomesByPrompt` | `prompt`, `latitude`, `longitude`, `cursor` | 3 | a page of homes for a plain-language search |
 | `parseSearchPrompt` | `prompt`, `latitude`, `longitude` | 3 | the place and search filters read from a plain-language search |
 | `listMapHomes` | `zip` or a map box or point, `status` | 3 | the off-market or listed homes drawn on a small map area |
+| `listFeedHomes` | `status`, `since`, `limit`, `cursor` | 2 | the homes that changed in one listing status since a time, newest first, from Zillow's daily status sitemap |
 
 **Properties**
 
 | Method | Key inputs | Credits | Returns |
 | --- | --- | --- | --- |
-| `getProperty` | `zpid` | 2 | one home: status, price, Zestimates, facts and features, photos, listing agent and Zillow's home insights |
+| `getProperty` | `zpid` | 3 | one home: status, price, Zestimates, facts and features, photos, listing agent and Zillow's home insights |
 | `getPropertyByAddress` | `address` | 3 | one home by street address, in the `getProperty` shape |
 | `getPropertyByUrl` | `url` | 3 | one home by its Zillow URL, in the `getProperty` shape |
-| `getPropertyRecords` | `zpid` | 1 | the home's price history with agents, last sale, tax history, listing and buyer attribution, schools and nearby homes |
-| `getPropertyHistory` | `zpid`, `metric`, `period` | 1 | one series: Zestimate, rent Zestimate, value change, listing price, tax paid or assessed value |
-| `listComparables` | `zpid` | 1 | the comparable homes behind the Zestimate |
+| `listPropertiesByZpids` | `zpids` (up to 25) | 3 | up to 25 homes in the `getProperty` shape, in the order sent |
+| `getPropertyRecords` | `zpid` | 2 | the home's price history with agents, last sale, tax history, listing and buyer attribution, schools and nearby homes |
+| `getPropertyHistory` | `zpid`, `metric`, `period` | 2 | one series: Zestimate, rent Zestimate, value change, listing price, tax paid or assessed value |
+| `listComparables` | `zpid` | 2 | the comparable homes behind the Zestimate |
 | `listSimilarHomes` | `zpid`, `status` | 2 | the homes for sale or rent shown as similar |
 | `listNearbyHomes` | `zpid`, `limit` | 2 | the nearest homes, of any status |
 | `getPropertyPayment` | `zpid`, `down_payment`, `credit_score` | 2 | the estimated monthly payment |
 | `getPropertyScores` | `zpid` | 2 | Walk Score, Transit Score and Bike Score |
 | `getRentEstimate` | `street`, `city`, `state`, `zip`, `bedrooms` | 3 | the estimated monthly rent with comparable rentals nearby |
+| `estimateHomeValueAtPoint` | `latitude`, `longitude` | 3 | the value and rent estimates of the home nearest a point, with its distance and the other homes within 55 m |
 | `searchLocations` | `query`, `type`, `limit` | 1 | regions and addresses matching partly typed text, with region ids and zpids |
 | `matchAddresses` | `addresses` (up to 50) | 2 | one zpid match per address, in input order |
 
@@ -67,6 +70,7 @@ The property methods take `zpid`, Zillow's property id. It is the number before 
 | Method | Key inputs | Credits | Returns |
 | --- | --- | --- | --- |
 | `getBuilding` | `lot_id` | 2 | one apartment building or community with its units |
+| `findBuildingsByAddress` | `address` | 2 | the apartment buildings and communities at an address, with their `lot_id` |
 | `listSimilarBuildings` | `lot_id` | 2 | the rental buildings shown as similar |
 
 **Agents and lenders**
@@ -74,7 +78,7 @@ The property methods take `zpid`, Zillow's property id. It is the number before 
 | Method | Key inputs | Credits | Returns |
 | --- | --- | --- | --- |
 | `searchAgents` | `location`, `name`, the agent filters, `cursor` | 2 | 15 agents per page |
-| `getAgent` | `username` | 2 | an agent's profile |
+| `getAgent` | `screen_name` | 2 | an agent's profile |
 | `listAgentListings` | `encoded_zuid`, `status`, `cursor` | 2 | an agent's homes for sale, for rent or sold |
 | `listAgentReviews` | `encoded_zuid`, `sort`, `service`, `cursor` | 2 | the reviews of any real estate professional |
 | `searchLenders` | `location`, `lender_name`, `sort`, `cursor` | 3 | 20 mortgage lenders per page |
@@ -89,8 +93,9 @@ The property methods take `zpid`, Zillow's property id. It is the number before 
 | `getHomeValueHistory` | `location` or `region_id`, `home_type` | 3 | a region's monthly home value index history |
 | `getRentalMarket` | `location`, `bedrooms`, `property_types` | 3 | rent trends for a city, ZIP code or state |
 | `getMortgageRates` | `programs`, `state`, `credit_score`, `days` | 3 | current mortgage rates, or their history, per loan program |
+| `getRegionBoundary` | `region_id` | 3 | a state's, county's, city's, ZIP code's or neighborhood's boundary as a GeoJSON MultiPolygon |
 
-Methods that take a `cursor` cost their credits per page. `matchAddresses` costs 2 credits per address.
+Methods that take a `cursor` cost their credits per page. `matchAddresses` costs 2 credits per address. `searchHomesInBulk` costs 1 credit plus 1 per 128 homes returned: 2 up to 128 homes, 3 up to 256, 4 up to 384 and 5 up to 512. Pass `limit` to cap the homes and the cost. An empty answer is free.
 
 ## Search homes and page through them
 
