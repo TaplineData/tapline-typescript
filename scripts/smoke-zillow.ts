@@ -8,7 +8,7 @@ import type { AnySchema } from 'ajv';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 
 import type { TaplineClient } from '../src/index.js';
-import type { GetPropertyHistoryParams, GetPropertyParams, GetPropertyRecordsParams, ListComparablesParams, SearchHomesParams, SearchLocationsParams } from '../src/services/zillow/types.js';
+import type { GetAgentParams, GetBuildingParams, GetHomeValueHistoryParams, GetHomeValuesParams, GetLenderParams, GetMortgageRatesParams, GetPropertyByAddressParams, GetPropertyByUrlParams, GetPropertyHistoryParams, GetPropertyParams, GetPropertyPaymentParams, GetPropertyRecordsParams, GetPropertyScoresParams, GetRentEstimateParams, GetRentalMarketParams, ListAgentListingsParams, ListAgentReviewsParams, ListComparablesParams, ListLenderReviewsParams, ListMapHomesParams, ListNearbyHomesParams, ListSimilarBuildingsParams, ListSimilarHomesParams, ParseSearchPromptParams, SearchAgentsParams, SearchHomesByBoundsParams, SearchHomesByMlsParams, SearchHomesByPolygonParams, SearchHomesByPromptParams, SearchHomesByRadiusParams, SearchHomesByUrlParams, SearchHomesInBulkParams, SearchHomesParams, SearchLendersParams, SearchLocationsParams, ZillowAddressBatchRequest } from '../src/services/zillow/types.js';
 import { TaplineError } from '../src/errors.js';
 import { typeAt, unknownKeys, valueAt } from './schema-walk.js';
 
@@ -31,12 +31,42 @@ interface Method {
 }
 
 const METHODS: Record<string, Method> = {
+  search_agents: { response: 'ZillowAgentSearchPage', isArray: false, call: (c, i) => c.zillow.searchAgents(i.params as unknown as SearchAgentsParams) },
+  list_agent_listings: { response: 'ZillowAgentListings', isArray: false, call: (c, i) => c.zillow.listAgentListings(i.params as unknown as ListAgentListingsParams) },
+  list_agent_reviews: { response: 'ZillowAgentReviews', isArray: false, call: (c, i) => c.zillow.listAgentReviews(i.params as unknown as ListAgentReviewsParams) },
+  get_agent: { response: 'ZillowAgentProfile', isArray: false, call: (c, i) => c.zillow.getAgent(i.params as unknown as GetAgentParams) },
+  get_building: { response: 'ZillowBuilding', isArray: false, call: (c, i) => c.zillow.getBuilding(i.params as unknown as GetBuildingParams) },
+  list_similar_buildings: { response: 'ZillowSimilarBuildings', isArray: false, call: (c, i) => c.zillow.listSimilarBuildings(i.params as unknown as ListSimilarBuildingsParams) },
+  search_lenders: { response: 'ZillowLenderSearchPage', isArray: false, call: (c, i) => c.zillow.searchLenders(i.params as unknown as SearchLendersParams) },
+  list_lender_reviews: { response: 'ZillowLenderReviews', isArray: false, call: (c, i) => c.zillow.listLenderReviews(i.params as unknown as ListLenderReviewsParams) },
+  get_lender: { response: 'ZillowLender', isArray: false, call: (c, i) => c.zillow.getLender(i.params as unknown as GetLenderParams) },
   search_locations: { response: 'ZillowLocations', isArray: false, call: (c, i) => c.zillow.searchLocations(i.params as unknown as SearchLocationsParams) },
+  match_addresses: { response: 'ZillowAddressMatches', isArray: false, call: (c, i) => c.zillow.matchAddresses(i.body as ZillowAddressBatchRequest) },
+  list_map_homes: { response: 'ZillowMapHomes', isArray: false, call: (c, i) => c.zillow.listMapHomes(i.params as unknown as ListMapHomesParams) },
+  get_home_values: { response: 'ZillowHomeValues', isArray: false, call: (c, i) => c.zillow.getHomeValues(i.params as unknown as GetHomeValuesParams) },
+  get_home_value_history: { response: 'ZillowHomeValueHistory', isArray: false, call: (c, i) => c.zillow.getHomeValueHistory(i.params as unknown as GetHomeValueHistoryParams) },
+  get_rental_market: { response: 'ZillowRentalMarket', isArray: false, call: (c, i) => c.zillow.getRentalMarket(i.params as unknown as GetRentalMarketParams) },
+  get_mortgage_rates: { response: 'ZillowMortgageRates', isArray: false, call: (c, i) => c.zillow.getMortgageRates(i.params as unknown as GetMortgageRatesParams) },
+  get_property_by_address: { response: 'ZillowProperty', isArray: false, call: (c, i) => c.zillow.getPropertyByAddress(i.params as unknown as GetPropertyByAddressParams) },
+  get_property_by_url: { response: 'ZillowProperty', isArray: false, call: (c, i) => c.zillow.getPropertyByUrl(i.params as unknown as GetPropertyByUrlParams) },
   get_property: { response: 'ZillowProperty', isArray: false, call: (c, i) => c.zillow.getProperty(i.params as unknown as GetPropertyParams) },
   list_comparables: { response: 'ZillowComparables', isArray: false, call: (c, i) => c.zillow.listComparables(i.params as unknown as ListComparablesParams) },
   get_property_history: { response: 'ZillowPropertyHistory', isArray: false, call: (c, i) => c.zillow.getPropertyHistory(i.params as unknown as GetPropertyHistoryParams) },
+  list_nearby_homes: { response: 'ZillowNearbyHomes', isArray: false, call: (c, i) => c.zillow.listNearbyHomes(i.params as unknown as ListNearbyHomesParams) },
+  get_property_payment: { response: 'ZillowPropertyPayment', isArray: false, call: (c, i) => c.zillow.getPropertyPayment(i.params as unknown as GetPropertyPaymentParams) },
   get_property_records: { response: 'ZillowPropertyRecords', isArray: false, call: (c, i) => c.zillow.getPropertyRecords(i.params as unknown as GetPropertyRecordsParams) },
+  get_property_scores: { response: 'ZillowPropertyScores', isArray: false, call: (c, i) => c.zillow.getPropertyScores(i.params as unknown as GetPropertyScoresParams) },
+  list_similar_homes: { response: 'ZillowSimilarHomes', isArray: false, call: (c, i) => c.zillow.listSimilarHomes(i.params as unknown as ListSimilarHomesParams) },
+  get_rent_estimate: { response: 'ZillowRentEstimate', isArray: false, call: (c, i) => c.zillow.getRentEstimate(i.params as unknown as GetRentEstimateParams) },
   search_homes: { response: 'ZillowSearchPage', isArray: false, call: (c, i) => c.zillow.searchHomes(i.params as unknown as SearchHomesParams) },
+  search_homes_by_bounds: { response: 'ZillowMapSearchPage', isArray: false, call: (c, i) => c.zillow.searchHomesByBounds(i.params as unknown as SearchHomesByBoundsParams) },
+  search_homes_in_bulk: { response: 'ZillowBulkSearch', isArray: false, call: (c, i) => c.zillow.searchHomesInBulk(i.params as unknown as SearchHomesInBulkParams) },
+  search_homes_by_mls: { response: 'ZillowMapSearchPage', isArray: false, call: (c, i) => c.zillow.searchHomesByMls(i.params as unknown as SearchHomesByMlsParams) },
+  search_homes_by_prompt: { response: 'ZillowPromptSearchPage', isArray: false, call: (c, i) => c.zillow.searchHomesByPrompt(i.params as unknown as SearchHomesByPromptParams) },
+  search_homes_by_url: { response: 'ZillowUrlSearchPage', isArray: false, call: (c, i) => c.zillow.searchHomesByUrl(i.params as unknown as SearchHomesByUrlParams) },
+  parse_search_prompt: { response: 'ZillowParsedPrompt', isArray: false, call: (c, i) => c.zillow.parseSearchPrompt(i.params as unknown as ParseSearchPromptParams) },
+  search_homes_by_polygon: { response: 'ZillowMapSearchPage', isArray: false, call: (c, i) => c.zillow.searchHomesByPolygon(i.params as unknown as SearchHomesByPolygonParams) },
+  search_homes_by_radius: { response: 'ZillowRadiusSearchPage', isArray: false, call: (c, i) => c.zillow.searchHomesByRadius(i.params as unknown as SearchHomesByRadiusParams) },
 };
 
 const SUCCESS_UNAVAILABLE = new Set<string>();

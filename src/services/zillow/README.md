@@ -29,16 +29,68 @@ If you omit `apiKey`, the client reads `TAPLINE_API_KEY` in Node.js. Keep the ke
 
 The property methods take `zpid`, Zillow's property id. It is the number before `_zpid` in a home's Zillow URL.
 
+**Homes**
+
 | Method | Key inputs | Credits | Returns |
 | --- | --- | --- | --- |
 | `searchHomes` | `location` or `region_id`, `status`, `sort`, the filters, `cursor` | 3 | up to 41 homes per page with price, facts, address, photos and broker, plus the region searched |
-| `getProperty` | `zpid` | 2 | one home: status, price, Zestimates, facts and features, photos, listing agent and Zillow's home insights |
-| `getPropertyRecords` | `zpid` | 1 | the home's price history with agents, last sale, tax history, listing and buyer attribution, schools and nearby homes |
-| `getPropertyHistory` | `zpid`, `metric`, `period` | 1 | one series: Zestimate, rent Zestimate, value change, tax paid or assessed value |
-| `listComparables` | `zpid` | 1 | the comparable homes behind the Zestimate |
-| `searchLocations` | `query`, `type`, `limit` | 1 | regions and addresses matching partly typed text, with region ids and zpids |
+| `searchHomesByBounds` | `north`, `south`, `east`, `west`, the `searchHomes` filters, `cursor` | 3 | a page of the homes inside a map box |
+| `searchHomesByPolygon` | `polygon`, the `searchHomes` filters, `cursor` | 3 | a page of the homes inside a polygon you draw |
+| `searchHomesByRadius` | `latitude`, `longitude`, `radius_miles`, the filters, `cursor` | 3 | a page of the homes inside a circle, with each home's distance |
+| `searchHomesInBulk` | `location`, `region_id` or a map box, the filters | 4 | up to about 500 homes as light map pins |
+| `searchHomesByMls` | `mls_id`, `status`, `home_types` | 3 | the homes that match an MLS number anywhere in the US |
+| `searchHomesByUrl` | `url`, `cursor` | 3 | one page of a Zillow search page URL |
+| `searchHomesByPrompt` | `prompt`, `latitude`, `longitude`, `cursor` | 3 | a page of homes for a plain-language search |
+| `parseSearchPrompt` | `prompt`, `latitude`, `longitude` | 3 | the place and search filters read from a plain-language search |
+| `listMapHomes` | `zip` or a map box or point, `status` | 3 | the off-market or listed homes drawn on a small map area |
 
-`searchHomes` costs its credits per page.
+**Properties**
+
+| Method | Key inputs | Credits | Returns |
+| --- | --- | --- | --- |
+| `getProperty` | `zpid` | 2 | one home: status, price, Zestimates, facts and features, photos, listing agent and Zillow's home insights |
+| `getPropertyByAddress` | `address` | 3 | one home by street address, in the `getProperty` shape |
+| `getPropertyByUrl` | `url` | 3 | one home by its Zillow URL, in the `getProperty` shape |
+| `getPropertyRecords` | `zpid` | 1 | the home's price history with agents, last sale, tax history, listing and buyer attribution, schools and nearby homes |
+| `getPropertyHistory` | `zpid`, `metric`, `period` | 1 | one series: Zestimate, rent Zestimate, value change, listing price, tax paid or assessed value |
+| `listComparables` | `zpid` | 1 | the comparable homes behind the Zestimate |
+| `listSimilarHomes` | `zpid`, `status` | 2 | the homes for sale or rent shown as similar |
+| `listNearbyHomes` | `zpid`, `limit` | 2 | the nearest homes, of any status |
+| `getPropertyPayment` | `zpid`, `down_payment`, `credit_score` | 2 | the estimated monthly payment |
+| `getPropertyScores` | `zpid` | 2 | Walk Score, Transit Score and Bike Score |
+| `getRentEstimate` | `street`, `city`, `state`, `zip`, `bedrooms` | 3 | the estimated monthly rent with comparable rentals nearby |
+| `searchLocations` | `query`, `type`, `limit` | 1 | regions and addresses matching partly typed text, with region ids and zpids |
+| `matchAddresses` | `addresses` (up to 50) | 2 | one zpid match per address, in input order |
+
+**Buildings**
+
+| Method | Key inputs | Credits | Returns |
+| --- | --- | --- | --- |
+| `getBuilding` | `lot_id` | 2 | one apartment building or community with its units |
+| `listSimilarBuildings` | `lot_id` | 2 | the rental buildings shown as similar |
+
+**Agents and lenders**
+
+| Method | Key inputs | Credits | Returns |
+| --- | --- | --- | --- |
+| `searchAgents` | `location`, `name`, the agent filters, `cursor` | 2 | 15 agents per page |
+| `getAgent` | `username` | 2 | an agent's profile |
+| `listAgentListings` | `encoded_zuid`, `status`, `cursor` | 2 | an agent's homes for sale, for rent or sold |
+| `listAgentReviews` | `encoded_zuid`, `sort`, `service`, `cursor` | 2 | the reviews of any real estate professional |
+| `searchLenders` | `location`, `lender_name`, `sort`, `cursor` | 3 | 20 mortgage lenders per page |
+| `getLender` | `screen_name` | 3 | a lender's profile |
+| `listLenderReviews` | `lender_id`, `cursor` | 3 | a lender's reviews, newest first |
+
+**Markets and rates**
+
+| Method | Key inputs | Credits | Returns |
+| --- | --- | --- | --- |
+| `getHomeValues` | `location` or `region_id` | 3 | a region's home value index, rent index and market stats |
+| `getHomeValueHistory` | `location` or `region_id`, `home_type` | 3 | a region's monthly home value index history |
+| `getRentalMarket` | `location`, `bedrooms`, `property_types` | 3 | rent trends for a city, ZIP code or state |
+| `getMortgageRates` | `programs`, `state`, `credit_score`, `days` | 3 | current mortgage rates, or their history, per loan program |
+
+Methods that take a `cursor` cost their credits per page. `matchAddresses` costs 2 credits per address.
 
 ## Search homes and page through them
 
