@@ -110,7 +110,7 @@ do {
     cursor,
   });
   for (const listing of page.items) {
-    console.log(listing.zpid, listing.formattedPrice, listing.address.display, listing.bedrooms);
+    console.log(listing.zpid, listing.formatted_price, listing.address?.display, listing.bedrooms);
   }
   cursor = page.pagination.next_cursor ?? '';
 } while (cursor);
@@ -118,15 +118,15 @@ do {
 
 Send the same location and filters with every cursor. Zillow serves 20 pages of 41 homes at most. `pagination.completion` is `depth_limit` on page 20 and `exhausted` on a true last page, so narrow the filters when `total_results` is above 820.
 
-`location` takes what you would type into Zillow, such as `Austin, TX`, `94110` or `Brooklyn`, and `region` in the answer says which region Zillow matched. To search one exact region, pass `searchLocations`' `metaData.regionId` and `metaData.regionType` as `region_id` and `region_type`.
+`location` takes what you would type into Zillow, such as `Austin, TX`, `94110` or `Brooklyn`, and `region` in the answer says which region Zillow matched. To search one exact region, pass a `searchLocations` region's `region_id` and `region_type`.
 
 ## Read a property
 
 ```ts
 const home = await tapline.zillow.getProperty({ zpid: 15067360 });
-console.log(home.homeStatus, home.price, home.zestimate, home.rentZestimate);
-console.log(home.address?.streetAddress, home.bedrooms, home.bathrooms, home.livingArea);
-console.log(home.attributionInfo?.agentName, home.attributionInfo?.brokerName);
+console.log(home.home_status, home.price, home.zestimate, home.rent_zestimate);
+console.log(home.address?.street_address, home.bedrooms, home.bathrooms, home.living_area_sqft);
+console.log(home.attribution_info?.agent_name, home.attribution_info?.broker_name);
 ```
 
 Every `zpid` in a response is a string, so pass a search result's as `Number(listing.zpid)`.
@@ -135,23 +135,23 @@ Every `zpid` in a response is a string, so pass a search result's as `Number(lis
 
 ```ts
 const records = await tapline.zillow.getPropertyRecords({ zpid: 15067360 });
-console.log(records.lastSoldPrice, records.dateSold);
-for (const event of records.priceHistory) {
-  console.log(event.date, event.event, event.price, event.sellerAgent?.name, event.buyerAgent?.name);
+console.log(records.last_sold_price, records.sold_at);
+for (const event of records.price_history ?? []) {
+  console.log(event.date, event.event, event.price, event.seller_agent?.name, event.buyer_agent?.name);
 }
-for (const tax of records.taxHistory ?? []) console.log(tax.time, tax.taxPaid, tax.value);
-for (const school of records.schools) console.log(school.name, school.level, school.rating, school.isAssigned);
+for (const tax of records.tax_history ?? []) console.log(tax.date, tax.tax_paid, tax.value);
+for (const school of records.schools ?? []) console.log(school.name, school.level, school.rating, school.is_assigned);
 ```
 
 ## Read the response
 
-- Most fields keep Zillow's camelCase names. A few that this API names use snake_case, such as `is_price_disclosed`, `node_id` and `total_pages`.
-- In search results, `price` is a number and `formattedPrice` Zillow's text for it. `is_price_disclosed` is false when the listing asks you to request the price.
-- Rental buildings in search have `isBuilding` set, a coordinate key in `zpid` instead of a property id, and their rents by bedroom count in `units`.
-- Times are Unix milliseconds: `dateSold`, `priceHistory[].time`, `taxHistory[].time` and the `x` of history points. A tax entry's `time` is the start of its tax year.
-- In states that keep sale prices private, such as Texas, a sold home's search `price`, its `Sold` events and `lastSoldPrice` are null.
+- Every field name is snake_case, such as `formatted_price`, `home_status` and `living_area_sqft`.
+- In search results, `price` is a number and `formatted_price` Zillow's text for it. `is_price_disclosed` is false when the listing asks you to request the price.
+- Rental buildings in search have `is_building` set, a coordinate key in `zpid` instead of a property id, and their rents by bedroom count in `units`.
+- Dates and times are ISO 8601 strings: `sold_at`, `price_history[].date`, `tax_history[].date` and the `date` of history points. A tax entry's `date` is the start of its tax year.
+- In states that keep sale prices private, such as Texas, a sold home's search `price`, its `Sold` events and `last_sold_price` are null.
 - `getProperty` returns the price history Zillow's page carries, which is empty for many homes. `getPropertyRecords` returns every event with its buyer's and seller's agent.
-- `schools` lists each school once. `isAssigned` marks the ones the home is zoned for, and `resoFacts` holds the MLS's school assignment when the listing names one.
+- `schools` lists each school once. `is_assigned` marks the ones the home is zoned for, and `reso_facts` holds the MLS's school assignment (`elementary_school`, `middle_or_junior_school`, `high_school`) when the listing names one.
 - `getPropertyHistory` with `metric: 'tax_assessment'` returns two series, `Land` and `Structure`.
 - `node_id` is Zillow's GraphQL id for the property, not a zpid.
 
