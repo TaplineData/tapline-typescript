@@ -17,85 +17,11 @@ export interface ErrorResponse {
   upgrade_url?: string | null;
 }
 
-export interface EstimateHomeValueAtPointParams {
-  /** The point's latitude. */
-  latitude: number;
-  /** The point's longitude. */
-  longitude: number;
-}
-
-export interface FindBuildingsByAddressParams {
-  /** An apartment building's or community's full US address. */
-  address: string;
-}
-
-export interface GetAgentParams {
-  /** The agent's Zillow screen name: `screen_name` on a `/v2/zillow/agents` result, or the end of a `zillow.com/profile/...` link. URL-encode spaces (`Matt%20Delhougne`). */
-  screen_name: string;
-}
-
-export interface GetBuildingParams {
-  /** Zillow building lot id: `lotId` of a search item or `lot_id` of a building. */
-  lot_id: number;
-}
-
-export interface GetHomeValueHistoryParams {
-  /** Which homes the index covers. */
-  home_type?: ZillowZhviHomeType;
-  /** A state, county, city, ZIP code, neighborhood or borough, as you would type it into Zillow. Zillow's first matching region is used. Send this or `region_id`. */
-  location?: string | null;
-  /** Zillow region id: `region_id` of a `/v2/zillow/locations` region suggestion or `region.id` of a market answer; `102001` is the United States. Send this or `location`. */
-  region_id?: number | null;
-}
-
-export interface GetHomeValuesParams {
-  /** A state, county, city, ZIP code, neighborhood or borough, as you would type it into Zillow. Zillow's first matching region is used. Send this or `region_id`. */
-  location?: string | null;
-  /** Zillow region id: `region_id` of a `/v2/zillow/locations` region suggestion or `region.id` of a market answer; `102001` is the United States. Send this or `location`. */
-  region_id?: number | null;
-}
-
-export interface GetLenderParams {
-  /** The lender's `screen_name` from a `/v2/zillow/lenders` result. */
-  screen_name: string;
-}
-
-export interface GetMortgageRatesParams {
-  /** Loan programs to price, all in one call; repeat the parameter for several (`programs=fixed_30_year&programs=arm_5`). `fixed_30_year` when omitted. */
-  programs?: ZillowMortgageProgram[] | null;
-  /** Two-letter state code, or `US` for the national rate. */
-  state?: ZillowMortgageState;
-  /** Refinance rates instead of purchase rates. */
-  refinance?: boolean;
-  /** Loan type. */
-  loan_type?: ZillowMortgageLoanType;
-  /** The borrower's credit score bucket in Zillow's rate survey: `very_high` (740+), `high` (680-739) or `low` (620-679). Not the `/properties/{zpid}/payment` `credit_score` bands. */
-  credit_score?: ZillowMortgageCreditScore;
-  /** Loan-to-value bucket. */
-  loan_to_value?: ZillowMortgageLoanToValue;
-  /** Loan amount bucket. */
-  loan_amount?: ZillowMortgageLoanAmount;
-  /** Days of rate history to return as `samples`; `0` returns the current rate. */
-  days?: number;
-  /** Spacing of the history samples; needs `days`. */
-  aggregation?: ZillowMortgageAggregation | null;
-}
-
-export interface GetPropertyByAddressParams {
-  /** A home's full US address, unit included. */
-  address: string;
-}
-
-export interface GetPropertyByUrlParams {
-  /** A Zillow home URL with the zpid in it. */
-  url: string;
-}
-
 export interface GetPropertyHistoryParams {
   /** Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string. */
   zpid: number;
-  /** Which value history to return. */
-  metric?: ZillowPropertyHistoryMetric;
+  /** Which series: `zestimate` (monthly Zestimate), `rent_zestimate` (monthly Rent Zestimate), `zestimate_change` (monthly year-over-year change as a fraction), `tax_paid` (yearly property tax) or `tax_assessment` (yearly assessed value, as `Land` and `Structure` series). */
+  metric?: ZillowHistoryMetric;
   /** How far back the series goes. */
   period?: ZillowHistoryPeriod;
 }
@@ -105,82 +31,9 @@ export interface GetPropertyParams {
   zpid: number;
 }
 
-export interface GetPropertyPaymentParams {
-  /** Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string. */
-  zpid: number;
-  /** Down payment in US dollars; Zillow's default is 20% of the price. */
-  down_payment?: number | null;
-  /** The buyer's credit score band in Zillow's payment calculator: `excellent` (720+), `good` (660-719), `average` (620-659), `poor` (580-619) or `bad` (579 or below). Not the `/mortgage-rates` `credit_score` buckets. Zillow gives no monthly estimate for `bad`, so its amounts are null. */
-  credit_score?: ZillowCreditScoreRange | null;
-}
-
 export interface GetPropertyRecordsParams {
   /** Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string. */
   zpid: number;
-}
-
-export interface GetPropertyScoresParams {
-  /** Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string. */
-  zpid: number;
-}
-
-export interface GetRegionBoundaryParams {
-  /** Zillow region id of a state, county, city, ZIP code, neighborhood or borough: the `region_id` of a `/v2/zillow/locations` region suggestion. */
-  region_id: number;
-}
-
-export interface GetRentEstimateParams {
-  /** Street address, without the unit. */
-  street: string;
-  /** City. */
-  city: string;
-  /** Two-letter state code. */
-  state: string;
-  /** Five-digit ZIP code. */
-  zip: string;
-  /** Unit or apartment number, such as `10D`. */
-  unit?: string | null;
-  /** Compare only with rentals that have these bedroom counts; `0` is a studio. Repeat the parameter for several. */
-  bedrooms?: ZillowRentalBedrooms[] | null;
-  /** Only these rental types; repeat the parameter for several (`property_types=apartment&property_types=condo`). All types when omitted. */
-  property_types?: ZillowRentalPropertyType[] | null;
-  /** Compare only with rentals within this many miles; Zillow picks the radius when omitted. */
-  distance_miles?: number | null;
-  /** Most comparable rentals to return. */
-  limit?: number;
-}
-
-export interface GetRentalMarketParams {
-  /** A city with its state (`Austin, TX`), a ZIP code (`78745`) or a state code (`TX`). Zillow has no rental market for counties or boroughs. */
-  location: string;
-  /** Only rentals with this many bedrooms; `0` is a studio. */
-  bedrooms?: ZillowRentalBedrooms | null;
-  /** Only these rental types; repeat the parameter for several (`property_types=apartment&property_types=condo`). All types when omitted. */
-  property_types?: ZillowRentalPropertyType[] | null;
-}
-
-export interface ListAgentListingsParams {
-  /** The professional's `id` from a `/v2/zillow/agents` result, a profile's `agent` or a home's `listing_agent`. */
-  encoded_zuid: string;
-  /** Which homes: `for_sale`, `for_rent` or `sold`. */
-  status: ZillowListingStatus;
-  /** `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same filters and `limit`. `pagination.completion` is `exhausted` at the last page. */
-  cursor?: string;
-  /** Homes per page. */
-  limit?: number;
-}
-
-export interface ListAgentReviewsParams {
-  /** The professional's `id` from a `/v2/zillow/agents` result, a profile's `agent` or a home's `listing_agent`. */
-  encoded_zuid: string;
-  /** `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same filters and `limit`. `pagination.completion` is `exhausted` at the last page. */
-  cursor?: string;
-  /** Reviews per page. */
-  limit?: number;
-  /** Order of the reviews. */
-  sort?: ZillowAgentReviewSort;
-  /** Keep only reviews of this service: `bought`, `sold`, `did_not_work_out` or `rental_or_property_management`. All reviews when omitted. */
-  service?: ZillowAgentReviewService | null;
 }
 
 export interface ListComparablesParams {
@@ -188,531 +41,16 @@ export interface ListComparablesParams {
   zpid: number;
 }
 
-export interface ListFeedHomesParams {
-  /** The status sitemap to read: `for_sale` lists homes for sale by an agent, `fsbo` homes for sale by owner. */
-  status: ZillowFeedStatus;
-  /** Keep the homes Zillow changed at or after this time, ISO 8601 (`2026-12-15T08:00:00Z`); a time without a zone is UTC. Leave out for the whole sitemap. */
-  since?: string | null;
-  /** Homes per page, at most 1000. */
-  limit?: number;
-  /** `pagination.next_cursor` from the previous page; empty for the first page. */
-  cursor?: string;
-}
-
-export interface ListLenderReviewsParams {
-  /** The lender's `id` from `/v2/zillow/lenders` or `/v2/zillow/lenders/{screen_name}`. */
-  lender_id: string;
-  /** `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same filters and `limit`. `pagination.completion` is `exhausted` at the last page. */
-  cursor?: string;
-  /** Reviews per page. */
-  limit?: number;
-}
-
-export interface ListMapHomesParams {
-  /** `off_market` draws every home Zillow pins at street zoom: mostly unlisted homes (`homeStatus` `OTHER`), with the listed and recently sold ones among them. `on_market` draws only the homes for sale. Filter on `homeStatus` to keep one kind. */
-  status?: ZillowMapHomesStatus;
-  /** Keep only homes in this ZIP code. */
-  zip?: string | null;
-  /** Northern edge latitude. */
-  north?: number | null;
-  /** Southern edge latitude. */
-  south?: number | null;
-  /** Eastern edge longitude. */
-  east?: number | null;
-  /** Western edge longitude. */
-  west?: number | null;
-  /** Center latitude. */
-  latitude?: number | null;
-  /** Center longitude. */
-  longitude?: number | null;
-  /** Circle radius in miles; Zillow returns about 250 homes per map, so keep it small. */
-  radius_miles?: number | null;
-}
-
-export interface ListNearbyHomesParams {
-  /** Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string. */
-  zpid: number;
-  /** Most nearby homes to return. */
-  limit?: number;
-}
-
-export interface ListSimilarBuildingsParams {
-  /** Zillow building lot id: `lotId` of a search item or `lot_id` of a building. */
-  lot_id: number;
-}
-
-export interface ListSimilarHomesParams {
-  /** Zillow property id: the digits before `_zpid` in a home's Zillow URL, or the `zpid` of a property, comparable or address suggestion. Search listings carry it as a string. */
-  zpid: number;
-  /** Similar homes for sale, or for rent. */
-  status?: ZillowSimilarHomesStatus;
-}
-
-export interface ParseSearchPromptParams {
-  /** A home search in plain words. */
-  prompt: string;
-  /** Center latitude. */
-  latitude?: number | null;
-  /** Center longitude. */
-  longitude?: number | null;
-}
-
 export type PublicError = "blocked" | "concurrency_exceeded" | "timeout" | "extraction_failed" | "upstream_blocked" | "upstream_unavailable" | "upstream_response_invalid" | "invalid_url_scheme" | "invalid_url_host" | "unauthenticated" | "forbidden" | "resource_forbidden" | "not_found" | "endpoint_retired" | "rate_limited" | "invalid_request" | "invalid_cursor" | "insufficient_credits" | "internal_error" | "demo_input_not_allowed" | "turnstile_failed" | "turnstile_unavailable";
 
-export interface SearchAgentsParams {
-  /** `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same filters. `pagination.completion` is `exhausted` at the last page and `depth_limit` at page 25, the deepest Zillow's agent directory serves; narrow the filters to reach more agents. */
-  cursor?: string;
-  /** City and state or ZIP code, as Zillow's agent directory takes it (`Austin, TX`, `10001`). Send this, `name`, or both. */
-  location?: string | null;
-  /** Agent or team name to match; without `location` it searches the whole US. */
-  name?: string | null;
-  /** Keep only agents who help buyers. */
-  is_buying?: boolean;
-  /** Keep only agents who help sellers. */
-  is_selling?: boolean;
-  /** Keep only Zillow's top agents. */
-  is_top_agent?: boolean;
-  /** Lowest home price in USD the agent has worked with. */
-  min_price?: number | null;
-  /** Highest home price in USD the agent has worked with. */
-  max_price?: number | null;
-  /** Keep only agents with these specialties; repeat the parameter or separate with commas (`specialties=luxury_homes,relocation`). */
-  specialties?: ZillowAgentSpecialty[] | null;
-  /** Keep only agents who speak these languages; repeat the parameter or separate with commas (`languages=spanish`). */
-  languages?: ZillowAgentLanguage[] | null;
-}
-
-export interface SearchHomesByBoundsParams {
-  /** `pagination.next_cursor` from the previous page; empty for the first page. */
-  cursor?: string;
-  /** Northern edge latitude. */
-  north: number;
-  /** Southern edge latitude. */
-  south: number;
-  /** Eastern edge longitude. */
-  east: number;
-  /** Western edge longitude. */
-  west: number;
-  /** `for_sale`, `for_rent`, or `sold` (Zillow's recently sold homes). */
-  status?: ZillowListingStatus;
-  /** Order of results. `relevance` is Zillow's default; on `sold` it already lists the newest sales first, like `newest`. `beds`, `baths`, `sqft` and `lot_size` sort from largest; with `for_rent`, the price sorts order by monthly rent. */
-  sort?: ZillowSearchSort;
-  /** Lowest price in USD; monthly rent with `status=for_rent`. */
-  min_price?: number | null;
-  /** Highest price in USD; monthly rent with `status=for_rent`. */
-  max_price?: number | null;
-  /** Fewest bedrooms. */
-  min_beds?: number | null;
-  /** Most bedrooms. */
-  max_beds?: number | null;
-  /** Fewest bathrooms. Zillow counts every bathroom, half baths included, as one. */
-  min_baths?: number | null;
-  /** Smallest living area in square feet. */
-  min_sqft?: number | null;
-  /** Largest living area in square feet. */
-  max_sqft?: number | null;
-  /** Smallest lot in square feet. */
-  min_lot_sqft?: number | null;
-  /** Largest lot in square feet. */
-  max_lot_sqft?: number | null;
-  /** Built in or after this year. */
-  min_year_built?: number | null;
-  /** Built in or before this year. */
-  max_year_built?: number | null;
-  /** Highest monthly HOA fee in USD. Homes for sale or sold only. */
-  max_hoa?: number | null;
-  /** Listed within this many days (`1` to `90`) or months (`6m` to `36m`); with `status=sold`, sold within it. */
-  days_on_zillow?: ZillowDaysOnZillow | null;
-  /** Keep only these home types; all when omitted. `apartment` is for rentals only. */
-  home_types?: ZillowHomeType[] | null;
-  /** Words the listing must mention, such as `pool` or `waterfront`. */
-  keywords?: string | null;
-  /** Most bathrooms; a half bath counts as one. */
-  max_baths?: number | null;
-  /** Keep homes without HOA data when `max_hoa` is set. Homes for sale or sold only. */
-  include_missing_hoa?: boolean;
-  /** Single-story homes only. */
-  single_story?: boolean;
-  /** Include, exclude, or keep only 55+ communities. Homes for sale or sold only. */
-  senior_communities?: ZillowSeniorCommunities | null;
-  /** Homes with a finished, unfinished, or any basement. Homes for sale or sold only. */
-  basement?: ZillowBasement | null;
-  /** Homes with a garage only. */
-  garage?: boolean;
-  /** Fewest parking spots. */
-  min_parking_spots?: number | null;
-  /** Homes with air conditioning only. */
-  air_conditioning?: boolean;
-  /** Homes with a pool only. */
-  pool?: boolean;
-  /** Waterfront homes only. */
-  waterfront?: boolean;
-  /** Homes with any of these views (`views=city,water`). */
-  views?: ZillowHomeView[] | null;
-  /** Homes with an upcoming open house only. */
-  open_house?: boolean;
-  /** Homes with a 3D tour only. */
-  tour_3d?: boolean;
-  /** Homes with a price cut only. Homes for sale only. */
-  price_reduced?: boolean;
-  /** Keep only these listing types (`listing_types=owner,auction`); all when omitted. Homes for sale only. */
-  listing_types?: ZillowListingType[] | null;
-  /** Keep only these sale statuses; active listings when omitted. Homes for sale only. */
-  sale_statuses?: ZillowSaleStatus[] | null;
-  /** Lowest estimated monthly payment in USD. Homes for sale only. */
-  min_monthly_payment?: number | null;
-  /** Highest estimated monthly payment in USD. Homes for sale only. */
-  max_monthly_payment?: number | null;
-  /** Down payment in USD for the monthly payment estimate; needs a monthly payment bound. */
-  down_payment?: number | null;
-  /** Rentals that allow all these pets (`pets=cats,small_dogs`). */
-  pets?: ZillowRentalPet[] | null;
-  /** Rentals that allow no pets only. */
-  no_pets?: boolean;
-  /** Rentals with all these amenities (`rental_amenities=furnished,elevator`). */
-  rental_amenities?: ZillowRentalAmenity[] | null;
-  /** Rentals available by this date, as `YYYY-MM-DD`. */
-  move_in_date?: string | null;
-  /** Drop rentals without an availability date; needs `move_in_date`. */
-  hide_no_move_in_date?: boolean;
-  /** Entire places, rooms, or both. Zillow lists entire places when omitted. */
-  rental_space?: ZillowRentalSpace | null;
-  /** Rentals listed by their owner only. */
-  for_rent_by_owner?: boolean;
-}
-
-export interface SearchHomesByMlsParams {
-  /** The listing's MLS number. */
-  mls_id: string;
-  /** `pagination.next_cursor` from the previous page; empty for the first page. */
-  cursor?: string;
-  /** `for_sale`, `for_rent`, or `sold`; Zillow finds a listing under its current status only. */
-  status?: ZillowListingStatus;
-  /** Keep only these home types; all types when omitted. */
-  home_types?: ZillowHomeType[] | null;
-}
-
-export interface SearchHomesByPolygonParams {
-  /** `pagination.next_cursor` from the previous page; empty for the first page. */
-  cursor?: string;
-  /** 3 to 200 `latitude longitude` points, comma-separated. */
-  polygon: string;
-  /** `for_sale`, `for_rent`, or `sold` (Zillow's recently sold homes). */
-  status?: ZillowListingStatus;
-  /** Order of results. `relevance` is Zillow's default; on `sold` it already lists the newest sales first, like `newest`. `beds`, `baths`, `sqft` and `lot_size` sort from largest; with `for_rent`, the price sorts order by monthly rent. */
-  sort?: ZillowSearchSort;
-  /** Lowest price in USD; monthly rent with `status=for_rent`. */
-  min_price?: number | null;
-  /** Highest price in USD; monthly rent with `status=for_rent`. */
-  max_price?: number | null;
-  /** Fewest bedrooms. */
-  min_beds?: number | null;
-  /** Most bedrooms. */
-  max_beds?: number | null;
-  /** Fewest bathrooms. Zillow counts every bathroom, half baths included, as one. */
-  min_baths?: number | null;
-  /** Smallest living area in square feet. */
-  min_sqft?: number | null;
-  /** Largest living area in square feet. */
-  max_sqft?: number | null;
-  /** Smallest lot in square feet. */
-  min_lot_sqft?: number | null;
-  /** Largest lot in square feet. */
-  max_lot_sqft?: number | null;
-  /** Built in or after this year. */
-  min_year_built?: number | null;
-  /** Built in or before this year. */
-  max_year_built?: number | null;
-  /** Highest monthly HOA fee in USD. Homes for sale or sold only. */
-  max_hoa?: number | null;
-  /** Listed within this many days (`1` to `90`) or months (`6m` to `36m`); with `status=sold`, sold within it. */
-  days_on_zillow?: ZillowDaysOnZillow | null;
-  /** Keep only these home types; all when omitted. `apartment` is for rentals only. */
-  home_types?: ZillowHomeType[] | null;
-  /** Words the listing must mention, such as `pool` or `waterfront`. */
-  keywords?: string | null;
-  /** Most bathrooms; a half bath counts as one. */
-  max_baths?: number | null;
-  /** Keep homes without HOA data when `max_hoa` is set. Homes for sale or sold only. */
-  include_missing_hoa?: boolean;
-  /** Single-story homes only. */
-  single_story?: boolean;
-  /** Include, exclude, or keep only 55+ communities. Homes for sale or sold only. */
-  senior_communities?: ZillowSeniorCommunities | null;
-  /** Homes with a finished, unfinished, or any basement. Homes for sale or sold only. */
-  basement?: ZillowBasement | null;
-  /** Homes with a garage only. */
-  garage?: boolean;
-  /** Fewest parking spots. */
-  min_parking_spots?: number | null;
-  /** Homes with air conditioning only. */
-  air_conditioning?: boolean;
-  /** Homes with a pool only. */
-  pool?: boolean;
-  /** Waterfront homes only. */
-  waterfront?: boolean;
-  /** Homes with any of these views (`views=city,water`). */
-  views?: ZillowHomeView[] | null;
-  /** Homes with an upcoming open house only. */
-  open_house?: boolean;
-  /** Homes with a 3D tour only. */
-  tour_3d?: boolean;
-  /** Homes with a price cut only. Homes for sale only. */
-  price_reduced?: boolean;
-  /** Keep only these listing types (`listing_types=owner,auction`); all when omitted. Homes for sale only. */
-  listing_types?: ZillowListingType[] | null;
-  /** Keep only these sale statuses; active listings when omitted. Homes for sale only. */
-  sale_statuses?: ZillowSaleStatus[] | null;
-  /** Lowest estimated monthly payment in USD. Homes for sale only. */
-  min_monthly_payment?: number | null;
-  /** Highest estimated monthly payment in USD. Homes for sale only. */
-  max_monthly_payment?: number | null;
-  /** Down payment in USD for the monthly payment estimate; needs a monthly payment bound. */
-  down_payment?: number | null;
-  /** Rentals that allow all these pets (`pets=cats,small_dogs`). */
-  pets?: ZillowRentalPet[] | null;
-  /** Rentals that allow no pets only. */
-  no_pets?: boolean;
-  /** Rentals with all these amenities (`rental_amenities=furnished,elevator`). */
-  rental_amenities?: ZillowRentalAmenity[] | null;
-  /** Rentals available by this date, as `YYYY-MM-DD`. */
-  move_in_date?: string | null;
-  /** Drop rentals without an availability date; needs `move_in_date`. */
-  hide_no_move_in_date?: boolean;
-  /** Entire places, rooms, or both. Zillow lists entire places when omitted. */
-  rental_space?: ZillowRentalSpace | null;
-  /** Rentals listed by their owner only. */
-  for_rent_by_owner?: boolean;
-}
-
-export interface SearchHomesByPromptParams {
-  /** A home search in plain words. */
-  prompt: string;
-  /** `pagination.next_cursor` from the previous page; empty for the first page. */
-  cursor?: string;
-  /** Center latitude. */
-  latitude?: number | null;
-  /** Center longitude. */
-  longitude?: number | null;
-}
-
-export interface SearchHomesByRadiusParams {
-  /** `pagination.next_cursor` from the previous page; empty for the first page. */
-  cursor?: string;
-  /** Center latitude. */
-  latitude: number;
-  /** Center longitude. */
-  longitude: number;
-  /** Circle radius in miles. */
-  radius_miles?: number;
-  /** `for_sale`, `for_rent`, or `sold` (Zillow's recently sold homes). */
-  status?: ZillowListingStatus;
-  /** Order of results. `relevance` is Zillow's default; on `sold` it already lists the newest sales first, like `newest`. `beds`, `baths`, `sqft` and `lot_size` sort from largest; with `for_rent`, the price sorts order by monthly rent. */
-  sort?: ZillowSearchSort;
-  /** Lowest price in USD; monthly rent with `status=for_rent`. */
-  min_price?: number | null;
-  /** Highest price in USD; monthly rent with `status=for_rent`. */
-  max_price?: number | null;
-  /** Fewest bedrooms. */
-  min_beds?: number | null;
-  /** Most bedrooms. */
-  max_beds?: number | null;
-  /** Fewest bathrooms. Zillow counts every bathroom, half baths included, as one. */
-  min_baths?: number | null;
-  /** Smallest living area in square feet. */
-  min_sqft?: number | null;
-  /** Largest living area in square feet. */
-  max_sqft?: number | null;
-  /** Smallest lot in square feet. */
-  min_lot_sqft?: number | null;
-  /** Largest lot in square feet. */
-  max_lot_sqft?: number | null;
-  /** Built in or after this year. */
-  min_year_built?: number | null;
-  /** Built in or before this year. */
-  max_year_built?: number | null;
-  /** Highest monthly HOA fee in USD. Homes for sale or sold only. */
-  max_hoa?: number | null;
-  /** Listed within this many days (`1` to `90`) or months (`6m` to `36m`); with `status=sold`, sold within it. */
-  days_on_zillow?: ZillowDaysOnZillow | null;
-  /** Keep only these home types; all when omitted. `apartment` is for rentals only. */
-  home_types?: ZillowHomeType[] | null;
-  /** Words the listing must mention, such as `pool` or `waterfront`. */
-  keywords?: string | null;
-  /** Most bathrooms; a half bath counts as one. */
-  max_baths?: number | null;
-  /** Keep homes without HOA data when `max_hoa` is set. Homes for sale or sold only. */
-  include_missing_hoa?: boolean;
-  /** Single-story homes only. */
-  single_story?: boolean;
-  /** Include, exclude, or keep only 55+ communities. Homes for sale or sold only. */
-  senior_communities?: ZillowSeniorCommunities | null;
-  /** Homes with a finished, unfinished, or any basement. Homes for sale or sold only. */
-  basement?: ZillowBasement | null;
-  /** Homes with a garage only. */
-  garage?: boolean;
-  /** Fewest parking spots. */
-  min_parking_spots?: number | null;
-  /** Homes with air conditioning only. */
-  air_conditioning?: boolean;
-  /** Homes with a pool only. */
-  pool?: boolean;
-  /** Waterfront homes only. */
-  waterfront?: boolean;
-  /** Homes with any of these views (`views=city,water`). */
-  views?: ZillowHomeView[] | null;
-  /** Homes with an upcoming open house only. */
-  open_house?: boolean;
-  /** Homes with a 3D tour only. */
-  tour_3d?: boolean;
-  /** Homes with a price cut only. Homes for sale only. */
-  price_reduced?: boolean;
-  /** Keep only these listing types (`listing_types=owner,auction`); all when omitted. Homes for sale only. */
-  listing_types?: ZillowListingType[] | null;
-  /** Keep only these sale statuses; active listings when omitted. Homes for sale only. */
-  sale_statuses?: ZillowSaleStatus[] | null;
-  /** Lowest estimated monthly payment in USD. Homes for sale only. */
-  min_monthly_payment?: number | null;
-  /** Highest estimated monthly payment in USD. Homes for sale only. */
-  max_monthly_payment?: number | null;
-  /** Down payment in USD for the monthly payment estimate; needs a monthly payment bound. */
-  down_payment?: number | null;
-  /** Rentals that allow all these pets (`pets=cats,small_dogs`). */
-  pets?: ZillowRentalPet[] | null;
-  /** Rentals that allow no pets only. */
-  no_pets?: boolean;
-  /** Rentals with all these amenities (`rental_amenities=furnished,elevator`). */
-  rental_amenities?: ZillowRentalAmenity[] | null;
-  /** Rentals available by this date, as `YYYY-MM-DD`. */
-  move_in_date?: string | null;
-  /** Drop rentals without an availability date; needs `move_in_date`. */
-  hide_no_move_in_date?: boolean;
-  /** Entire places, rooms, or both. Zillow lists entire places when omitted. */
-  rental_space?: ZillowRentalSpace | null;
-  /** Rentals listed by their owner only. */
-  for_rent_by_owner?: boolean;
-}
-
-export interface SearchHomesByUrlParams {
-  /** `pagination.next_cursor` from the previous page; empty for the first page. */
-  cursor?: string;
-  /** A zillow.com search page URL. */
-  url: string;
-}
-
-export interface SearchHomesInBulkParams {
-  /** Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`. */
-  location?: string | null;
-  /** Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region. */
-  region_id?: number | null;
-  /** The region suggestion's `region_type`; required with `region_id`. */
-  region_type?: ZillowRegionType | null;
-  /** Northern edge latitude. */
-  north?: number | null;
-  /** Southern edge latitude. */
-  south?: number | null;
-  /** Eastern edge longitude. */
-  east?: number | null;
-  /** Western edge longitude. */
-  west?: number | null;
-  /** `for_sale`, `for_rent`, or `sold` (Zillow's recently sold homes). */
-  status?: ZillowListingStatus;
-  /** Order of results. `relevance` is Zillow's default; on `sold` it already lists the newest sales first, like `newest`. `beds`, `baths`, `sqft` and `lot_size` sort from largest; with `for_rent`, the price sorts order by monthly rent. */
-  sort?: ZillowSearchSort;
-  /** Lowest price in USD; monthly rent with `status=for_rent`. */
-  min_price?: number | null;
-  /** Highest price in USD; monthly rent with `status=for_rent`. */
-  max_price?: number | null;
-  /** Fewest bedrooms. */
-  min_beds?: number | null;
-  /** Most bedrooms. */
-  max_beds?: number | null;
-  /** Fewest bathrooms. Zillow counts every bathroom, half baths included, as one. */
-  min_baths?: number | null;
-  /** Smallest living area in square feet. */
-  min_sqft?: number | null;
-  /** Largest living area in square feet. */
-  max_sqft?: number | null;
-  /** Smallest lot in square feet. */
-  min_lot_sqft?: number | null;
-  /** Largest lot in square feet. */
-  max_lot_sqft?: number | null;
-  /** Built in or after this year. */
-  min_year_built?: number | null;
-  /** Built in or before this year. */
-  max_year_built?: number | null;
-  /** Highest monthly HOA fee in USD. Homes for sale or sold only. */
-  max_hoa?: number | null;
-  /** Listed within this many days (`1` to `90`) or months (`6m` to `36m`); with `status=sold`, sold within it. */
-  days_on_zillow?: ZillowDaysOnZillow | null;
-  /** Keep only these home types; all when omitted. `apartment` is for rentals only. */
-  home_types?: ZillowHomeType[] | null;
-  /** Words the listing must mention, such as `pool` or `waterfront`. */
-  keywords?: string | null;
-  /** Most bathrooms; a half bath counts as one. */
-  max_baths?: number | null;
-  /** Keep homes without HOA data when `max_hoa` is set. Homes for sale or sold only. */
-  include_missing_hoa?: boolean;
-  /** Single-story homes only. */
-  single_story?: boolean;
-  /** Include, exclude, or keep only 55+ communities. Homes for sale or sold only. */
-  senior_communities?: ZillowSeniorCommunities | null;
-  /** Homes with a finished, unfinished, or any basement. Homes for sale or sold only. */
-  basement?: ZillowBasement | null;
-  /** Homes with a garage only. */
-  garage?: boolean;
-  /** Fewest parking spots. */
-  min_parking_spots?: number | null;
-  /** Homes with air conditioning only. */
-  air_conditioning?: boolean;
-  /** Homes with a pool only. */
-  pool?: boolean;
-  /** Waterfront homes only. */
-  waterfront?: boolean;
-  /** Homes with any of these views (`views=city,water`). */
-  views?: ZillowHomeView[] | null;
-  /** Homes with an upcoming open house only. */
-  open_house?: boolean;
-  /** Homes with a 3D tour only. */
-  tour_3d?: boolean;
-  /** Homes with a price cut only. Homes for sale only. */
-  price_reduced?: boolean;
-  /** Keep only these listing types (`listing_types=owner,auction`); all when omitted. Homes for sale only. */
-  listing_types?: ZillowListingType[] | null;
-  /** Keep only these sale statuses; active listings when omitted. Homes for sale only. */
-  sale_statuses?: ZillowSaleStatus[] | null;
-  /** Lowest estimated monthly payment in USD. Homes for sale only. */
-  min_monthly_payment?: number | null;
-  /** Highest estimated monthly payment in USD. Homes for sale only. */
-  max_monthly_payment?: number | null;
-  /** Down payment in USD for the monthly payment estimate; needs a monthly payment bound. */
-  down_payment?: number | null;
-  /** Rentals that allow all these pets (`pets=cats,small_dogs`). */
-  pets?: ZillowRentalPet[] | null;
-  /** Rentals that allow no pets only. */
-  no_pets?: boolean;
-  /** Rentals with all these amenities (`rental_amenities=furnished,elevator`). */
-  rental_amenities?: ZillowRentalAmenity[] | null;
-  /** Rentals available by this date, as `YYYY-MM-DD`. */
-  move_in_date?: string | null;
-  /** Drop rentals without an availability date; needs `move_in_date`. */
-  hide_no_move_in_date?: boolean;
-  /** Entire places, rooms, or both. Zillow lists entire places when omitted. */
-  rental_space?: ZillowRentalSpace | null;
-  /** Rentals listed by their owner only. */
-  for_rent_by_owner?: boolean;
-  /** Most homes to return; the charge follows the homes returned. */
-  limit?: number;
-}
-
 export interface SearchHomesParams {
-  /** `pagination.next_cursor` from the previous page; empty for the first page. */
+  /** `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same location and filters. `pagination.completion` is `exhausted` at the last page and `depth_limit` at page 20, the deepest Zillow serves; narrow the filters to reach more homes. */
   cursor?: string;
-  /** Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`. */
+  /** Where to search, as you would type it into Zillow: a state, county, city, ZIP code, neighborhood or borough (`Austin, TX`, `94110`, `Brooklyn`). Zillow's first matching region is used and the response's `region` says which; a custom area such as `Bay Area` answers 404. Send this, or `region_id` with `region_type`. */
   location?: string | null;
-  /** Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region. */
+  /** Zillow region id, the `metaData.regionId` of a `/v1/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region. */
   region_id?: number | null;
-  /** The region suggestion's `region_type`; required with `region_id`. */
+  /** The region suggestion's `metaData.regionType`; required with `region_id`. */
   region_type?: ZillowRegionType | null;
   /** `for_sale`, `for_rent`, or `sold` (Zillow's recently sold homes). */
   status?: ZillowListingStatus;
@@ -744,75 +82,10 @@ export interface SearchHomesParams {
   max_hoa?: number | null;
   /** Listed within this many days (`1` to `90`) or months (`6m` to `36m`); with `status=sold`, sold within it. */
   days_on_zillow?: ZillowDaysOnZillow | null;
-  /** Keep only these home types; all when omitted. `apartment` is for rentals only. */
+  /** Keep only these home types; repeat the parameter for several (`home_types=house&home_types=condo`). All types when omitted. Rentals take `house`, `townhouse`, `condo` and `apartment`, where `condo` and `apartment` both select Zillow's combined apartments-and-condos filter; `apartment` is for rentals only. */
   home_types?: ZillowHomeType[] | null;
   /** Words the listing must mention, such as `pool` or `waterfront`. */
   keywords?: string | null;
-  /** Most bathrooms; a half bath counts as one. */
-  max_baths?: number | null;
-  /** Keep homes without HOA data when `max_hoa` is set. Homes for sale or sold only. */
-  include_missing_hoa?: boolean;
-  /** Single-story homes only. */
-  single_story?: boolean;
-  /** Include, exclude, or keep only 55+ communities. Homes for sale or sold only. */
-  senior_communities?: ZillowSeniorCommunities | null;
-  /** Homes with a finished, unfinished, or any basement. Homes for sale or sold only. */
-  basement?: ZillowBasement | null;
-  /** Homes with a garage only. */
-  garage?: boolean;
-  /** Fewest parking spots. */
-  min_parking_spots?: number | null;
-  /** Homes with air conditioning only. */
-  air_conditioning?: boolean;
-  /** Homes with a pool only. */
-  pool?: boolean;
-  /** Waterfront homes only. */
-  waterfront?: boolean;
-  /** Homes with any of these views (`views=city,water`). */
-  views?: ZillowHomeView[] | null;
-  /** Homes with an upcoming open house only. */
-  open_house?: boolean;
-  /** Homes with a 3D tour only. */
-  tour_3d?: boolean;
-  /** Homes with a price cut only. Homes for sale only. */
-  price_reduced?: boolean;
-  /** Keep only these listing types (`listing_types=owner,auction`); all when omitted. Homes for sale only. */
-  listing_types?: ZillowListingType[] | null;
-  /** Keep only these sale statuses; active listings when omitted. Homes for sale only. */
-  sale_statuses?: ZillowSaleStatus[] | null;
-  /** Lowest estimated monthly payment in USD. Homes for sale only. */
-  min_monthly_payment?: number | null;
-  /** Highest estimated monthly payment in USD. Homes for sale only. */
-  max_monthly_payment?: number | null;
-  /** Down payment in USD for the monthly payment estimate; needs a monthly payment bound. */
-  down_payment?: number | null;
-  /** Rentals that allow all these pets (`pets=cats,small_dogs`). */
-  pets?: ZillowRentalPet[] | null;
-  /** Rentals that allow no pets only. */
-  no_pets?: boolean;
-  /** Rentals with all these amenities (`rental_amenities=furnished,elevator`). */
-  rental_amenities?: ZillowRentalAmenity[] | null;
-  /** Rentals available by this date, as `YYYY-MM-DD`. */
-  move_in_date?: string | null;
-  /** Drop rentals without an availability date; needs `move_in_date`. */
-  hide_no_move_in_date?: boolean;
-  /** Entire places, rooms, or both. Zillow lists entire places when omitted. */
-  rental_space?: ZillowRentalSpace | null;
-  /** Rentals listed by their owner only. */
-  for_rent_by_owner?: boolean;
-}
-
-export interface SearchLendersParams {
-  /** City and state, state, or ZIP code to find lenders for. */
-  location: string;
-  /** Keep only lenders whose person or company name matches. */
-  lender_name?: string | null;
-  /** Language the lender speaks. */
-  language?: ZillowLenderLanguage;
-  /** Order of results. */
-  sort?: ZillowLenderSort;
-  /** `pagination.next_cursor` from the previous page; empty for the first page. A cursor holds only a page number, so send it with the same filters. `pagination.completion` is `exhausted` at the last page. */
-  cursor?: string;
 }
 
 export interface SearchLocationsParams {
@@ -824,622 +97,36 @@ export interface SearchLocationsParams {
   limit?: number;
 }
 
-export interface ZillowAddressBatchRequest {
-  /** Full US addresses, units included; at most 50. */
-  addresses: string[];
+export interface ZillowAffordabilityEstimateV2 {
+  totalMonthlyCost: number | null;
+  usedInputs: ZillowAffordabilityInputs;
 }
 
-/** An apartment building or community on the address's street; pass `lot_id` to `/v2/zillow/buildings/{lot_id}`. */
-export interface ZillowAddressBuilding {
-  lot_id: string;
-  building_name?: string;
-  address: ZillowV2Address;
+export interface ZillowAffordabilityInputs {
+  fromFinancialProfile?: boolean;
+  downPaymentAmount?: number;
+  downPaymentPercent?: number;
+  isDownpaymentPreferencePercent?: boolean;
+  creditScoreRange?: string;
+  rateSource?: string | null;
 }
 
-/** `matched_address` is the address Zillow read; `latitude` and `longitude` place it. */
-export interface ZillowAddressBuildings {
-  items: ZillowAddressBuilding[];
-  matched_address: string;
-  latitude: number;
-  longitude: number;
+export interface ZillowAgentPhone {
+  area_code: string;
+  prefix: string;
+  number: string;
 }
 
-/** Zillow's best match for `input_address`, the address sent. `zpid` is null when Zillow knows no address like it; `is_exact` says the street number and unit equal the input's; `latitude` and `longitude` place the matched home. */
-export interface ZillowAddressMatch {
-  input_address: string;
-  zpid: string | null;
-  display?: string;
-  unit_number?: string;
-  is_exact: boolean;
-  latitude?: number;
-  longitude?: number;
-}
-
-export interface ZillowAddressMatches {
-  items: ZillowAddressMatch[];
-}
-
-/** The agent's own introduction; `description` is plain text and `member_since` the ISO 8601 date the agent joined Zillow. */
-export interface ZillowAgentAbout {
-  title?: string;
-  description?: string;
-  website_url?: string;
-  facebook_url?: string;
-  instagram_url?: string;
-  linkedin_url?: string;
-  x_url?: string;
-  youtube_url?: string;
-  tiktok_url?: string;
-  years_in_industry?: number;
-  specialties?: string[];
-  languages?: string[];
-  member_since?: string;
-  video_url?: string;
-}
-
-/** A license Zillow lists apart from the state licenses; `license_type` names the `license_type_id`. */
-export interface ZillowAgentExtraLicense {
-  license_number: string;
-  license_type_id: number;
-  license_type: string;
-}
-
-/** A home the agent lists or sold, in the `/v2/zillow/search` item shape. `transaction_date` is the ISO 8601 date of the sale or listing; `represented_sides` says whom the agent represented in a sale (`Buyer`, `Seller`). On a sold home `price` and `last_sold_price` are the sold price; `bathrooms` counts a half bath as a full bath. */
-export interface ZillowAgentHome {
-  zpid: string;
-  pals_id?: string;
-  provider_listing_id?: string;
-  mls_id?: string;
-  lot_id?: string;
-  hdp_url?: string;
-  street_view_url?: string;
-  street_view_metadata_url?: string;
-  price?: number;
-  formatted_price?: string;
-  last_sold_price?: number;
-  zestimate?: number;
-  rent_zestimate?: number;
-  price_change?: number;
-  price_suffix?: string;
-  availability_count?: number;
-  total_required_monthly_min_fee?: number;
-  total_required_monthly_max_fee?: number;
-  is_price_disclosed?: boolean;
-  home_status?: string;
-  status_text?: string;
-  raw_home_status?: string;
-  marketing_status?: string;
-  listing_restrictions?: ZillowListingRestrictions;
-  sold_at?: string;
-  transaction_date?: string;
-  coming_soon_on_market_at?: string;
-  price_changed_at?: string;
-  available_on?: string;
-  attribution_info?: ZillowV2HomeAttributionInfo;
-  parent_region?: ZillowV2HomeParentRegion;
-  address: ZillowV2Address;
-  latitude?: number;
-  longitude?: number;
-  currency?: string;
-  bedrooms?: number;
-  bathrooms?: number;
-  living_area_sqft?: number;
-  lot_area_sqft?: number;
-  home_type?: string;
-  tax_assessed_value?: number;
-  days_on_zillow?: number;
-  time_on_zillow_ms?: number;
-  listing_sub_type?: ZillowListingFlags;
-  represented_sides?: string[];
-  broker_name?: string;
-  country?: string;
-  new_construction_type?: string;
-  contingent_listing_type?: string;
-  marketing_treatments?: string[];
-  is_unmappable?: boolean;
-  is_preforeclosure_auction?: boolean;
-  is_non_owner_occupied?: boolean;
-  is_premier_builder?: boolean;
-  is_zillow_owned?: boolean;
-  is_showcase_listing?: boolean;
-  is_featured_listing?: boolean;
-  is_paid_builder_new_construction?: boolean;
-  is_contactable?: boolean;
-  is_instant_tour_enabled?: boolean;
-  has_image?: boolean;
-  has_3d_model?: boolean;
-  has_video?: boolean;
-  has_additional_attributions?: boolean;
-  has_open_house?: boolean;
-  open_houses?: ZillowV2HomeOpenHouse[];
-  highlights?: ZillowV2HomeHighlight[];
-  facts_and_features?: ZillowV2HomeFactsAndFeatures;
-  reso_facts?: ZillowV2HomeResoFacts;
-  units?: ZillowV2HomeUnit[];
-  rooms?: unknown[];
-  building_name?: string;
-  builder_name?: string;
-  is_building?: boolean;
-  list_price_includes_required_monthly_fees?: boolean;
-  min_base_rent?: number;
-  max_base_rent?: number;
-  base_rent?: number;
-  group_type?: string;
-  unit?: string;
-  is_rental_with_base_price?: boolean;
-  photos?: ZillowV2Photo[];
-  broker_logo_url?: string;
-  mls_logo_url?: string;
-  community_photos?: ZillowV2Photo[];
-}
-
-export interface ZillowAgentHomes {
-  total: number;
-  homes: ZillowAgentHome[];
-}
-
-export type ZillowAgentLanguage = "american_sign_language" | "arabic" | "bengali" | "cantonese" | "farsi" | "french" | "german" | "greek" | "haitian_creole" | "hebrew" | "hindi" | "hungarian" | "italian" | "japanese" | "korean" | "mandarin" | "polish" | "portuguese" | "russian" | "spanish" | "filipino" | "thai" | "turkish" | "ukrainian" | "vietnamese";
-
-export interface ZillowAgentListings {
-  items: ZillowAgentHome[];
-  encoded_zuid: string;
-  status: ZillowListingStatus;
-  pagination: ZillowCursorPagination;
-}
-
-/** The agent's ids at a multiple listing service: `mls_agent_id` at the MLS named by `mls_ouid`. */
-export interface ZillowAgentMlsMembership {
-  mls_agent_id: string;
-  mls_ouid: string;
-}
-
-export interface ZillowAgentProfile {
-  agent: ZillowV2AgentCard;
-  about: ZillowAgentAbout;
-  licenses: ZillowAgentStateLicense[];
-  other_licenses: ZillowAgentExtraLicense[];
-  mls_memberships: ZillowAgentMlsMembership[];
-  service_areas: ZillowAgentServiceRegion[];
-  team?: ZillowAgentTeam;
-  for_sale_listings: ZillowAgentHomes;
-  for_rent_listings: ZillowAgentHomes;
-  past_sales: ZillowAgentHomes;
-  sales_stats?: ZillowAgentSalesFigures;
-  reviews: ZillowAgentProfileReviews;
-}
-
-/** `total` counts all the agent's reviews, `counts` splits them by service type; `items` are the newest. */
-export interface ZillowAgentProfileReviews {
-  total: number;
-  counts: ZillowAgentReviewCount[];
-  items: ZillowProfessionalReview[];
-}
-
-/** How many reviews a service type has; `label` is Zillow's name for the `service_type_ids` (`Helped me buy`). */
-export interface ZillowAgentReviewCount {
-  service_type_ids: number[];
-  count: number;
-  label: string;
-}
-
-export type ZillowAgentReviewService = "bought" | "sold" | "did_not_work_out" | "rental_or_property_management";
-
-export type ZillowAgentReviewSort = "newest" | "rating_high_to_low" | "rating_low_to_high";
-
-export interface ZillowAgentReviews {
-  items: ZillowProfessionalReview[];
-  encoded_zuid: string;
-  pagination: ZillowCursorPagination;
-}
-
-/** Zillow's sales figures for the agent; a team's count all its members. `currency` is the currency of `price_range` and `average_price`. */
-export interface ZillowAgentSalesFigures {
-  sales_last_12_months?: number;
-  total_sales?: number;
-  price_range?: ZillowPriceRange;
-  average_price?: number;
-  currency?: string;
-}
-
-export interface ZillowAgentSearchPage {
-  items: ZillowV2AgentCard[];
-  region?: ZillowAgentSearchRegion;
-  total_results: number;
-  pagination: ZillowCursorPagination;
-}
-
-/** The place Zillow searched, under the `/v2/zillow` region key names; `slug` is its part of the zillow.com directory URL. */
-export interface ZillowAgentSearchRegion {
-  id?: string;
-  slug: string;
-  name: string;
-}
-
-/** A place the agent serves, under the `/v2/zillow` region key names. */
-export interface ZillowAgentServiceRegion {
-  id: string;
-  name: string;
+export interface ZillowAgentPhoto {
   url: string;
+  width: number;
+  height: number;
 }
 
-export type ZillowAgentSpecialty = "first_time_home_buyers" | "investment_properties" | "rentals" | "military_or_veterans" | "luxury_homes" | "new_construction" | "property_management" | "senior_communities" | "relocation" | "foreclosure" | "lot_or_land" | "vacation_short_term_rentals";
-
-/** A real estate license; `expiration` is its ISO 8601 expiry date. */
-export interface ZillowAgentStateLicense {
-  license_number: string;
-  status: string;
-  original_status: string;
-  expiration?: string;
-  state: string;
-  license_type: string;
-}
-
-/** The agent's team: `members` when the agent leads it, `lead` when the agent belongs to it. */
-export interface ZillowAgentTeam {
-  name?: string;
-  lead?: ZillowV2AgentCard;
-  members?: ZillowV2AgentCard[];
-}
-
-/** `rate_pct` is the interest rate in percent; `loan_type` Zillow's code (`fixed30Year`) and `loan_type_label` its name (`30-year fixed`). */
-export interface ZillowAssumedLoan {
-  rate_pct: number | null;
-  rate_source: string | null;
-  loan_term_months: number | null;
-  loan_type: string | null;
-  loan_type_label: string | null;
-  amortization_type: string | null;
-}
-
-export type ZillowBasement = "finished" | "unfinished" | "any";
-
-/** A home in the `/v2/zillow/properties/{zpid}/nearby` item shape. A zpid Zillow does not know comes back with `zpid` and `is_found: false` only. */
-export interface ZillowBatchHome {
+export interface ZillowComparables {
   zpid: string;
-  hdp_url?: string;
-  price?: number;
-  home_status?: string;
-  is_found: boolean;
-  attribution_info?: ZillowV2HomeAttributionInfo;
-  address?: ZillowV2Address;
-  currency?: string;
-  bedrooms?: number;
-  bathrooms?: number;
-  living_area_sqft?: number;
-  home_type?: string;
-  listing_sub_type?: ZillowListingFlags;
-  contingent_listing_type?: string;
-  reso_facts?: ZillowV2HomeResoFacts;
-  photos?: ZillowV2Photo[];
+  items: ZillowPropertySummary[];
 }
-
-export interface ZillowBatchHomes {
-  items: ZillowBatchHome[];
-}
-
-/** An apartment building. Keys Zillow sends as null, and empty fee sections and offers, are left out. Each photo comes in two sizes, `url` and the larger `hi_res_url`. */
-export interface ZillowBuilding {
-  lot_id: string;
-  bdp_url?: string;
-  rental_units_summary?: ZillowBuildingRentalUnits;
-  contact_info?: ZillowBuildingContact;
-  assigned_schools?: ZillowV2School[];
-  building_name?: string;
-  address: ZillowV2Address;
-  neighborhood?: string;
-  latitude?: number;
-  longitude?: number;
-  building_type?: string;
-  community_sub_type?: string;
-  currency?: string;
-  special_offers?: ZillowBuildingOffer[];
-  rental_costs_and_fees?: ZillowBuildingRentalCosts;
-  floor_plans?: ZillowBuildingAvailability[];
-  ungrouped_units?: ZillowBuildingUnitAvailability[];
-  amenity_details?: ZillowBuildingAmenities;
-  building_attributes?: ZillowBuildingFeatures;
-  listing_criteria?: ZillowBuildingPetPolicy;
-  screening_criteria?: ZillowBuildingScreening;
-  walk_score?: ZillowScore;
-  transit_score?: ZillowScore;
-  bike_score?: ZillowScore;
-  marketing_treatments?: string[];
-  list_price_includes_required_monthly_fees?: boolean;
-  is_instant_tour_enabled?: boolean;
-  is_waitlisted?: boolean;
-  is_senior_housing?: boolean;
-  is_low_income?: boolean;
-  photos?: ZillowBuildingPhotoSizes[];
-}
-
-export interface ZillowBuildingAmenities {
-  unit_features?: string[];
-  building_amenities?: string[];
-  custom_amenities?: ZillowBuildingCustomAmenityList;
-}
-
-export interface ZillowBuildingAmountRange {
-  min?: number;
-  max?: number;
-}
-
-/** `available_from` is an ISO 8601 date. */
-export interface ZillowBuildingAvailability {
-  beds?: number;
-  baths?: number;
-  available_from?: string;
-  lease_term?: string;
-}
-
-export interface ZillowBuildingContact {
-  provider_listing_id?: string;
-  contact_type?: string;
-}
-
-export interface ZillowBuildingCostSummary {
-  monthly?: ZillowBuildingMonthlyCost;
-}
-
-export interface ZillowBuildingCustomAmenityList {
-  raw_amenities: string[];
-}
-
-/** `application_fee`, `deposit_fee_min` and `deposit_fee_max` are in the building's currency. */
-export interface ZillowBuildingFeatures {
-  year_built?: number;
-  community_type?: string;
-  parking_types?: string[];
-  detailed_parking_policies?: ZillowBuildingParking[];
-  floor_coverings?: string[];
-  air_conditioning?: string;
-  has_shared_laundry?: boolean;
-  has_elevator?: boolean;
-  has_storage?: boolean;
-  outdoor_common_areas?: string[];
-  has_patio_balcony?: boolean;
-  application_fee?: number;
-  deposit_fee_min?: number;
-  deposit_fee_max?: number;
-  utilities_included?: string[];
-}
-
-export interface ZillowBuildingFeeItem {
-  display_name?: string;
-  type?: string;
-  amount?: ZillowBuildingAmountRange;
-}
-
-export interface ZillowBuildingFeeList {
-  fees: ZillowBuildingFeeItem[];
-}
-
-/** Each section's fee groups; sections and groups without fees are left out. */
-export interface ZillowBuildingFeeSections {
-  monthly?: ZillowBuildingFeeList[];
-  additional?: ZillowBuildingFeeList[];
-  application?: ZillowBuildingFeeList[];
-  move_in?: ZillowBuildingFeeList[];
-  move_out?: ZillowBuildingFeeList[];
-  other_one_time?: ZillowBuildingFeeList[];
-}
-
-export interface ZillowBuildingMonthlyCost {
-  amount?: ZillowBuildingAmountRange;
-}
-
-export interface ZillowBuildingOffer {
-  description?: string;
-  end_date?: string;
-}
-
-export interface ZillowBuildingParking {
-  parking_type: string;
-}
-
-/** Pet rent and deposit in the building's currency. */
-export interface ZillowBuildingPetPolicy {
-  are_cats_allowed?: boolean;
-  are_dogs_allowed?: boolean;
-  pet_policy_pet_rent?: number;
-  pet_policy_pet_deposit?: number;
-  pet_policy_dog_size?: string;
-  pet_policy_cat_count?: number;
-  pet_policy_dog_count?: number;
-  income_to_rent?: string;
-  credit_score?: string;
-}
-
-export interface ZillowBuildingPhotoSizes {
-  url?: string;
-  hi_res_url?: string;
-  room_type?: string;
-}
-
-export interface ZillowBuildingRentalCosts {
-  costs?: ZillowBuildingCostSummary;
-  fees?: ZillowBuildingFeeSections;
-}
-
-/** Rents and sizes of the building's units; `bed_options_price_ranges` follows the order of `bed_options`. */
-export interface ZillowBuildingRentalUnits {
-  min_price?: number;
-  max_price?: number;
-  bed_options_price_ranges?: ZillowBuildingAmountRange[];
-  unit_count?: number;
-  bed_options?: number[];
-  min_sqft?: number;
-  max_sqft?: number;
-}
-
-export interface ZillowBuildingScreening {
-  additional?: string;
-  credit_score?: string;
-  eviction_history?: string;
-  income_to_rent?: string;
-  past_debt?: string;
-  rental_history?: string;
-}
-
-export interface ZillowBuildingUnitAvailability {
-  available_from?: string;
-}
-
-/** A map pin in the `/v2/zillow/search` item shape, with the pin fields a list row lacks. A building pin's `zpid` is its `building_id`; pass its `lot_id` to `/v2/zillow/buildings/{lot_id}`. */
-export interface ZillowBulkHome {
-  zpid?: string;
-  building_id?: string;
-  pals_id?: string;
-  provider_listing_id?: string;
-  mls_id?: string;
-  lot_id?: string;
-  hdp_url?: string;
-  street_view_url?: string;
-  street_view_metadata_url?: string;
-  price?: number;
-  formatted_price?: string;
-  unit_count?: number;
-  last_sold_price?: number;
-  zestimate?: number;
-  rent_zestimate?: number;
-  price_change?: number;
-  price_suffix?: string;
-  availability_count?: number;
-  total_required_monthly_min_fee?: number;
-  total_required_monthly_max_fee?: number;
-  is_price_disclosed?: boolean;
-  home_status?: string;
-  status_text?: string;
-  raw_home_status?: string;
-  marketing_status?: string;
-  listing_restrictions?: ZillowListingRestrictions;
-  sold_at?: string;
-  coming_soon_on_market_at?: string;
-  price_changed_at?: string;
-  available_on?: string;
-  attribution_info?: ZillowV2HomeAttributionInfo;
-  parent_region?: ZillowV2HomeParentRegion;
-  address: ZillowV2Address;
-  latitude?: number;
-  longitude?: number;
-  currency?: string;
-  bedrooms?: number;
-  bathrooms?: number;
-  living_area_sqft?: number;
-  lot_area_sqft?: number;
-  home_type?: string;
-  tax_assessed_value?: number;
-  days_on_zillow?: number;
-  time_on_zillow_ms?: number;
-  listing_sub_type?: ZillowListingFlags;
-  broker_name?: string;
-  country?: string;
-  new_construction_type?: string;
-  contingent_listing_type?: string;
-  marketing_treatments?: string[];
-  is_unmappable?: boolean;
-  is_preforeclosure_auction?: boolean;
-  is_non_owner_occupied?: boolean;
-  is_premier_builder?: boolean;
-  is_zillow_owned?: boolean;
-  is_showcase_listing?: boolean;
-  is_featured_listing?: boolean;
-  is_paid_builder_new_construction?: boolean;
-  is_contactable?: boolean;
-  is_instant_tour_enabled?: boolean;
-  has_image?: boolean;
-  has_3d_model?: boolean;
-  has_video?: boolean;
-  has_additional_attributions?: boolean;
-  has_open_house?: boolean;
-  open_houses?: ZillowV2HomeOpenHouse[];
-  highlights?: ZillowV2HomeHighlight[];
-  facts_and_features?: ZillowV2HomeFactsAndFeatures;
-  reso_facts?: ZillowV2HomeResoFacts;
-  units?: ZillowV2HomeUnit[];
-  rooms?: unknown[];
-  building_name?: string;
-  builder_name?: string;
-  is_building?: boolean;
-  list_price_includes_required_monthly_fees?: boolean;
-  min_base_rent?: number;
-  max_base_rent?: number;
-  base_rent?: number;
-  group_type?: string;
-  unit?: string;
-  is_rental_with_base_price?: boolean;
-  plid?: string;
-  community_name?: string;
-  min_beds?: number;
-  min_baths?: number;
-  min_area_sqft?: number;
-  listing_type?: string;
-  rental_marketing_sub_type?: string;
-  photos?: ZillowV2Photo[];
-  community_photos?: ZillowV2Photo[];
-}
-
-/** Up to about 500 map homes of a search; `total_results` is the map's count, which can differ from `/search`'s, and `is_truncated` is true when it exceeds the homes served. `bathrooms` counts a half bath as a full bath. */
-export interface ZillowBulkSearch {
-  items: ZillowBulkHome[];
-  total_results: number;
-  is_truncated: boolean;
-}
-
-/** A home on Zillow's status sitemap; `changed_at` is when Zillow last changed it, to the minute. */
-export interface ZillowChangedHome {
-  zpid: string;
-  hdp_url: string;
-  changed_at: string;
-}
-
-/** A rental near the home, `distance_miles` from it. `encoded_lot_id` and `encoded_alias` are Zillow's ids of the building and listing; `photo_count` counts every photo, `photos` holds the first ones. */
-export interface ZillowComparableRental {
-  zpid: string;
-  floorplan_group_id: string;
-  encoded_lot_id: string;
-  hdp_url: string;
-  low_price: number;
-  high_price: number;
-  photo_count: number;
-  history: ZillowRentalListingDates;
-  encoded_alias: string;
-  num_units_available: number;
-  active: boolean;
-  property_type: string;
-  listing_type: string;
-  bedrooms: number;
-  num_full_baths?: number;
-  num_partial_baths?: number;
-  min_sqft?: number;
-  max_sqft?: number;
-  address: ZillowV2Address;
-  latitude: number;
-  longitude: number;
-  amenities: ZillowRentalAmenities;
-  photos: ZillowV2Photo[];
-  distance_miles: number;
-}
-
-/** Views and inquiries of the comparable rentals between `starts_at` and `ends_at`, ISO 8601 UTC timestamps. */
-export interface ZillowComparableRentalStats {
-  starts_at: string;
-  ends_at: string;
-  views?: ZillowRentalEngagement;
-  inquiries?: ZillowRentalEngagement;
-}
-
-/** Rentals within `distance_miles` of the home. `listing_ranking` is the home's rank by price among them; `bounds` the box around them. */
-export interface ZillowComparableRentals {
-  lowest_price_included?: number;
-  highest_price_included?: number;
-  stats?: ZillowComparableRentalStats;
-  homes: ZillowComparableRental[];
-  listing_ranking?: number;
-  bounds?: ZillowRegionBounds;
-  distance_miles?: number;
-}
-
-export type ZillowCreditScoreRange = "excellent" | "good" | "average" | "poor" | "bad";
 
 export type ZillowCursorCompletion = "exhausted" | "depth_limit";
 
@@ -1452,184 +139,20 @@ export interface ZillowCursorPagination {
 
 export type ZillowDaysOnZillow = "1" | "7" | "14" | "30" | "90" | "6m" | "12m" | "24m" | "36m";
 
-/** A home near the point, in the `/v2/zillow/map-homes` item shape; `distance_meters` is its distance from the point. */
-export interface ZillowEstimateCandidate {
-  zpid: string;
-  provider_listing_id?: string;
-  hdp_url?: string;
-  price?: number;
-  home_status?: string;
-  address: ZillowV2Address;
-  subdivision?: string;
-  community?: string;
-  latitude?: number;
-  longitude?: number;
-  tax_assessed_value?: number;
-  currency?: string;
-  distance_meters: number;
-}
-
-/** The home nearest the point, with Zillow's value (`zestimate`) and rent (`rent_zestimate`) estimates; each is left out when Zillow shows none. */
-export interface ZillowEstimatedHome {
-  zpid: string;
-  provider_listing_id?: string;
-  hdp_url?: string;
-  price?: number;
-  zestimate?: number;
-  rent_zestimate?: number;
-  home_status?: string;
-  address: ZillowV2Address;
-  subdivision?: string;
-  community?: string;
-  latitude?: number;
-  longitude?: number;
-  tax_assessed_value?: number;
-  currency?: string;
-  distance_meters: number;
-}
-
-export type ZillowFeedStatus = "for_sale" | "fsbo" | "new_construction" | "auction" | "pending" | "recently_sold" | "for_rent";
-
-/** A GeoJSON MultiPolygon: polygons of rings of `[longitude, latitude]` points. */
-export interface ZillowGeoJsonMultiPolygon {
-  type: "MultiPolygon";
-  coordinates: number[][][][];
-}
+export type ZillowHistoryMetric = "zestimate" | "rent_zestimate" | "zestimate_change" | "tax_paid" | "tax_assessment";
 
 export type ZillowHistoryPeriod = "one_year" | "five_years" | "ten_years";
 
-/** A home in the `/v2/zillow/search` item shape, with the keys Zillow's home card holds; `reso_facts.price_per_sqft` is Zillow's price per square foot, `photos` are small and `bathrooms` counts a half bath as a full bath. */
-export interface ZillowHomeCard {
-  zpid: string;
-  hdp_url?: string;
-  price?: number;
-  home_status?: string;
-  attribution_info?: ZillowV2HomeAttributionInfo;
-  address: ZillowV2Address;
-  currency: string;
-  bedrooms?: number;
-  bathrooms?: number;
-  living_area_sqft?: number;
-  home_type?: string;
-  listing_sub_type?: ZillowListingFlags;
-  contingent_listing_type?: string;
-  reso_facts?: ZillowV2HomeResoFacts;
-  photos: ZillowV2Photo[];
-}
-
 export type ZillowHomeType = "house" | "townhouse" | "condo" | "multi_family" | "apartment" | "manufactured" | "land";
 
-/** The region's monthly Zillow Home Value Index for `home_type`, in `currency`. */
-export interface ZillowHomeValueHistory {
-  region: ZillowMarketRegion;
-  zhvi_range: ZillowZhviMonth[];
-  home_type: ZillowZhviHomeType;
-  currency: string;
+export interface ZillowHomeValueChartPoint {
+  x: number;
+  y: number;
 }
 
-/** A region's home values (`market`), the region and the places it sits in (`parent_regions`, widest first), its neighborhoods, and a few homes for sale and for rent. Money is in `currency`; `bathrooms` counts a half bath as a full bath. */
-export interface ZillowHomeValues {
-  region: ZillowMarketRegion;
-  market: ZillowHomeValuesMarket;
-  parent_regions: ZillowMarketRegion[];
-  neighborhoods: ZillowNeighborhoodValue[];
-  nearby_homes: ZillowV2HomeSummary[];
-  nearby_rentals: ZillowV2HomeSummary[];
-  currency: string;
-}
-
-/** The region's Zillow Home Value Index (`zhvi_latest`), its 100-month `zhvi_range`, the rent index `zori_range`, and sale and listing stats. `mom_change_pct` is the index's month change in percent; `parent_state_zhvi` and `parent_county_zhvi` the index of the state and county the region sits in; `zhvi_forecast` Zillow's one-year forecast. Each is present when Zillow sends it. */
-export interface ZillowHomeValuesMarket {
-  zhvi_latest?: ZillowZhviLatest;
-  mom_change_pct?: number;
-  national_zhvi?: number;
-  parent_state_zhvi?: number;
-  parent_county_zhvi?: number;
-  zhvi_range: ZillowZhviMonth[];
-  zhvi_forecast?: ZillowZhviForecastMonth[];
-  zori_range: ZillowZoriMonth[];
-  national_zori_range: ZillowZoriMonth[];
-  sale_latest?: ZillowSaleLatest;
-  sale_range: ZillowSaleMonth[];
-  listing_latest?: ZillowListingLatest;
-  listing_range: ZillowListingMonth[];
-}
-
-export type ZillowHomeView = "city" | "mountain" | "park" | "water";
-
-/** A mortgage lender. `id` is the `lender_id` of `/v2/zillow/lenders/{lender_id}/reviews`; `screen_name` the key of `/v2/zillow/lenders/{screen_name}`. `individual_name` is set for a loan officer, `company_name` for a company or its officer's employer. */
-export interface ZillowLenderCard {
-  id: string;
-  screen_name: string;
-  nmls_id: string;
-  rating_average?: number;
-  review_count: number;
-  recent_review_count: number;
-  confirmed_review_count: number;
-  nmls_type: string;
-  individual_name?: ZillowLenderPersonName;
-  company_name?: string;
-  employer_screen_name?: string;
-  photo_url: string;
-}
-
-export type ZillowLenderLanguage = "english" | "spanish" | "french" | "mandarin" | "cantonese";
-
-export interface ZillowLenderPersonName {
-  first_name: string;
-  middle_name?: string;
-  last_name: string;
-  suffix?: string;
-}
-
-/** A mortgage lender's profile, the lender card plus its details. `state_licenses` maps a state code to the license numbers there. `equal_housing_statement` is the notice the lender shows (`Equal Housing Lender` or `Equal Housing Opportunity`). */
-export interface ZillowLenderProfile {
-  id: string;
-  screen_name: string;
-  nmls_id: string;
-  title?: string;
-  website_url: string;
-  rating_average?: number;
-  review_count: number;
-  recent_review_count: number;
-  confirmed_review_count: number;
-  state_sponsorships?: Record<string, ZillowLenderSponsoredLicense[]>;
-  state_licenses: Record<string, string[]>;
-  nmls_type: string;
-  individual_name?: ZillowLenderPersonName;
-  company_name?: string;
-  employer_screen_name?: string;
-  about_me: string;
-  address: ZillowV2Address;
-  office_phone?: ZillowV2AgentPhone;
-  cell_phone?: ZillowV2AgentPhone;
-  fax_phone?: ZillowV2AgentPhone;
-  languages: string[];
-  is_nationally_registered: boolean;
-  is_employer_fdic_member?: boolean;
-  equal_housing_statement?: string;
-  photo_url: string;
-}
-
-export interface ZillowLenderReviews {
-  lender_id: string;
-  total_results: number;
-  items: ZillowProfessionalReview[];
-  pagination: ZillowCursorPagination;
-}
-
-export interface ZillowLenderSearchPage {
-  items: ZillowLenderCard[];
-  total_results: number;
-  pagination: ZillowCursorPagination;
-}
-
-export type ZillowLenderSort = "relevance" | "location" | "rating" | "name";
-
-/** A state license held under sponsoring companies, named by NMLS id. */
-export interface ZillowLenderSponsoredLicense {
-  sponsor_nmls_ids: string[];
-  license?: string;
+export interface ZillowHomeValueChartSeries {
+  name: string;
+  points: ZillowHomeValueChartPoint[];
 }
 
 export interface ZillowListedBy {
@@ -1640,6 +163,38 @@ export interface ZillowListedBy {
 export interface ZillowListedByValue {
   type: string;
   value: string;
+}
+
+export interface ZillowListingAgent {
+  id?: string;
+  display_name?: string;
+  profile_url?: string;
+  reviews_url?: string;
+  rating_average?: number;
+  review_count?: number;
+  first_name?: string;
+  business_name?: string;
+  badge_type?: string;
+  phone?: ZillowAgentPhone;
+  recent_sales?: number;
+  services_offered?: number[];
+  is_zillow_pro?: boolean;
+  photo?: ZillowAgentPhoto;
+}
+
+export interface ZillowListingAgentAttribution {
+  memberFullName: string | null;
+  memberStateLicense: string | null;
+  associatedAgentType: string;
+}
+
+export interface ZillowListingFactsAndFeatures {
+  fullBathroomCount: number;
+  halfBathroomCount?: number;
+  hasFireplace: boolean;
+  hasAirConditioning: boolean;
+  hasSpa: boolean;
+  hasPool: boolean;
 }
 
 export interface ZillowListingFlags {
@@ -1655,17 +210,33 @@ export interface ZillowListingFlags {
   is_room_for_rent?: boolean;
 }
 
-/** The latest median list price, new listings and homes for sale, averaged over Zillow's smoothing window. */
-export interface ZillowListingLatest {
-  median_list_price?: number;
-  new_listings?: number;
-  for_sale_inventory?: number;
-  period_end_on: string;
+export interface ZillowListingOfficeAttribution {
+  officeName: string | null;
+  associatedOfficeType: string;
 }
 
-export interface ZillowListingMonth {
-  median_days_to_pending?: number;
-  period_end_on: string;
+export interface ZillowListingOpenHouseInfo {
+  open_house_showing: ZillowListingOpenHouseShowing[];
+}
+
+export interface ZillowListingOpenHouseShowing {
+  open_house_start: number;
+  open_house_end: number;
+}
+
+export interface ZillowListingProvider {
+  title?: string;
+  disclaimerText?: unknown | null;
+  enhancedDescriptionText?: unknown | null;
+  postingWebsiteLinkText?: string;
+  sourceText?: string;
+  postingWebsiteURL?: unknown | null;
+  showNoContactInfoMessage?: boolean;
+  agentName?: string | null;
+  agentLicenseNumber?: unknown | null;
+  postingGroupName?: string | null;
+  logos?: unknown[];
+  enhancedVideoURL?: unknown | null;
 }
 
 export interface ZillowListingRestrictions {
@@ -1699,347 +270,993 @@ export interface ZillowListingRestrictions {
 
 export type ZillowListingStatus = "for_sale" | "for_rent" | "sold";
 
-export type ZillowListingType = "agent" | "owner" | "new_construction" | "foreclosure" | "auction" | "coming_soon";
+export interface ZillowListingUnit {
+  price: string;
+  beds: string;
+  roomForRent: boolean;
+}
+
+export interface ZillowLocation {
+  display: string;
+  metaData: ZillowLocationMetadata;
+  resultType: string;
+}
+
+export interface ZillowLocationMetadata {
+  zpid?: string;
+  maloneId?: number;
+  regionId?: number;
+  addressType?: string;
+  streetNumber?: string;
+  streetName?: string;
+  unitNumber?: string;
+  city?: string;
+  state?: string;
+  country?: string;
+  zipCode?: string;
+  lat?: number;
+  lng?: number;
+  regionType?: string;
+  county?: string;
+  countyFIPS?: string;
+}
 
 export type ZillowLocationType = "all" | "region" | "address";
 
-export interface ZillowMapBounds {
-  north: number;
-  south: number;
-  east: number;
-  west: number;
+export interface ZillowLocations {
+  items: ZillowLocation[];
 }
 
-/** A home on Zillow's map, under `/v2/zillow/search` item key names; `price` on an off-market home is Zillow's estimate. `subdivision` and `community` name the home's subdivision and community when Zillow names one. */
-export interface ZillowMapHome {
-  zpid: string;
-  provider_listing_id?: string;
-  hdp_url?: string;
-  price?: number;
-  home_status?: string;
-  address: ZillowV2Address;
-  subdivision?: string;
-  community?: string;
+export interface ZillowNearbyBuilding {
+  lotId?: string;
+  providerListingId?: string;
+  bdpLink?: string;
+  maxPrice?: number;
+  minPrice?: number;
+  totalRequiredMonthlyMinFee?: number | null;
+  totalRequiredMonthlyMaxFee?: number | null;
+  photoCount?: number | null;
+  bedroomGroups?: ZillowPropertyBedroomGroup[];
+  buildingAddress?: string;
+  buildingName?: string | null;
+  isLowIncome?: boolean | null;
+  isPaidListing?: boolean;
+  isSeniorHousing?: boolean | null;
+  isStudentHousing?: boolean;
   latitude?: number;
   longitude?: number;
-  tax_assessed_value?: number;
-  currency?: string;
-  distance_miles?: number;
+  minBaths?: number;
+  minBeds?: number;
+  minLivingArea?: number;
+  listPriceIncludesRequiredMonthlyFees?: boolean;
+  marketingTreatments?: string[] | null;
+  minBaseRent?: number;
+  maxBaseRent?: number;
+  state?: string;
+  photo?: ZillowPropertyNeighborhoodMapThumb;
 }
 
-export interface ZillowMapHomes {
-  items: ZillowMapHome[];
-  is_truncated: boolean;
+export interface ZillowPhotoGallery {
+  base_url?: string | null;
+  community_base_url?: string | null;
+  photo_keys?: string[];
+  community_photo_keys?: string[];
 }
 
-export type ZillowMapHomesStatus = "off_market" | "on_market";
-
-/** One page of homes in a map area. `region` is the place Zillow matched the area to, when it names one. `bathrooms` counts a half bath as a full bath. */
-export interface ZillowMapSearchPage {
-  items: ZillowV2HomeSummary[];
-  region?: ZillowV2Region;
-  total_results: number;
-  total_pages: number;
-  result_contexts?: ZillowV2SearchResultContext[];
-  pagination: ZillowCursorPagination;
-}
-
-/** A place in Zillow's market data, under the `/v2/zillow` region key names. `type` is lower case and can be wider than search's (`country`, `cbsa`, `dma`); `id`, `type`, `bounds` and `url` are present when Zillow sends them. */
-export interface ZillowMarketRegion {
-  id?: string;
+export interface ZillowPriceHistoryAgent {
   name: string;
-  url?: string;
-  type?: string;
-  bounds?: ZillowRegionBounds;
+  profileUrl: string | null;
+  photo: ZillowPriceHistoryAgentPhoto | null;
 }
 
-export interface ZillowMedianRentByBedroom {
-  studio_median_rent?: number;
-  one_bedroom_median_rent?: number;
-  two_bedroom_median_rent?: number;
-  three_bedroom_median_rent?: number;
-  four_plus_bedroom_median_rent?: number;
+export interface ZillowPriceHistoryAgentPhoto {
+  url: string;
 }
-
-/** The monthly payment's parts; `private_mortgage_insurance` is PMI, which Zillow names `privateMortgageInterest`, and `property_tax_rate_pct` the yearly tax rate in percent. */
-export interface ZillowMonthlyPaymentBreakdown {
-  principal_and_interest: number | null;
-  property_tax: number | null;
-  property_tax_rate_pct?: number | null;
-  homeowners_insurance: number | null;
-  private_mortgage_insurance: number | null;
-  hoa_fees: number | null;
-}
-
-export type ZillowMortgageAggregation = "hourly" | "daily" | "weekly" | "monthly";
-
-export type ZillowMortgageCreditScore = "very_high" | "high" | "low";
-
-export type ZillowMortgageLoanAmount = "micro" | "small_conforming" | "conforming" | "super_conforming" | "jumbo";
-
-export type ZillowMortgageLoanToValue = "normal" | "high" | "very_high";
-
-export type ZillowMortgageLoanType = "conventional" | "fha" | "va";
-
-export type ZillowMortgageProgram = "fixed_30_year" | "fixed_20_year" | "fixed_15_year" | "fixed_10_year" | "arm_7" | "arm_5";
 
 /**
- * One loan program's rate. `rate_pct` and `apr_pct` are the current values, absent when Zillow
- * has no data for the program, state and loan type; `samples` holds the series when `days`
- * is set.
+ * The home as its Zillow page holds it. `zestimate` and `rentZestimate` are Zillow's value and rent estimates; `priceHistory` the listing and sale events; `propertyTaxRate` and `taxAssessedValue` the taxes; `monthlyHoaFee`, `affordabilityEstimateV2.totalMonthlyCost` and `mortgageZHLRates` the monthly costs; `daysOnZillow` and `datePosted` the time on the market; `listing_agent`, `listed_by` and `attributionInfo` the listing agent; `brokerageName` the broker; `openHouseSchedule` the open houses.
+ *
+ * Pages Zillow shows as showcase listings (`isShowcaseListing`) carry fewer of these: no days on Zillow, agent, page views or tax rate. `/v1/zillow/properties/{zpid}/records` has every home's county, parcel ID, annual tax, assessed value, tax rate, days on Zillow, schools, tax and price history, nearby homes and listing agent.
  */
-export interface ZillowMortgageRate {
-  program: ZillowMortgageProgram;
-  rate_pct?: number;
-  apr_pct?: number;
-  samples?: ZillowMortgageRatePoint[];
-}
-
-/** `sampled_at` is an ISO 8601 UTC timestamp; `rate_pct` and `apr_pct` are absent when Zillow has no rate for the time. */
-export interface ZillowMortgageRatePoint {
-  sampled_at: string;
-  rate_pct?: number;
-  apr_pct?: number;
-}
-
-export interface ZillowMortgageRates {
-  rates: ZillowMortgageRate[];
-}
-
-export type ZillowMortgageState = "US" | "AL" | "AK" | "AZ" | "AR" | "CA" | "CO" | "CT" | "DE" | "FL" | "GA" | "HI" | "ID" | "IL" | "IN" | "IA" | "KS" | "KY" | "LA" | "ME" | "MD" | "MA" | "MI" | "MN" | "MS" | "MO" | "MT" | "NE" | "NV" | "NH" | "NJ" | "NM" | "NY" | "NC" | "ND" | "OH" | "OK" | "OR" | "PA" | "RI" | "SC" | "SD" | "TN" | "TX" | "UT" | "VT" | "VA" | "WA" | "WV" | "WI" | "WY";
-
-export interface ZillowNearbyHomes {
+export interface ZillowProperty {
   zpid: string;
-  items: ZillowHomeCard[];
-}
-
-/** A neighborhood of the region with its Zillow Home Value Index. */
-export interface ZillowNeighborhoodValue {
-  id: string;
-  name: string;
-  url: string;
-  zhvi?: number;
-}
-
-/** Zillow's reading of a plain-language search. `regions` are the places it read that search takes. `unapplied_filters` names what Zillow read but no search parameter applies (schools, a region of another type, a move-in date, an unmapped view or type), as Zillow's `field` or `field=VALUE`; the search is wider than the prompt by these. `search_url` runs it on zillow.com and on `/v2/zillow/search/by-url`. */
-export interface ZillowParsedPrompt {
-  regions: ZillowV2Region[];
-  filters: ZillowPromptFilters;
-  unapplied_filters: string[];
-  near_me: boolean;
-  denied_keywords: string[];
-  query_resolution_status: string;
-  search_url?: string;
-}
-
-/** The down payment and loan Zillow assumed; `credit_score_range` is its credit score band (`EXCELLENT`). */
-export interface ZillowPaymentAssumptions {
-  down_payment_amount: number | null;
-  down_payment_pct: number | null;
-  credit_score_range?: string | null;
-  loan: ZillowAssumedLoan | null;
-}
-
-/** The home nearest the point and the other homes within 55 m, nearest first. The nearest home is often a neighbour of the intended one: check `distance_meters`. */
-export interface ZillowPointEstimate {
-  nearest: ZillowEstimatedHome;
-  candidates: ZillowEstimateCandidate[];
-  latitude: number;
-  longitude: number;
-}
-
-export interface ZillowPriceRange {
-  min: number;
-  max: number;
-}
-
-/** A review of an agent or a lender. Agent reviews carry `created_date`, the ISO 8601 date of the review, a day in US Pacific time, Zillow's clock; lender reviews carry `created_at` and `updated_at`, ISO 8601 UTC timestamps. `reviewee` is the person reviewed: the team member on a team profile, the loan officer on a lender. `service_provided` is Zillow's code for a lender's service (`closedPurchaseLoan`). */
-export interface ZillowProfessionalReview {
-  review_id: string;
-  reviewer_id?: string;
-  summary?: string;
-  rating: number;
-  sub_ratings: ZillowReviewSubRatings;
-  created_date?: string;
-  created_at?: string;
-  updated_at?: string;
-  reviewee?: ZillowV2AgentCard;
-  reviewer_name?: string;
-  comment: string;
-  service_provided?: string;
-  response?: ZillowReviewResponse;
-}
-
-/** The prompt's filters under `/v2/zillow/search` parameter names. */
-export interface ZillowPromptFilters {
-  min_price?: number;
-  max_price?: number;
-  status?: ZillowListingStatus;
-  min_beds?: number;
-  max_beds?: number;
-  min_baths?: number;
-  max_baths?: number;
-  min_sqft?: number;
-  max_sqft?: number;
-  min_lot_sqft?: number;
-  max_lot_sqft?: number;
-  min_year_built?: number;
-  max_year_built?: number;
-  max_hoa?: number;
-  include_missing_hoa?: boolean;
-  days_on_zillow?: ZillowDaysOnZillow;
-  home_types?: ZillowHomeType[];
-  keywords?: string;
-  single_story?: boolean;
-  senior_communities?: ZillowSeniorCommunities;
-  basement?: ZillowBasement;
-  garage?: boolean;
-  min_parking_spots?: number;
-  air_conditioning?: boolean;
-  pool?: boolean;
-  waterfront?: boolean;
-  views?: ZillowHomeView[];
-  open_house?: boolean;
-  tour_3d?: boolean;
-  listing_types?: ZillowListingType[];
-  sale_statuses?: ZillowSaleStatus[];
-  pets?: ZillowRentalPet[];
-  rental_amenities?: ZillowRentalAmenity[];
-}
-
-/** One page of homes for a plain-language search, with Zillow's reading of it. `bathrooms` counts a half bath as a full bath. */
-export interface ZillowPromptSearchPage {
-  items: ZillowV2HomeSummary[];
-  region?: ZillowV2Region;
-  total_results: number;
-  total_pages: number;
-  result_contexts?: ZillowV2SearchResultContext[];
-  parsed_prompt: ZillowParsedPrompt;
-  pagination: ZillowCursorPagination;
-}
-
-export type ZillowPropertyHistoryMetric = "zestimate" | "rent_zestimate" | "zestimate_change" | "tax_paid" | "tax_assessment" | "listing_price";
-
-/** Zillow's estimated monthly payment in `currency`. `monthly` is null where Zillow gives no breakdown, as on rentals. */
-export interface ZillowPropertyPayment {
-  zpid: string;
-  total_monthly_cost: number | null;
-  monthly: ZillowMonthlyPaymentBreakdown | null;
-  used_inputs: ZillowPaymentAssumptions | null;
-  currency: string;
-}
-
-/** Walk Score, Transit Score and Bike Score of the home; null where Walk Score has none. */
-export interface ZillowPropertyScores {
-  zpid: string;
-  walk_score: ZillowScore | null;
-  transit_score: ZillowScore | null;
-  bike_score: ZillowScore | null;
-}
-
-export interface ZillowRadiusHomeSummary {
-  zpid: string;
-  pals_id?: string;
-  provider_listing_id?: string;
-  mls_id?: string;
-  lot_id?: string;
-  hdp_url?: string;
-  street_view_url?: string;
-  street_view_metadata_url?: string;
-  price?: number;
-  formatted_price?: string;
-  last_sold_price?: number;
-  zestimate?: number;
-  rent_zestimate?: number;
-  price_change?: number;
-  price_suffix?: string;
-  availability_count?: number;
-  total_required_monthly_min_fee?: number;
-  total_required_monthly_max_fee?: number;
-  is_price_disclosed?: boolean;
-  home_status?: string;
-  status_text?: string;
-  raw_home_status?: string;
-  marketing_status?: string;
+  node_id?: string;
+  palsId?: string;
+  boroughId?: number | null;
+  cityId?: number;
+  countyId?: number;
+  stateId?: number;
+  mlsid?: string | null;
+  listingAccountUserId?: string | null;
+  listingFeedID?: unknown | null;
+  brokerId?: unknown | null;
+  buildingId?: string | null;
+  providerListingID?: string | null;
+  parcelId?: string | null;
+  maloneId?: string;
+  source_system_id?: number | null;
+  description?: string;
+  hdpUrl?: string;
+  postingUrl?: string | null;
+  virtualTourUrl?: string | null;
+  rentZestimateURL?: string | null;
+  marketTrendsURL?: string;
+  interactiveFloorPlanUrl?: string;
+  nearbyBuildingLinks?: ZillowPropertyNearbyBuildingLink[];
+  neighborhoodSearchUrl?: unknown;
+  stateSearchUrl?: unknown;
+  countySearchUrl?: unknown;
+  citySearchUrl?: unknown;
+  zipcodeSearchUrl?: unknown;
+  boroughSearchUrl?: unknown | null;
+  communityUrl?: unknown | null;
+  streetViewMetadataUrlMapLightboxAddress?: string;
+  price?: number | null;
+  priceChange?: number | null;
+  zestimate?: number | null;
+  rentZestimate?: number | null;
+  lastSoldPrice?: number | null;
+  photoCount?: number;
+  priceHistory?: ZillowPropertyPriceHistory[];
+  zestimateMinus30?: unknown | null;
+  tourViewCount?: number;
+  pageViewCount?: number;
+  favoriteCount?: number;
+  totalRequiredMonthlyMinFee?: number | null;
+  totalRequiredMonthlyMaxFee?: number | null;
+  listPriceLow?: unknown | null;
+  rentalApplicationPriceDetail?: ZillowPropertyRentalApplicationPriceDetail;
+  zestimateLowPercent?: string | null;
+  zestimateHighPercent?: string | null;
+  homeStatus?: string;
   listing_restrictions?: ZillowListingRestrictions;
-  sold_at?: string;
-  coming_soon_on_market_at?: string;
-  price_changed_at?: string;
-  available_on?: string;
-  attribution_info?: ZillowV2HomeAttributionInfo;
-  parent_region?: ZillowV2HomeParentRegion;
-  address: ZillowV2Address;
-  latitude?: number;
-  longitude?: number;
-  currency?: string;
-  bedrooms?: number;
-  bathrooms?: number;
-  living_area_sqft?: number;
-  lot_area_sqft?: number;
-  home_type?: string;
-  tax_assessed_value?: number;
-  days_on_zillow?: number;
-  time_on_zillow_ms?: number;
-  listing_sub_type?: ZillowListingFlags;
-  broker_name?: string;
+  pslMarketingStatus?: string;
+  keystoneHomeStatus?: string;
+  isIncomeRestricted?: unknown | null;
+  moveInCompletionDate?: unknown | null;
+  priceChangeDate?: number | null;
+  priceChangeDateString?: string | null;
+  dateSold?: number | null;
+  comingSoonOnMarketDate?: unknown | null;
+  dateSoldString?: string;
+  datePosted?: number;
+  attributionInfo?: ZillowPropertyAttributionInfo;
+  parentRegion?: ZillowPropertyParentRegion;
+  thirdPartyVirtualTour?: ZillowPropertyThirdPartyVirtualTour | null;
+  sellingSoon?: ZillowPropertySellingSoon[];
+  listing_agent?: ZillowListingAgent;
+  resoFacts?: ZillowPropertyResoFacts;
+  pals?: ZillowPropertyPal[];
+  vrModel?: ZillowPropertyVRModel;
+  nearbyHomes?: ZillowPropertySummary[];
+  nearbyBuildings?: ZillowNearbyBuilding[];
+  lastSoldListing?: ZillowPropertyLastSoldListing;
+  address?: ZillowPropertyAddress;
+  whatILove?: unknown | null;
+  home_insights?: string[] | null;
+  city?: string;
+  state?: string;
+  streetAddress?: string;
+  zipcode?: string;
   country?: string;
-  new_construction_type?: string;
-  contingent_listing_type?: string;
-  marketing_treatments?: string[];
-  is_unmappable?: boolean;
-  is_preforeclosure_auction?: boolean;
-  is_non_owner_occupied?: boolean;
-  is_premier_builder?: boolean;
-  is_zillow_owned?: boolean;
-  is_showcase_listing?: boolean;
-  is_featured_listing?: boolean;
-  is_paid_builder_new_construction?: boolean;
-  is_contactable?: boolean;
-  is_instant_tour_enabled?: boolean;
-  has_image?: boolean;
-  has_3d_model?: boolean;
-  has_video?: boolean;
-  has_additional_attributions?: boolean;
-  has_open_house?: boolean;
-  open_houses?: ZillowV2HomeOpenHouse[];
-  highlights?: ZillowV2HomeHighlight[];
-  facts_and_features?: ZillowV2HomeFactsAndFeatures;
-  reso_facts?: ZillowV2HomeResoFacts;
-  units?: ZillowV2HomeUnit[];
+  isUndisclosedAddress?: boolean;
+  homeType?: string;
+  currency?: string;
+  bedrooms?: number | null;
+  bathrooms?: number | null;
+  yearBuilt?: number | null;
+  livingAreaValue?: number | null;
+  livingAreaUnitsShort?: string;
+  listing_sub_type?: ZillowListingFlags;
+  listingDataSource?: string;
+  brokerageName?: string | null;
+  timeZone?: string;
+  openHouseSchedule?: ZillowPropertyOpenHouseSchedule[];
+  isPremierBuilder?: boolean;
+  newConstructionType?: string | null;
+  moveInReady?: boolean;
+  livingArea?: number | null;
+  monthlyHoaFee?: number | null;
+  lotAreaUnits?: string;
+  lotAreaValue?: number | null;
+  lotSize?: number | null;
+  contingentListingType?: unknown | null;
+  longitude?: number | null;
+  latitude?: number | null;
+  livingAreaUnits?: string;
+  marketingName?: string | null;
+  neighborhoodRegion?: ZillowPropertyNeighborhoodRegion;
+  postingProductType?: string;
+  propertyTypeDimension?: string;
+  listingTypeDimension?: string;
+  restimateMinus30?: string | null;
+  staticMap?: ZillowPropertyStaticMap;
+  downPaymentAssistance?: ZillowPropertyDownPaymentAssistance;
+  affordabilityEstimate?: ZillowPropertyAffordabilityEstimate;
+  affordabilityEstimateV2?: ZillowAffordabilityEstimateV2;
+  foreclosureTypes?: ZillowPropertyForeclosureTypes;
+  hdpTypeDimension?: string;
+  hasApprovedThirdPartyVirtualTourUrl?: boolean | null;
+  listingProvider?: ZillowListingProvider | null;
+  marketingType?: string | null;
+  marketingTreatments?: string[] | null;
+  timeOnZillow?: string | null;
+  daysOnZillow?: number;
+  ouid?: string;
+  tourEligibility?: ZillowPropertyTourEligibility;
+  mortgageZHLRates?: ZillowPropertyMortgageZHLRates | null;
+  propertyTaxRate?: number;
+  secondsOnZillow?: number;
+  listingAccount?: unknown | null;
+  isZillowOwned?: boolean;
+  hasPublicVideo?: boolean;
+  isRecentStatusChange?: boolean;
+  isNonOwnerOccupied?: boolean;
+  isPreforeclosureAuction?: boolean;
+  isFeatured?: boolean;
+  isShowcaseListing?: boolean;
+  county?: string;
+  rentalApplicationsAcceptedType?: string;
+  featuredListingTypeDimension?: string;
+  brokerIdDimension?: string;
+  isRentalsLeadCapMet?: boolean;
+  isPaidMultiFamilyBrokerId?: boolean;
+  isHousingConnector?: boolean;
+  hasPromotion?: boolean;
+  planNumber?: string;
+  specNumber?: unknown | null;
+  lotNumber?: unknown | null;
+  listPriceIncludesRequiredMonthlyFees?: boolean;
+  baseRent?: number;
+  rentalCostsAndFees?: ZillowRentalCostsAndFees;
+  postingContact?: ZillowPropertyPostingContact;
+  lotPremium?: unknown | null;
+  roomForRent?: boolean | null;
+  homeValues?: unknown | null;
+  rentalMarketingTreatments?: string[] | null;
+  building?: ZillowPropertyBuilding | null;
+  hasBadGeocode?: boolean;
+  specialOffers?: unknown[];
+  nearbyCities?: ZillowPropertyNearbyRegion[];
+  nearbyNeighborhoods?: ZillowPropertyNearbyRegion[];
+  nearbyZipcodes?: ZillowPropertyNearbyRegion[];
+  abbreviatedAddress?: string;
+  isListedByOwner?: boolean;
+  isInstantTourEnabled?: boolean;
+  countyFIPS?: string | null;
+  rentalInstantTour?: unknown | null;
+  rentalAvailableTourTimes?: unknown[];
+  propertyHasLasViolation?: boolean;
+  taxAssessedValue?: number | null;
+  listingSource?: unknown | null;
+  listed_by?: ZillowListedBy[];
+  related_properties?: ZillowRelatedProperties[];
+  tour_scheduling?: ZillowTourScheduling[];
+  responsivePhotos?: ZillowPropertyResponsivePhoto[];
+  photos?: ZillowPropertyPhotoElement[];
+  desktopWebHdpImageLink?: string;
+  responsivePhotosOriginalRatio?: ZillowPropertyPhotoElement[];
+  originalPhotos?: ZillowPropertyPhoto[];
+  hiResImageLink?: string;
+  singleXXLPhoto?: ZillowPropertyNeighborhoodMapThumb[];
+  summaryFirstPhoto?: ZillowPropertyPhoto[];
+  streetViewTileImageUrlMediumLatLong?: string | null;
+  streetViewTileImageUrlMediumAddress?: string;
+  thumb?: ZillowPropertyNeighborhoodMapThumb[];
+  neighborhoodMapThumb?: ZillowPropertyNeighborhoodMapThumb[];
+  richMedia?: ZillowPropertyRichMedia | null;
+  primaryPublicVideo?: unknown | null;
+  richMediaVideos?: unknown | null;
+}
+
+export interface ZillowPropertyAddress {
+  streetAddress: string;
+  city: string;
+  state: string;
+  zipcode: string;
+  neighborhood?: unknown | null;
+  community?: unknown | null;
+  subdivision?: unknown | null;
+}
+
+export interface ZillowPropertyAffordabilityEstimate {
+  totalMonthlyCost: number | null;
+}
+
+export interface ZillowPropertyAtAGlanceFact {
+  factLabel: string;
+  factValue: string | null;
+}
+
+export interface ZillowPropertyAttributeSource {
+  infoString1: string | null;
+  infoString2: string | null;
+  infoString3: string | null;
+}
+
+export interface ZillowPropertyAttributionInfo {
+  mlsId: string | null;
+  trueStatus: string | null;
+  lastChecked?: string;
+  lastUpdated?: string;
+  mlsName?: string | null;
+  listingAgentAttributionContact?: unknown | null;
+  listingAttributionContact?: string | null;
+  notMLSSourcedListing?: boolean | null;
+  agentName?: string | null;
+  agentEmail?: unknown | null;
+  agentPhoneNumber?: string | null;
+  brokerName?: string | null;
+  brokerPhoneNumber?: string | null;
+  listingAgreement?: unknown | null;
+  infoString3?: unknown | null;
+  infoString5?: string | null;
+  infoString10?: string;
+  infoString16?: unknown | null;
+  mlsDisclaimer?: string;
+  buyerBrokerageName?: string | null;
+  providerLogo?: string | null;
+}
+
+export interface ZillowPropertyBedroomGroup {
+  price: string;
+  beds: string;
+}
+
+export interface ZillowPropertyBucket {
+  lastUpdated: number;
+  rate: number | null;
+  rateSource: string;
+}
+
+export interface ZillowPropertyBuilding {
+  bdpUrl: string;
+  rentalUnitsSummary: ZillowPropertyRentalUnitsSummary;
+  buildingName: string;
+  streetAddress: string;
+  buildingAttributes: ZillowPropertyBuildingAttributes;
+}
+
+export interface ZillowPropertyBuildingAttributes {
+  incomeRestrictions: unknown | null;
+}
+
+export interface ZillowPropertyDownPaymentAssistance {
+  eligibility: ZillowPropertyEligibility;
+}
+
+export interface ZillowPropertyEligibility {
+  dpa: boolean;
+}
+
+export interface ZillowPropertyFeesAndDue {
+  name: string | null;
+  type: string;
+  fee: string;
+  phone: unknown | null;
+}
+
+export interface ZillowPropertyFloorPlan {
+  viewerUrl?: string;
+  heroImageUrl?: string;
+}
+
+export interface ZillowPropertyForeclosureTypes {
+  isBankOwned: boolean;
+  isForeclosedNFS?: boolean;
+  isPreforeclosure?: boolean;
+  isAnyForeclosure?: boolean;
+  wasNonRetailAuction: boolean;
+  wasForeclosed?: boolean;
+  wasDefault?: unknown | null;
+}
+
+export interface ZillowPropertyHighlight {
+  text?: string;
+  content_type?: string;
+  amenity_type?: string;
+  rarity?: string;
+  region_name?: string;
+}
+
+export interface ZillowPropertyHistory {
+  zpid: string;
+  series: ZillowHomeValueChartSeries[];
+  metric: ZillowHistoryMetric;
+  period: ZillowHistoryPeriod;
+}
+
+export interface ZillowPropertyImx {
+  revisionId: string;
+  viewerUrl: string;
+  hasLocalizedPhotos: boolean;
+  isLmsTour: boolean;
+}
+
+export interface ZillowPropertyLastSoldListing {
+  palsId: string | null;
+  mlsAttribution: unknown | null;
+  photos: unknown | null;
+}
+
+export interface ZillowPropertyMortgageZHLRates {
+  fifteenYearFixedBucket?: ZillowPropertyBucket;
+  thirtyYearFixedBucket: ZillowPropertyBucket;
+  arm5Bucket?: ZillowPropertyBucket;
+}
+
+export interface ZillowPropertyNearbyBuildingLink {
+  buildingUrl: ZillowPropertyRegionLink;
+}
+
+export interface ZillowPropertyNearbyHomeResoFacts {
+  bathroomsOneQuarter: number | null;
+  bathroomsHalf: number | null;
+  bathroomsThreeQuarter: number | null;
+  bathroomsFull: number | null;
+}
+
+export interface ZillowPropertyNearbyRegion {
+  name: string;
+  body: unknown | null;
+  regionUrl: ZillowPropertyRegionPath;
+}
+
+export interface ZillowPropertyNeighborhoodMapThumb {
+  url: string;
+}
+
+export interface ZillowPropertyNeighborhoodRegion {
+  name: string;
+}
+
+export interface ZillowPropertyOpenHouseSchedule {
+  startTime: string;
+  endTime: string;
+}
+
+export interface ZillowPropertyPal {
+  palsId: string;
+  marketingStatus: string;
+  marketingType: string;
+}
+
+export interface ZillowPropertyParentRegion {
+  regionId?: number;
+  name: string;
+}
+
+export interface ZillowPropertyPhoto {
+  caption: string;
+  mixedSources: ZillowPropertyPhotoSources;
+}
+
+export interface ZillowPropertyPhotoElement {
+  key?: string | null;
+  caption: string;
+  url?: string;
+  subjectType?: string | null;
+  mixedSources: ZillowPropertyPhotoSources;
+}
+
+export interface ZillowPropertyPhotoSource {
+  url: string;
+  width: number;
+}
+
+export interface ZillowPropertyPhotoSources {
+  jpeg: ZillowPropertyPhotoSource[];
+  webp?: ZillowPropertyPhotoSource[];
+}
+
+export interface ZillowPropertyPostingContact {
+  name: string | null;
+  photo: unknown | null;
+}
+
+export interface ZillowPropertyPriceHistory {
+  price?: number | null;
+  pricePerSquareFoot?: number | null;
+  priceChangeRate?: number;
+  date?: string;
+  time?: number;
+  event?: string;
+  source?: string;
+  buyerAgent?: ZillowPriceHistoryAgent | null;
+  sellerAgent?: ZillowPriceHistoryAgent | null;
+  postingIsRental?: boolean;
+  attributeSource?: ZillowPropertyAttributeSource;
+}
+
+export interface ZillowPropertyPropertyTourOptions {
+  isFinal: boolean;
+  tourAvailability: ZillowPropertyTourAvailability[];
+  tourType: string;
+}
+
+/** The home's full record. `price` is the list price, `zestimate` and `rentZestimate` Zillow's value and rent estimates, `priceHistory` the listing and sale events, `lastSoldPrice` the last sale; `taxHistory`, `propertyTaxRate`, `resoFacts.taxAnnualAmount` and `resoFacts.taxAssessedValue` the taxes; `parcelId` the parcel ID, `county` the county, `neighborhoodRegion` the neighborhood; `hoaFee` the HOA fee, due at the interval `resoFacts.hoaFee` names; `daysOnZillow` the days on the market and `resoFacts.onMarketDate` the listing date; `attributionInfo` the listing agent, broker and MLS ID and `listed_by` the agent's and broker's contact card; `schools` the schools; `nearbyHomes` the nearby homes and `comparables` the recent sales Zillow values the home against; `resoFacts` the facts and features, year built included; `home_insights` Zillow's short feature tags; `thumb` the main photo. */
+export interface ZillowPropertyRecords {
+  zpid: string;
+  parcelId?: string | null;
+  description?: string | null;
+  hdpUrl: string | null;
+  price?: number | null;
+  priceHistory: ZillowPropertyPriceHistory[];
+  lastSoldPrice: number | null;
+  zestimate?: number | null;
+  rentZestimate?: number | null;
+  taxHistory: ZillowTaxHistoryEntry[] | null;
+  homeStatus: string;
+  dateSold: number | null;
+  attributionInfo: ZillowRecordsAttributionInfo;
+  schools: ZillowSchool[];
+  nearbyHomes: ZillowPropertySummary[] | null;
+  comparables: ZillowPropertySummary[] | null;
+  resoFacts: ZillowSchoolAssignmentFacts | null;
+  parentRegion?: ZillowPropertyParentRegion | null;
+  listed_by: ZillowListedBy[] | null;
+  contingentListingType: string | null;
+  home_insights: string[] | null;
+  homeType?: string | null;
+  address?: ZillowRecordsAddress;
+  streetAddress?: string | null;
+  city?: string | null;
+  state?: string | null;
+  zipcode?: string | null;
+  county?: string | null;
+  countyFIPS?: string | null;
+  neighborhoodRegion?: ZillowPropertyNeighborhoodRegion | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  bedrooms?: number | null;
+  bathrooms?: number | null;
+  livingAreaValue?: number | null;
+  livingAreaUnits?: string | null;
+  livingAreaUnitsShort?: string | null;
+  lotAreaValue?: number | null;
+  lotAreaUnits?: string | null;
+  propertyTaxRate?: number | null;
+  hoaFee?: number | null;
+  daysOnZillow?: number | null;
+  timeOnZillow?: string | null;
+  thumb?: ZillowPropertyNeighborhoodMapThumb[];
+}
+
+export interface ZillowPropertyRegionLink {
+  text: string;
+  path: string;
+}
+
+export interface ZillowPropertyRegionPath {
+  path: string;
+}
+
+export interface ZillowPropertyRentalApplicationPriceDetail {
+  actualPriceInCents: number;
+  defaultPriceInCents: number;
+  isStreetEasy: boolean;
+}
+
+export interface ZillowPropertyRentalUnitsSummary {
+  unitCount: number;
+}
+
+export interface ZillowPropertyResoFacts {
+  listingId?: unknown | null;
+  additionalParcelsDescription?: unknown | null;
+  zoningDescription?: unknown | null;
+  hoaFeeTotal?: string | null;
+  pricePerSquareFoot?: number | null;
+  storiesTotal?: unknown | null;
+  totalActualRent?: unknown | null;
+  canRaiseHorses?: boolean;
+  developmentStatus?: unknown | null;
+  hasPetsAllowed?: boolean | null;
+  availabilityDate?: number | null;
+  landLeaseExpirationDate?: unknown | null;
+  offerReviewDate?: unknown | null;
+  onMarketDate?: number;
+  otherFacts?: unknown[];
+  bedrooms: number | null;
+  bathrooms: number | null;
+  bathroomsFull: number | null;
+  bathroomsThreeQuarter: number | null;
+  bathroomsHalf: number | null;
+  bathroomsOneQuarter: number | null;
+  bathroomsPartial?: unknown | null;
+  homeType: string;
+  lotSize?: string | null;
+  yearBuilt?: number | null;
+  propertySubType?: string[] | null;
+  carportParkingCapacity?: number | null;
+  coveredParkingCapacity?: number | null;
+  garageParkingCapacity?: number | null;
+  hasAttachedGarage?: boolean | null;
+  hasCarport?: boolean | null;
+  hasGarage?: boolean;
+  hasOpenParking?: boolean | null;
+  openParkingCapacity?: number | null;
+  parkingCapacity?: number;
+  parkingFeatures?: string[];
+  aboveGradeFinishedArea?: unknown | null;
+  accessibilityFeatures?: unknown | null;
+  additionalFeeInfo?: unknown | null;
+  architecturalStyle?: string | null;
+  associations?: unknown[];
+  associationFee?: unknown | null;
+  associationAmenities?: unknown | null;
+  associationFee2?: unknown | null;
+  associationFeeIncludes?: unknown | null;
+  associationName?: unknown | null;
+  associationName2?: unknown | null;
+  associationPhone?: unknown | null;
+  associationPhone2?: unknown | null;
+  basementYN?: unknown | null;
+  buildingFeatures?: unknown | null;
+  buildingName?: string | null;
+  appliances?: string[] | null;
+  atAGlanceFacts?: ZillowPropertyAtAGlanceFact[];
+  attic?: unknown | null;
+  basement?: unknown | null;
+  bathroomsFloat?: number;
+  belowGradeFinishedArea?: unknown | null;
+  bodyType?: unknown | null;
+  builderModel?: unknown | null;
+  builderName?: string | null;
+  buildingArea?: unknown | null;
+  buildingAreaSource?: unknown | null;
+  cityRegion?: string;
+  commonWalls?: unknown | null;
+  communityFeatures?: unknown | null;
+  compensationBasedOn?: unknown | null;
+  constructionMaterials?: string[];
+  contingency?: unknown | null;
+  cooling?: unknown | null;
+  cropsIncludedYN?: unknown | null;
+  cumulativeDaysOnMarket?: unknown | null;
+  doorFeatures?: unknown | null;
+  electric?: unknown | null;
+  elevation?: unknown | null;
+  elevationUnits?: unknown | null;
+  entryLevel?: unknown | null;
+  entryLocation?: unknown | null;
+  exclusions?: unknown | null;
+  exteriorFeatures?: string[];
+  feesAndDues?: ZillowPropertyFeesAndDue[];
+  fencing?: unknown | null;
+  fireplaceFeatures?: unknown | null;
+  fireplaces?: unknown | null;
+  flooring?: string[] | null;
+  foundationArea?: unknown | null;
+  foundationDetails?: string[];
+  frontageLength?: unknown | null;
+  frontageType?: unknown | null;
+  furnished?: boolean;
+  gas?: unknown | null;
+  greenBuildingVerificationType?: unknown | null;
+  greenEnergyEfficient?: unknown | null;
+  greenEnergyGeneration?: unknown | null;
+  greenIndoorAirQuality?: unknown | null;
+  greenSustainability?: unknown | null;
+  greenWaterConservation?: unknown | null;
+  hasAdditionalParcels?: boolean;
+  hasAssociation?: unknown | null;
+  hasAttachedProperty?: boolean;
+  hasCooling?: boolean | null;
+  hasElectricOnProperty?: unknown | null;
+  hasFireplace?: boolean | null;
+  hasHeating?: boolean | null;
+  hasHomeWarranty?: boolean;
+  hasLandLease?: boolean;
+  hasRentControl?: unknown | null;
+  hasSpa?: boolean;
+  hasPrivatePool?: unknown | null;
+  hasView?: boolean;
+  hasWaterfrontView?: unknown | null;
+  heating?: string[] | null;
+  highSchool?: unknown | null;
+  highSchoolDistrict?: unknown | null;
+  hoaFee?: unknown | null;
+  horseAmenities?: unknown | null;
+  horseYN?: unknown | null;
+  inclusions?: unknown | null;
+  incomeIncludes?: unknown | null;
+  interiorFeatures?: unknown | null;
+  irrigationWaterRightsAcres?: unknown | null;
+  irrigationWaterRightsYN?: unknown | null;
+  isNewConstruction?: unknown | null;
+  isSeniorCommunity?: unknown | null;
+  landLeaseAmount?: unknown | null;
+  laundryFeatures?: string[] | null;
+  leaseTerm?: string;
+  levels?: unknown | null;
+  listingTerms?: unknown | null;
+  lotFeatures?: unknown | null;
+  lotSizeDimensions?: unknown | null;
+  livingArea?: string;
+  livingAreaRange?: unknown | null;
+  livingAreaRangeUnits?: unknown | null;
+  livingQuarters?: unknown[];
+  mainLevelBathrooms?: unknown | null;
+  mainLevelBedrooms?: unknown | null;
+  marketingType?: string | null;
+  middleOrJuniorSchool?: unknown | null;
+  middleOrJuniorSchoolDistrict?: unknown | null;
+  municipality?: unknown | null;
+  numberOfUnitsInCommunity?: unknown | null;
+  numberOfUnitsVacant?: unknown | null;
+  otherEquipment?: unknown | null;
+  otherParking?: string[];
+  otherStructures?: string[] | null;
+  ownership?: unknown | null;
+  ownershipType?: unknown | null;
+  parcelNumber?: string | null;
+  parkName?: unknown | null;
+  patioAndPorchFeatures?: unknown | null;
+  petsMaxWeight?: unknown | null;
+  poolFeatures?: unknown | null;
+  propertyCondition?: unknown | null;
+  roadSurfaceType?: unknown | null;
+  roofType?: string | null;
   rooms?: unknown[];
-  building_name?: string;
-  builder_name?: string;
-  is_building?: boolean;
-  list_price_includes_required_monthly_fees?: boolean;
-  min_base_rent?: number;
-  max_base_rent?: number;
-  base_rent?: number;
+  roomTypes?: unknown | null;
+  securityFeatures?: unknown | null;
+  sewer?: unknown | null;
+  spaFeatures?: unknown | null;
+  specialListingConditions?: unknown | null;
+  stories?: number | null;
+  storiesDecimal?: number | null;
+  structureType?: unknown | null;
+  subdivisionName?: unknown | null;
+  taxAnnualAmount?: number | null;
+  taxAssessedValue?: number | null;
+  tenantPays?: unknown | null;
+  topography?: unknown | null;
+  utilities?: unknown | null;
+  vegetation?: unknown | null;
+  view?: string[];
+  virtualTour?: unknown | null;
+  waterSource?: unknown | null;
+  waterBodyName?: unknown | null;
+  waterfrontFeatures?: unknown | null;
+  waterView?: unknown | null;
+  waterViewYN?: unknown | null;
+  windowFeatures?: unknown | null;
+  woodedArea?: unknown | null;
+  yearBuiltEffective?: unknown | null;
+  zoning?: unknown | null;
+  allowedPets?: string[] | null;
+  listAOR?: unknown | null;
+  media?: unknown[];
+}
+
+export interface ZillowPropertyResponsivePhoto {
+  key?: string | null;
+  photoKey?: string;
+  caption?: string;
+  url: string;
+  mixedSources: ZillowPropertyPhotoSources;
+  subjectType?: string | null;
+}
+
+export interface ZillowPropertyRichMedia {
+  virtualTour: ZillowPropertyVirtualTour[] | null;
+  imx?: ZillowPropertyImx[] | null;
+  floorPlan?: ZillowPropertyFloorPlan[] | null;
+}
+
+export interface ZillowPropertySellingSoon {
+  modelId: string;
+  treatmentId: string;
+  percentile: number;
+}
+
+export interface ZillowPropertyStaticMap {
+  sources: ZillowPropertyStaticMapSource[];
+}
+
+export interface ZillowPropertyStaticMapSource {
+  url: string;
+  width: number;
+  isHighResolutionStaticMap: boolean | null;
+}
+
+/** One home on a search page. `zestimate` and `rentZestimate` are Zillow's value and rent estimates, `daysOnZillow` the days on the market, `brokerName` the listing broker; `openHouseStartDate`, `openHouseEndDate`, `openHouseDescription` and `open_house_info` give the next open houses. Zillow's search page names no agent and no year built: `/v1/zillow/properties/{zpid}` has both. `lastSoldPrice`, the last sale price, comes only with the comparables of `/v1/zillow/properties/{zpid}/records`. */
+export interface ZillowPropertySummary {
+  zpid: string;
+  palsId?: string;
+  providerListingID?: string | null;
+  mlsId: string | null;
+  lotId?: string;
+  openHouseDescription?: string;
+  hdpUrl?: string;
+  streetViewURL?: string;
+  streetViewMetadataURL?: string;
+  price?: number | null;
+  formattedPrice?: string;
+  soldPrice?: string;
+  lastSoldPrice?: number | null;
+  zestimate?: number | null;
+  rentZestimate?: number | null;
+  priceChange?: number;
+  priceReduction?: string;
+  priceSuffix?: string;
+  availabilityCount?: number;
+  totalRequiredMonthlyMinFee?: number | null;
+  totalRequiredMonthlyMaxFee?: number | null;
+  is_price_disclosed?: boolean;
+  homeStatus?: string;
+  statusText?: string;
+  rawHomeStatus?: string;
+  marketingStatus?: string;
+  listing_restrictions?: ZillowListingRestrictions;
+  dateSold?: number;
+  comingSoonOnMarketDate?: unknown | null;
+  datePriceChanged?: number;
+  openHouseStartDate?: string;
+  openHouseEndDate?: string;
+  availabilityDate?: string;
+  attributionInfo?: ZillowPropertyAttributionInfo;
+  parentRegion?: unknown;
+  address: ZillowSummaryAddress;
+  latitude?: number | null;
+  longitude?: number | null;
+  currency?: string;
+  currencySymbol?: string;
+  bedrooms?: number | null;
+  bathrooms?: number | null;
+  livingArea?: number | null;
+  livingAreaValue?: number | null;
+  livingAreaUnits?: string | null;
+  livingAreaUnitsShort?: string | null;
+  lotSize?: number | null;
+  lotAreaValue?: number | null;
+  lotAreaUnits?: string;
+  lotAreaString?: string;
+  homeType?: string;
+  taxAssessedValue?: number;
+  daysOnZillow?: number;
+  timeOnZillow?: number;
+  listing_sub_type?: ZillowListingFlags;
+  brokerName?: string;
+  state?: string;
+  country?: string;
+  newConstructionType?: string | null;
+  contingentListingType?: unknown | null;
+  marketingTreatments?: string[] | null;
+  isUnmappable?: boolean;
+  isPreforeclosureAuction?: boolean;
+  isNonOwnerOccupied?: boolean;
+  isPremierBuilder?: boolean;
+  isZillowOwned?: boolean;
+  isShowcaseListing?: boolean | null;
+  isFeaturedListing?: boolean;
+  isPaidBuilderNewConstruction?: boolean;
+  isContactable?: boolean;
+  isInstantTourEnabled?: boolean;
+  hasImage?: boolean;
+  has3DModel?: boolean;
+  hasVideo?: boolean;
+  hasAdditionalAttributions?: boolean;
+  hasOpenHouse?: boolean;
+  openHouse?: string;
+  open_house_info?: ZillowListingOpenHouseInfo;
+  highlights?: ZillowPropertyHighlight[];
+  factsAndFeatures?: ZillowListingFactsAndFeatures;
+  resoFacts?: ZillowPropertyNearbyHomeResoFacts;
+  units?: ZillowListingUnit[];
+  rooms?: unknown[];
+  buildingName?: string;
+  builderName?: string;
+  isBuilding?: boolean;
+  listPriceIncludesRequiredMonthlyFees?: boolean | null;
+  minBaseRent?: number;
+  maxBaseRent?: number;
+  baseRent?: number | null;
   group_type?: string;
   unit?: string;
-  is_rental_with_base_price?: boolean;
-  photos?: ZillowV2Photo[];
-  community_photos?: ZillowV2Photo[];
-  distance_miles: number;
+  isRentalWithBasePrice?: boolean;
+  photos?: ZillowSummaryPhoto[];
+  photo_gallery?: ZillowPhotoGallery;
 }
 
-/** One page of homes inside the circle. `total_results` counts the circle's bounding box. `bathrooms` counts a half bath as a full bath. */
-export interface ZillowRadiusSearchPage {
-  items: ZillowRadiusHomeSummary[];
-  region?: ZillowV2Region;
-  total_results: number;
-  total_pages: number;
-  result_contexts?: ZillowV2SearchResultContext[];
-  pagination: ZillowCursorPagination;
+export interface ZillowPropertyThirdPartyVirtualTour {
+  providerKey: string | null;
+  externalUrl?: string | null;
+  lightboxUrl: string | null;
+  staticUrl?: string | null;
+  approved: boolean;
 }
 
-/** A region's boundary as Zillow draws it on its map. `precision_meters` is the size of one map pixel at the zoom it was read at. */
-export interface ZillowRegionBoundary {
-  id: string;
+export interface ZillowPropertyTourAvailability {
+  status: string;
+  date: string;
+  times: string[];
+}
+
+export interface ZillowPropertyTourEligibility {
+  isPropertyTourEligible: boolean;
+  propertyTourOptions: ZillowPropertyPropertyTourOptions;
+}
+
+export interface ZillowPropertyVRModel {
+  vrModelGuid: string | null;
+  revisionId: string | null;
+}
+
+export interface ZillowPropertyVirtualTour {
+  revisionId: string;
+  vrModelGuid?: string;
+  viewerUrl: string;
+}
+
+export interface ZillowRecordsAddress {
+  streetAddress: string;
+  city: string | null;
+  state: string | null;
+  zipcode: string | null;
+  neighborhood?: unknown | null;
+  community?: unknown | null;
+  subdivision?: string | null;
+}
+
+export interface ZillowRecordsAttributionInfo {
+  mlsId: string | null;
+  lastChecked: string | null;
+  lastUpdated: string | null;
+  agentName: string | null;
+  agentLicenseNumber: string | null;
+  agentPhoneNumber: string | null;
+  agentEmail: string | null;
+  coAgentName: string | null;
+  coAgentLicenseNumber: string | null;
+  coAgentNumber: string | null;
+  buyerAgentName: string | null;
+  buyerAgentMemberStateLicense: string | null;
+  buyerBrokerageName: string | null;
+  brokerName: string | null;
+  brokerPhoneNumber: string | null;
+  listingAgents: ZillowListingAgentAttribution[] | null;
+  listingOffices: ZillowListingOfficeAttribution[] | null;
+  listingAgreement: string | null;
+  mlsName: string | null;
+  mlsDisclaimer: string | null;
+  notMLSSourcedListing: boolean | null;
+  providerLogo: string | null;
+}
+
+export interface ZillowRecordsFeeAndDue {
+  name: string | null;
+  type: string;
+  fee: string | null;
+  phone: string | null;
+}
+
+export interface ZillowRecordsRoom {
+  description?: unknown | null;
+  roomDescription?: string | null;
+  area?: unknown | null;
+  dimensions?: unknown | null;
+  level?: unknown | null;
+  features?: unknown | null;
+  roomArea?: string | null;
+  roomAreaSource?: unknown | null;
+  roomAreaUnits?: string | null;
+  roomDimensions?: string | null;
+  roomFeatures?: string[] | null;
+  roomLength?: string | null;
+  roomLengthWidthSource?: unknown | null;
+  roomLengthWidthUnits?: string | null;
+  roomLevel?: string | null;
+  roomType?: string;
+  roomWidth?: string | null;
+}
+
+export interface ZillowRegion {
+  id: number;
   name: string;
+  bounds?: ZillowRegionBounds;
   type: ZillowRegionType;
-  bounds: ZillowRegionBounds;
-  geometry: ZillowGeoJsonMultiPolygon;
-  precision_meters: number;
 }
 
 export interface ZillowRegionBounds {
@@ -2051,1446 +1268,282 @@ export interface ZillowRegionBounds {
 
 export type ZillowRegionType = "state" | "county" | "city" | "zipcode" | "neighborhood" | "borough";
 
-/** How many rentals ask `price` up to the next bucket's price. */
-export interface ZillowRentCount {
-  price: number;
-  count: number;
-}
-
-/**
- * The home's rent Zestimate (`homes[].zestimate`), the area's rent summary for its
- * bedroom count, and comparable rentals nearby (`comparable_rentals`), in `currency`. `stats`
- * is sent only when there are no comparables to carry it.
- */
-export interface ZillowRentEstimate {
-  homes: ZillowRentEstimateSubject[];
-  market_summary?: ZillowRentEstimateAreaSummary;
-  comparable_rentals?: ZillowComparableRentals;
-  latitude: number;
-  longitude: number;
-  stats?: ZillowComparableRentalStats;
-  currency: string;
-}
-
-/** The area's rents for the home's bedroom count; `bedrooms` is absent when the summary covers every bedroom count. */
-export interface ZillowRentEstimateAreaSummary {
+export interface ZillowRelatedProperties {
   name: string;
-  url: string;
-  median_rent?: number;
-  monthly_change?: number;
-  yearly_change?: number;
-  available_rentals?: number;
-  bedrooms?: number;
+  items: ZillowPropertySummary[];
 }
 
-export interface ZillowRentEstimateSubject {
-  zpid: string;
-  zestimate: ZillowRentZestimate;
-  bedrooms?: number;
-  num_full_baths?: number;
-  min_sqft?: number;
-  max_sqft?: number;
-  address: ZillowV2Address;
+export interface ZillowRentalCostsAndFees {
+  leaseDuration: number | null;
+  feeGroups: ZillowRentalFeeGroup[];
 }
 
-/** Zillow's monthly rent estimate, its range and its 30-day change; `source` names the model input (`LISTING_STATS`, `ZILLOW_PSL`). */
-export interface ZillowRentZestimate {
-  rent_zestimate?: number;
-  rent_zestimate_range_low?: number;
-  rent_zestimate_range_high?: number;
-  thirty_day_change?: number;
-  source?: string;
+export interface ZillowRentalFee {
+  type: string;
+  zillowDisclaimers: string[] | null;
 }
 
-export interface ZillowRentalAmenities {
-  hvac?: ZillowRentalHvac;
-  laundry?: ZillowRentalLaundry;
-  parking?: ZillowRentalParking;
-  pets?: ZillowRentalPets;
+export interface ZillowRentalFeeGroup {
+  fees: ZillowRentalFee[];
 }
 
-export type ZillowRentalAmenity = "parking" | "in_unit_laundry" | "accepts_applications" | "income_restricted" | "hardwood_floors" | "disabled_access" | "utilities_included" | "short_term_lease" | "furnished" | "outdoor_space" | "controlled_access" | "high_speed_internet" | "elevator" | "apartment_community";
-
-/** A place on Zillow's rental market pages; pass `resource_id` as `location`. */
-export interface ZillowRentalArea {
-  resource_id: string;
+export interface ZillowSchool {
+  schoolId?: number;
+  districtId?: number;
   name: string;
-}
-
-/** A place's median rent and the rents behind it. */
-export interface ZillowRentalAreaTrend {
-  resource_id: string;
-  name: string;
-  url: string;
-  median_rent: number;
-  prices: number[];
-}
-
-export type ZillowRentalBedrooms = "0" | "1" | "2" | "3" | "4plus";
-
-export interface ZillowRentalEngagement {
-  total: number;
-  last_7_days: number;
-}
-
-export interface ZillowRentalHvac {
-  air_conditioning: boolean;
-  heating: boolean;
-}
-
-export interface ZillowRentalLaundry {
-  in_unit: boolean;
-  shared: boolean;
-}
-
-/** When the listing was created, last updated and activated, as ISO 8601 UTC timestamps. */
-export interface ZillowRentalListingDates {
-  created_at?: string;
-  last_updated_at?: string;
-  activated_at?: string;
-}
-
-/** Rent trends for the area and filters (`market_trends`), median rent by bedroom count and Zillow's top rental markets, in `currency`. `unfiltered_market_trends`, the same without filters, is sent when `bedrooms` or `property_types` is set. */
-export interface ZillowRentalMarket {
-  market_trends: ZillowRentalTrends;
-  unfiltered_market_trends?: ZillowRentalTrends;
-  median_rent_by_bedroom?: ZillowMedianRentByBedroom;
-  top_rental_markets: ZillowRentalAreaTrend[];
-  currency: string;
-}
-
-/** `month` is the ISO 8601 month (`2026-01`). */
-export interface ZillowRentalMonthRent {
-  price: number;
-  month: string;
-}
-
-export interface ZillowRentalParking {
-  garage: boolean;
-  off_street: boolean;
-  valet: boolean;
-}
-
-export type ZillowRentalPet = "large_dogs" | "small_dogs" | "cats";
-
-export interface ZillowRentalPets {
-  cats: boolean;
-  small_dogs: boolean;
-  large_dogs: boolean;
-}
-
-export type ZillowRentalPropertyType = "house" | "apartment" | "condo" | "townhouse";
-
-/** The median rent of the place the area is compared with (`US` for the country). */
-export interface ZillowRentalRentComparison {
-  other_resource_id?: string;
-  name?: string;
-  median_rent: number;
-}
-
-export type ZillowRentalSpace = "entire_place" | "room" | "any";
-
-/** `temperature` is Zillow's market heat (`COLD` to `HOT`); `reported_on` the ISO 8601 date of the figures; `rentals_url` Zillow's rentals search for the area. */
-export interface ZillowRentalTrends {
-  resource_id: string;
-  name?: string;
-  rentals_url?: string;
-  median_rent?: number;
-  min_rent?: number;
-  max_rent?: number;
-  monthly_change?: number;
-  yearly_change?: number;
-  available_rentals?: number;
-  median_national_rent?: number;
-  avg_days_on_market?: number;
-  rent_counts: ZillowRentCount[];
-  current_year_rent_prices: ZillowRentalMonthRent[];
-  previous_year_rent_prices: ZillowRentalMonthRent[];
-  reported_on?: string;
-  nearby_areas: ZillowRentalArea[];
-  zipcodes_in_city: ZillowRentalArea[];
-  nearby_area_trends: ZillowRentalAreaTrend[];
-  rent_compare?: ZillowRentalRentComparison;
-  temperature?: string;
-  area_type?: string;
-}
-
-/** The professional's public reply to a review. `created_date` is the ISO 8601 date of an agent's reply, a day in US Pacific time, Zillow's clock; `created_at` the ISO 8601 UTC timestamp of a lender's reply. */
-export interface ZillowReviewResponse {
-  author_profile_url?: string;
-  created_date?: string;
-  created_at?: string;
-  author_name?: string;
-  comment?: string;
-  author_photo_url?: string;
-}
-
-/** The reviewer's star rating of each skill, 1 to 5. Agents are rated on `local_knowledge`, `process_expertise`, `responsiveness` and `negotiation_skills`; lenders on `follow_through`, `helpfulness`, `knowledgeable` and `responsiveness`. */
-export interface ZillowReviewSubRatings {
-  local_knowledge?: number;
-  process_expertise?: number;
-  negotiation_skills?: number;
-  follow_through?: number;
-  helpfulness?: number;
-  knowledgeable?: number;
-  responsiveness?: number;
-}
-
-export interface ZillowSaleLatest {
-  median_sale_price?: number;
-  period_end_on: string;
-}
-
-/** The month's median sale-to-list ratio (`0.98`) and the shares of homes sold above and below list price, in percent. */
-export interface ZillowSaleMonth {
-  median_sale_to_list?: number;
-  sold_above_list_pct?: number;
-  sold_below_list_pct?: number;
-  period_end_on: string;
-}
-
-export type ZillowSaleStatus = "active" | "pending" | "accepting_backup_offers" | "pre_foreclosure" | "foreclosed";
-
-/** A Walk Score, Transit Score or Bike Score, 0 to 100, with its rating and walkscore.com page when Zillow sends them. */
-export interface ZillowScore {
-  description?: string | null;
-  url?: string | null;
-  score: number | null;
-}
-
-export type ZillowSearchSort = "relevance" | "newest" | "price_low" | "price_high" | "beds" | "baths" | "sqft" | "lot_size";
-
-export type ZillowSeniorCommunities = "include" | "exclude" | "only";
-
-/** A building like this one; keys Zillow sends as null are left out. `min_price` and `max_price` include required monthly fees; `min_base_rent` and `max_base_rent` are rent alone; `min_sqft` is the smallest unit's area in square feet, as on `/v2/zillow/buildings/{lot_id}`. `address.display` is Zillow's address text. */
-export interface ZillowSimilarBuilding {
-  lot_id: string;
-  provider_listing_id?: string;
-  bdp_url?: string;
-  max_price?: number;
-  min_price?: number;
-  total_required_monthly_min_fee?: number;
-  total_required_monthly_max_fee?: number;
-  photo_count?: number;
-  bedroom_groups?: ZillowSimilarBuildingBedroomGroup[];
-  building_name?: string;
-  address?: ZillowV2Address;
-  is_low_income?: boolean;
-  is_paid_listing?: boolean;
-  is_senior_housing?: boolean;
-  is_student_housing?: boolean;
-  latitude?: number;
-  longitude?: number;
-  min_baths?: number;
-  min_beds?: number;
-  min_sqft?: number;
-  list_price_includes_required_monthly_fees?: boolean;
-  marketing_treatments?: string[];
-  min_base_rent?: number;
-  max_base_rent?: number;
-  photo?: ZillowSimilarBuildingPhoto;
-}
-
-/** The lowest rent for a bedroom count. */
-export interface ZillowSimilarBuildingBedroomGroup {
-  min_price: number;
-  bedrooms: number;
-}
-
-export interface ZillowSimilarBuildingPhoto {
-  url?: string;
-  digitally_altered?: string;
-}
-
-/** Buildings like this one; prices are in `currency`, present when there are items. */
-export interface ZillowSimilarBuildings {
-  lot_id: string;
-  items: ZillowSimilarBuilding[];
-  currency?: string;
-}
-
-export interface ZillowSimilarHomes {
-  zpid: string;
-  status: ZillowSimilarHomesStatus;
-  items: ZillowHomeCard[];
-}
-
-export type ZillowSimilarHomesStatus = "for_sale" | "for_rent";
-
-/** The homes of one status that changed at or after `since`, newest first. `newest_changed_at` is the newest change in Zillow's sitemap, left out when the sitemap is empty; `since` echoes the request's. */
-export interface ZillowStatusFeed {
-  items: ZillowChangedHome[];
-  status: ZillowFeedStatus;
-  total_results: number;
-  newest_changed_at?: string;
-  since?: string;
-  pagination: ZillowCursorPagination;
-}
-
-/** The place and map box Zillow ran for the URL; the matched place is the page's `region`, the filters are the URL's own. */
-export interface ZillowUrlQueryState {
-  custom_region_id?: string;
-  list_price_active?: boolean;
-  users_search_term?: string;
-  map_bounds?: ZillowMapBounds;
-  map_zoom?: number;
-}
-
-/** One page of a Zillow search URL. `query_state` is the search Zillow ran for the URL. `bathrooms` counts a half bath as a full bath. */
-export interface ZillowUrlSearchPage {
-  items: ZillowV2HomeSummary[];
-  region?: ZillowV2Region;
-  total_results: number;
-  total_pages: number;
-  result_contexts?: ZillowV2SearchResultContext[];
-  query_state: ZillowUrlQueryState;
-  pagination: ZillowCursorPagination;
-}
-
-/** A home's address; `display` is the one-line address Zillow shows, when it sends one. */
-export interface ZillowV2Address {
-  display?: string;
-  street_address?: string;
-  city?: string;
-  state?: string;
-  zipcode?: string;
-  is_undisclosed_address?: boolean;
-  subdivision?: string;
-  community?: string;
-}
-
-/** A real estate agent, in one shape on every `/v2/zillow` route; each key is present when Zillow sends it. `id` is the `encoded_zuid` of `/v2/zillow/agents/{encoded_zuid}/listings` and `/reviews`; `screen_name` is the key of `/v2/zillow/agents/{screen_name}`. `sales_last_12_months` and `price_range` count a team's sales when `is_team`; `local_sales` counts the sales in the searched place; `recent_sales` the recent sales Zillow shows on a home page; `currency` is the currency of `price_range`. `photo_width` and `photo_height` are the photo's size in pixels. `services_offered` are Zillow's ids of the services the agent offers. */
-export interface ZillowV2AgentCard {
-  id?: string;
-  screen_name?: string;
-  display_name?: string;
-  profile_url?: string;
-  reviews_url?: string;
-  price_range?: ZillowPriceRange;
-  rating_average?: number;
-  review_count?: number;
-  sales_last_12_months?: number;
-  recent_sales?: number;
-  local_sales?: number;
-  currency?: string;
-  is_top_agent?: boolean;
-  is_zillow_pro?: boolean;
-  is_team?: boolean;
-  is_in_canada?: boolean;
-  first_name?: string;
-  business_name?: string;
-  email?: string;
-  phone?: ZillowV2AgentPhone;
-  brokerage_phone?: ZillowV2AgentPhone;
-  business_phone?: ZillowV2AgentPhone;
-  business_address?: ZillowV2Address;
-  profile_types?: string[];
-  services_offered?: string[];
-  photo_url?: string;
-  photo_width?: number;
-  photo_height?: number;
-  logo_url?: string;
-}
-
-export interface ZillowV2AgentPhone {
-  area_code: string;
-  prefix: string;
-  number: string;
-}
-
-/** The recent sales Zillow values the home against, as `/v2/zillow/search` items. */
-export interface ZillowV2Comparables {
-  zpid: string;
-  items: ZillowV2HomeSummary[];
-}
-
-/** `fee` is Zillow's text (`$1,000`); `amount` its number in US dollars. */
-export interface ZillowV2FeeAndDue {
-  name?: string;
+  link: string;
+  rating: number | null;
+  themedRatings?: ZillowSchoolThemedRating[];
+  isAssigned: boolean;
+  level?: string;
+  grades: string;
   type?: string;
-  fee?: string;
-  amount?: number;
-  phone?: string;
-}
-
-/** One line of Zillow's facts at a glance (`Offer Review Date`, `Deposit & fees`). */
-export interface ZillowV2GlanceFact {
-  fact_label?: string;
-  fact_value?: string;
-}
-
-/** Who listed the home and where Zillow got it; `last_checked_on` and `last_updated_on` are ISO 8601 dates. */
-export interface ZillowV2HomeAttributionInfo {
-  mls_id?: string;
-  true_status?: string;
-  last_checked_on?: string;
-  last_updated_on?: string;
-  mls_name?: string;
-  agent_name?: string;
-  agent_email?: unknown;
-  agent_phone_number?: string;
-  broker_name?: string;
-  broker_phone_number?: string;
-  buyer_brokerage_name?: string;
-  listing_agent_attribution_contact?: unknown;
-  listing_attribution_contact?: string;
-  not_mls_sourced_listing?: boolean;
-  listing_agreement?: unknown;
-  info_string3?: unknown;
-  info_string5?: string;
-  info_string10?: string;
-  info_string16?: unknown;
-  mls_disclaimer?: string;
-  provider_logo?: string;
-}
-
-export interface ZillowV2HomeFactsAndFeatures {
-  full_bathroom_count?: number;
-  half_bathroom_count?: number;
-  has_fireplace?: boolean;
-  has_air_conditioning?: boolean;
-  has_spa?: boolean;
-  has_pool?: boolean;
-}
-
-/** A feature Zillow points out; `rarity_pct` is the share of homes that have it. */
-export interface ZillowV2HomeHighlight {
-  text?: string;
-  content_type?: string;
-  amenity_type?: string;
-  rarity_pct?: number;
-  region_name?: string;
-}
-
-export interface ZillowV2HomeOpenHouse {
-  starts_at: string;
-  ends_at: string;
-}
-
-export interface ZillowV2HomeParentRegion {
-  name: string;
-}
-
-export interface ZillowV2HomeResoFacts {
-  price_per_sqft?: number;
-  bathrooms_full?: number;
-  bathrooms_three_quarter?: number;
-  bathrooms_half?: number;
-  bathrooms_one_quarter?: number;
-}
-
-/** One home on a search page; every home list of `/v2/zillow` uses these keys or some of them. `zestimate` and `rent_zestimate` are Zillow's value and rent estimates, `days_on_zillow` the days on the market, `broker_name` the listing broker and `open_houses` the next open houses. A rental building's `zpid` is a coordinate string (`30.38108--97.64901`), not a home id: pass its `lot_id` to `/v2/zillow/buildings/{lot_id}`. `bathrooms` counts a half bath as a full bath. */
-export interface ZillowV2HomeSummary {
-  zpid: string;
-  pals_id?: string;
-  provider_listing_id?: string;
-  mls_id?: string;
-  lot_id?: string;
-  hdp_url?: string;
-  street_view_url?: string;
-  street_view_metadata_url?: string;
-  price?: number;
-  formatted_price?: string;
-  last_sold_price?: number;
-  zestimate?: number;
-  rent_zestimate?: number;
-  price_change?: number;
-  price_suffix?: string;
-  availability_count?: number;
-  total_required_monthly_min_fee?: number;
-  total_required_monthly_max_fee?: number;
-  is_price_disclosed?: boolean;
-  home_status?: string;
-  status_text?: string;
-  raw_home_status?: string;
-  marketing_status?: string;
-  listing_restrictions?: ZillowListingRestrictions;
-  sold_at?: string;
-  coming_soon_on_market_at?: string;
-  price_changed_at?: string;
-  available_on?: string;
-  attribution_info?: ZillowV2HomeAttributionInfo;
-  parent_region?: ZillowV2HomeParentRegion;
-  address: ZillowV2Address;
-  latitude?: number;
-  longitude?: number;
-  currency?: string;
-  bedrooms?: number;
-  bathrooms?: number;
-  living_area_sqft?: number;
-  lot_area_sqft?: number;
-  home_type?: string;
-  tax_assessed_value?: number;
-  days_on_zillow?: number;
-  time_on_zillow_ms?: number;
-  listing_sub_type?: ZillowListingFlags;
-  broker_name?: string;
-  country?: string;
-  new_construction_type?: string;
-  contingent_listing_type?: string;
-  marketing_treatments?: string[];
-  is_unmappable?: boolean;
-  is_preforeclosure_auction?: boolean;
-  is_non_owner_occupied?: boolean;
-  is_premier_builder?: boolean;
-  is_zillow_owned?: boolean;
-  is_showcase_listing?: boolean;
-  is_featured_listing?: boolean;
-  is_paid_builder_new_construction?: boolean;
-  is_contactable?: boolean;
-  is_instant_tour_enabled?: boolean;
-  has_image?: boolean;
-  has_3d_model?: boolean;
-  has_video?: boolean;
-  has_additional_attributions?: boolean;
-  has_open_house?: boolean;
-  open_houses?: ZillowV2HomeOpenHouse[];
-  highlights?: ZillowV2HomeHighlight[];
-  facts_and_features?: ZillowV2HomeFactsAndFeatures;
-  reso_facts?: ZillowV2HomeResoFacts;
-  units?: ZillowV2HomeUnit[];
-  rooms?: unknown[];
-  building_name?: string;
-  builder_name?: string;
-  is_building?: boolean;
-  list_price_includes_required_monthly_fees?: boolean;
-  min_base_rent?: number;
-  max_base_rent?: number;
-  base_rent?: number;
-  group_type?: string;
-  unit?: string;
-  is_rental_with_base_price?: boolean;
-  photos?: ZillowV2Photo[];
-  community_photos?: ZillowV2Photo[];
-}
-
-/** A floor plan of a rental building: its lowest rent and bedroom count. */
-export interface ZillowV2HomeUnit {
-  min_price?: number;
-  bedrooms?: number;
-  is_room_for_rent?: boolean;
-}
-
-/** A place or address Zillow suggests. A place carries `region_id` and `region_type`; an address carries `zpid` when Zillow knows the home. */
-export interface ZillowV2Location {
-  zpid?: string;
-  region_id?: string;
-  malone_id?: string;
-  display: string;
-  result_type: string;
-  region_type?: string;
-  address_type?: string;
-  street_number?: string;
-  street_name?: string;
-  unit_number?: string;
-  city?: string;
-  county?: string;
-  county_fips?: string;
-  state: string;
-  zipcode?: string;
-  country: string;
-  latitude: number;
-  longitude: number;
-}
-
-export interface ZillowV2Locations {
-  items: ZillowV2Location[];
-}
-
-export interface ZillowV2OtherFact {
-  name?: string;
-  value?: string;
-}
-
-export interface ZillowV2Photo {
-  url: string;
-  width?: number;
-  height?: number;
-}
-
-/**
- * The home as its Zillow page holds it; a key is left out when Zillow sends no value. `zestimate` and `rent_zestimate` are Zillow's value and rent estimates; `price_history` the listing and sale events; `property_tax_rate_pct` and `tax_assessed_value` the taxes; `monthly_hoa_fee`, `affordability_estimate.total_monthly_cost` and `mortgage_zhl_rates` the monthly costs; `days_on_zillow`, `time_on_zillow_ms` and `posted_at` the time on the market; `listing_agent`, `listed_by` and `attribution_info` the listing agent; `brokerage_name` the broker; `open_house_schedule` the open houses. `living_area_sqft` and `lot_area_sqft` are in square feet.
- *
- * Pages Zillow shows as showcase listings (`is_showcase_listing`) carry fewer of these: no days on Zillow, agent, page views or tax rate. `/v2/zillow/properties/{zpid}/records` has every home's county, parcel ID, annual tax, assessed value, tax rate, days on Zillow, schools, tax and price history, nearby homes and listing agent.
- */
-export interface ZillowV2Property {
-  zpid: string;
-  node_id?: string;
-  pals_id?: string;
-  mls_id?: string;
-  provider_listing_id?: string;
-  parcel_id?: string;
-  malone_id?: string;
-  building_id?: string;
-  borough_id?: string;
-  city_id?: string;
-  county_id?: string;
-  state_id?: string;
-  listing_account_user_id?: string;
-  listing_feed_id?: unknown;
-  broker_id?: unknown;
-  source_system_id?: string;
-  description?: string;
-  hdp_url?: string;
-  posting_url?: string;
-  virtual_tour_url?: string;
-  market_trends_url?: string;
-  interactive_floor_plan_url?: string;
-  nearby_building_links?: ZillowV2PropertyRegionLink[];
-  neighborhood_search_url?: ZillowV2PropertyRegionLink;
-  state_search_url?: ZillowV2PropertyRegionLink;
-  county_search_url?: ZillowV2PropertyRegionLink;
-  city_search_url?: ZillowV2PropertyRegionLink;
-  zipcode_search_url?: ZillowV2PropertyRegionLink;
-  borough_search_url?: ZillowV2PropertyRegionLink;
-  community_url?: ZillowV2PropertyRegionLink;
-  rent_zestimate_url?: string;
-  price?: number;
-  list_price_low?: unknown;
-  price_change?: number;
-  zestimate?: number;
-  zestimate_low_pct?: number;
-  zestimate_high_pct?: number;
-  zestimate_minus_30?: number;
-  rent_zestimate?: number;
-  last_sold_price?: number;
-  total_required_monthly_min_fee?: number;
-  total_required_monthly_max_fee?: number;
-  photo_count?: number;
-  tour_view_count?: number;
-  page_view_count?: number;
-  favorite_count?: number;
-  price_history?: ZillowV2PropertyPriceEvent[];
-  price_changed_on?: string;
-  rental_application_price_detail?: ZillowV2PropertyRentalApplicationPrice;
-  home_status?: string;
-  keystone_home_status?: string;
-  psl_marketing_status?: string;
-  listing_restrictions?: ZillowListingRestrictions;
-  is_income_restricted?: boolean;
-  posted_at?: string;
-  sold_at?: string;
-  coming_soon_on_market_at?: string;
-  move_in_completion_date?: unknown;
-  attribution_info?: ZillowV2PropertyAttributionInfo;
-  listing_agent?: ZillowV2AgentCard;
-  parent_region?: ZillowV2PropertyParentRegion;
-  nearby_homes?: ZillowV2HomeSummary[];
-  nearby_buildings?: ZillowV2PropertyNearbyBuilding[];
-  last_sold_listing?: ZillowV2PropertyLastSoldListing;
-  reso_facts?: ZillowV2ResoFacts;
-  pals?: ZillowV2PropertyPal[];
-  rental_available_tour_times?: ZillowV2PropertyRentalTourTimes[];
-  third_party_virtual_tour?: ZillowV2PropertyThirdPartyVirtualTour;
-  vr_model?: ZillowV2PropertyVrModel;
-  listing_account?: unknown;
-  listing_source?: unknown;
-  what_i_love?: unknown;
-  abbreviated_address?: string;
-  street_view_metadata_url_map_lightbox_address?: string;
-  restimate_minus_30?: number;
-  tax_assessed_value?: number;
-  base_rent?: number;
-  monthly_hoa_fee?: number;
-  property_tax_rate_pct?: number;
-  days_on_zillow?: number;
-  time_on_zillow_ms?: number;
-  listed_by?: ZillowListedBy[];
-  address?: ZillowV2Address;
-  neighborhood_region?: ZillowV2PropertyNeighborhoodRegion;
-  nearby_cities?: ZillowV2PropertyNearbyRegion[];
-  nearby_neighborhoods?: ZillowV2PropertyNearbyRegion[];
-  nearby_zipcodes?: ZillowV2PropertyNearbyRegion[];
-  related_properties?: ZillowV2PropertyRelatedHomes[];
-  building?: ZillowV2PropertyBuilding;
-  county?: string;
-  county_fips?: string;
-  country?: string;
-  latitude?: number;
-  longitude?: number;
-  time_zone?: string;
-  home_type?: string;
-  currency?: string;
-  bedrooms?: number;
-  bathrooms?: number;
-  year_built?: number;
-  living_area_sqft?: number;
-  lot_area_sqft?: number;
-  listing_sub_type?: ZillowListingFlags;
-  listing_data_source?: string;
-  brokerage_name?: string;
-  marketing_name?: string;
-  marketing_type?: string;
-  marketing_treatments?: string[];
-  rental_marketing_treatments?: string[];
-  posting_product_type?: string;
-  new_construction_type?: string;
-  contingent_listing_type?: string;
-  open_house_schedule?: ZillowV2PropertyOpenHouse[];
-  home_insights?: string[];
-  affordability_estimate?: ZillowV2PropertyAffordabilityEstimate;
-  down_payment_assistance?: ZillowV2PropertyDownPaymentAssistance;
-  mortgage_zhl_rates?: ZillowV2PropertyMortgageRates;
-  foreclosure_types?: ZillowV2PropertyForeclosureTypes;
-  listing_provider?: ZillowV2PropertyListingProvider;
-  posting_contact?: ZillowV2PropertyPostingContact;
-  tour_eligibility?: ZillowV2PropertyTourEligibility;
-  tour_scheduling?: ZillowV2PropertyTourScheduling[];
-  rental_costs_and_fees?: ZillowV2PropertyRentalCosts;
-  rental_applications_accepted_type?: string;
-  special_offers?: ZillowV2PropertySpecialOffer[];
-  plan_number?: string;
-  spec_number?: string;
-  lot_number?: string;
-  ouid?: string;
-  move_in_ready?: boolean;
-  rental_instant_tour?: unknown;
-  lot_premium?: unknown;
-  home_values?: unknown;
-  selling_soon?: ZillowV2SellingSoon[];
-  room_for_rent?: boolean;
-  is_premier_builder?: boolean;
-  is_zillow_owned?: boolean;
-  has_public_video?: boolean;
-  is_recent_status_change?: boolean;
-  is_non_owner_occupied?: boolean;
-  is_preforeclosure_auction?: boolean;
-  is_featured?: boolean;
-  is_showcase_listing?: boolean;
-  is_rentals_lead_cap_met?: boolean;
-  is_paid_multi_family_broker_id?: boolean;
-  is_housing_connector?: boolean;
-  has_promotion?: boolean;
-  has_bad_geocode?: boolean;
-  is_listed_by_owner?: boolean;
-  is_instant_tour_enabled?: boolean;
-  has_approved_third_party_virtual_tour_url?: boolean;
-  list_price_includes_required_monthly_fees?: boolean;
-  property_has_las_violation?: boolean;
-  static_map?: ZillowV2PropertyStaticMap;
-  hi_res_image_url?: string;
-  desktop_web_hdp_image_url?: string;
-  thumb_url?: string;
-  photos?: ZillowV2PropertyPhoto[];
-  street_view_tile_image_url_medium_lat_long?: string;
-  street_view_tile_image_url_medium_address?: string;
-  primary_public_video?: unknown;
-  rich_media_videos?: unknown;
-  rich_media?: ZillowV2PropertyRichMedia;
-}
-
-export interface ZillowV2PropertyAffordabilityEstimate {
-  total_monthly_cost?: number;
-  used_inputs?: ZillowV2PropertyAffordabilityInputs;
-}
-
-export interface ZillowV2PropertyAffordabilityInputs {
-  from_financial_profile?: boolean;
-  down_payment_amount?: number;
-  down_payment_pct?: number;
-  is_downpayment_preference_percent?: boolean;
-  credit_score_range?: string;
-  rate_source?: string;
-}
-
-export interface ZillowV2PropertyAttributeSource {
-  info_string1?: string;
-  info_string2?: string;
-  info_string3?: string;
-}
-
-/** Who listed the home and where Zillow read it; `last_checked_on` and `last_updated_on` are the MLS feed's dates. */
-export interface ZillowV2PropertyAttributionInfo {
-  mls_id?: string;
-  true_status?: string;
-  last_checked_on?: string;
-  last_updated_on?: string;
-  mls_name?: string;
-  agent_name?: string;
-  agent_email?: string;
-  agent_license_number?: string;
-  agent_phone_number?: string;
-  co_agent_name?: string;
-  co_agent_license_number?: string;
-  co_agent_number?: string;
-  buyer_agent_name?: string;
-  buyer_agent_member_state_license?: string;
-  buyer_brokerage_name?: string;
-  broker_name?: string;
-  broker_phone_number?: string;
-  listing_agents?: ZillowV2PropertyListingAgentAttribution[];
-  listing_offices?: ZillowV2PropertyListingOfficeAttribution[];
-  listing_agreement?: string;
-  listing_attribution_contact?: string;
-  listing_agent_attribution_contact?: string;
-  not_mls_sourced_listing?: boolean;
-  mls_disclaimer?: string;
-  info_string3?: string;
-  info_string5?: string;
-  info_string10?: string;
-  info_string16?: string;
-  provider_logo?: string;
-}
-
-/** The lowest rent for a bedroom count. */
-export interface ZillowV2PropertyBedroomGroup {
-  min_price?: number;
-  bedrooms?: number;
-}
-
-/** The building the home is in; pass its `bdp_url` page's lot id to `/v2/zillow/buildings/{lot_id}`. */
-export interface ZillowV2PropertyBuilding {
-  bdp_url?: string;
-  rental_units_summary?: ZillowV2PropertyRentalUnitsSummary;
-  building_name?: string;
-  street_address?: string;
-  building_attributes?: ZillowV2PropertyBuildingAttributes;
-}
-
-export interface ZillowV2PropertyBuildingAttributes {
-  income_restrictions?: unknown;
-}
-
-export interface ZillowV2PropertyDownPaymentAssistance {
-  eligibility: ZillowV2PropertyDownPaymentEligibility;
-}
-
-export interface ZillowV2PropertyDownPaymentEligibility {
-  dpa: boolean;
-}
-
-export interface ZillowV2PropertyFloorPlan {
-  viewer_url?: string;
-  hero_image_url?: string;
-}
-
-export interface ZillowV2PropertyForeclosureTypes {
-  is_bank_owned?: boolean;
-  is_foreclosed_nfs?: boolean;
-  is_preforeclosure?: boolean;
-  is_any_foreclosure?: boolean;
-  was_non_retail_auction?: boolean;
-  was_foreclosed?: boolean;
-  was_default?: boolean;
-}
-
-export interface ZillowV2PropertyHistory {
-  zpid: string;
-  series: ZillowV2PropertyHistorySeries[];
-  metric: ZillowPropertyHistoryMetric;
-  period: ZillowHistoryPeriod;
-}
-
-/** The series' value on `date`; yearly tax series give each year's first day. */
-export interface ZillowV2PropertyHistoryPoint {
-  date: string;
-  value: number;
-}
-
-/** One line of Zillow's chart; `name` is Zillow's label for it (`This home`, `Austin`). */
-export interface ZillowV2PropertyHistorySeries {
-  name: string;
-  points: ZillowV2PropertyHistoryPoint[];
-}
-
-export interface ZillowV2PropertyImx {
-  revision_id?: string;
-  viewer_url?: string;
-  has_localized_photos?: boolean;
-  is_lms_tour?: boolean;
-}
-
-export interface ZillowV2PropertyLastSoldListing {
-  pals_id?: string;
-  mls_attribution?: unknown;
-  photos?: unknown;
-}
-
-export interface ZillowV2PropertyListingAgentAttribution {
-  member_full_name?: string;
-  member_state_license?: string;
-  associated_agent_type?: string;
-}
-
-export interface ZillowV2PropertyListingOfficeAttribution {
-  office_name?: string;
-  associated_office_type?: string;
-}
-
-export interface ZillowV2PropertyListingProvider {
-  title?: string;
-  disclaimer_text?: string;
-  enhanced_description_text?: string;
-  posting_website_link_text?: string;
-  source_text?: string;
-  posting_website_url?: string;
-  show_no_contact_info_message?: boolean;
-  agent_name?: string;
-  agent_license_number?: string;
-  posting_group_name?: string;
-  logos?: unknown[];
-  enhanced_video_url?: string;
-}
-
-/** A mortgage rate in percent. */
-export interface ZillowV2PropertyMortgageRate {
-  last_updated_at?: string;
-  rate_pct?: number;
-  rate_source?: string;
-}
-
-export interface ZillowV2PropertyMortgageRates {
-  fifteen_year_fixed_bucket?: ZillowV2PropertyMortgageRate;
-  thirty_year_fixed_bucket?: ZillowV2PropertyMortgageRate;
-  arm5_bucket?: ZillowV2PropertyMortgageRate;
-}
-
-/** An apartment building near the home; pass `lot_id` to `/v2/zillow/buildings/{lot_id}`. `min_living_area_sqft` is its smallest unit's area. */
-export interface ZillowV2PropertyNearbyBuilding {
-  lot_id: string;
-  provider_listing_id?: string;
-  bdp_url?: string;
-  min_price?: number;
-  max_price?: number;
-  total_required_monthly_min_fee?: number;
-  total_required_monthly_max_fee?: number;
-  photo_count?: number;
-  building_name?: string;
-  min_base_rent?: number;
-  max_base_rent?: number;
-  bedroom_groups?: ZillowV2PropertyBedroomGroup[];
-  building_address?: string;
-  state?: string;
-  latitude?: number;
-  longitude?: number;
-  min_beds?: number;
-  min_baths?: number;
-  min_living_area_sqft?: number;
-  is_low_income?: boolean;
-  is_paid_listing?: boolean;
-  is_senior_housing?: boolean;
-  is_student_housing?: boolean;
-  list_price_includes_required_monthly_fees?: boolean;
-  marketing_treatments?: string[];
-  photo?: ZillowV2Photo;
-}
-
-export interface ZillowV2PropertyNearbyRegion {
-  name?: string;
-  body?: string;
-  url?: string;
-}
-
-export interface ZillowV2PropertyNeighborhoodRegion {
-  name: string;
-}
-
-export interface ZillowV2PropertyOpenHouse {
-  starts_at: string;
-  ends_at: string;
-}
-
-export interface ZillowV2PropertyPal {
-  pals_id?: string;
-  marketing_status?: string;
-  marketing_type?: string;
-}
-
-export interface ZillowV2PropertyParentRegion {
-  id?: string;
-  name?: string;
-}
-
-/** One photo of the home: `sizes` and `webp_sizes` are its full-frame JPEG and WebP sizes, `cropped_sizes` and `cropped_webp_sizes` its cropped ones. */
-export interface ZillowV2PropertyPhoto {
-  caption?: string;
-  url: string;
-  subject_type?: string;
-  sizes?: ZillowV2Photo[];
-  webp_sizes?: ZillowV2Photo[];
-  cropped_sizes?: ZillowV2Photo[];
-  cropped_webp_sizes?: ZillowV2Photo[];
-}
-
-export interface ZillowV2PropertyPostingContact {
-  name?: string;
-  photo?: unknown;
-}
-
-/** One listing or sale event on `date`; `price_change_rate` is the change from the event before, as a fraction. */
-export interface ZillowV2PropertyPriceEvent {
-  price?: number;
-  price_per_sqft?: number;
-  price_change_rate?: number;
-  date?: string;
-  event?: string;
-  source?: string;
-  posting_is_rental?: boolean;
-  buyer_agent?: ZillowV2PropertyPriceHistoryAgent;
-  seller_agent?: ZillowV2PropertyPriceHistoryAgent;
-  attribute_source?: ZillowV2PropertyAttributeSource;
-}
-
-export interface ZillowV2PropertyPriceHistoryAgent {
-  name?: string;
-  profile_url?: string;
-  photo_url?: string;
-}
-
-/** The home's full record; a key is left out when Zillow sends no value. `price` is the list price, `zestimate` and `rent_zestimate` Zillow's value and rent estimates, `price_history` the listing and sale events, `last_sold_price` and `sold_at` the last sale; `tax_history`, `property_tax_rate_pct`, `reso_facts.tax_annual_amount` and `reso_facts.tax_assessed_value` the taxes; `parcel_id` the parcel ID, `county` the county, `neighborhood_region` the neighborhood; `hoa_fee` the HOA fee, due at the interval `reso_facts.hoa_fee` names; `days_on_zillow` the days on the market and `reso_facts.on_market_at` the listing time; `attribution_info` the listing agent, broker and MLS ID and `listed_by` the agent's and broker's contact card; `schools` the schools; `nearby_homes` the nearby homes and `comparables` the recent sales Zillow values the home against; `reso_facts` the facts and features, year built included; `home_insights` Zillow's short feature tags; `thumb_url` the main photo. */
-export interface ZillowV2PropertyRecords {
-  zpid: string;
-  parcel_id?: string;
-  description?: string;
-  hdp_url?: string;
-  price?: number;
-  last_sold_price?: number;
-  zestimate?: number;
-  rent_zestimate?: number;
-  price_history?: ZillowV2PropertyPriceEvent[];
-  home_status?: string;
-  sold_at?: string;
-  attribution_info?: ZillowV2PropertyAttributionInfo;
-  parent_region?: ZillowV2PropertyParentRegion;
-  schools?: ZillowV2School[];
-  nearby_homes?: ZillowV2HomeSummary[];
-  comparables?: ZillowV2HomeSummary[];
-  reso_facts?: ZillowV2ResoFacts;
-  hoa_fee?: number;
-  property_tax_rate_pct?: number;
-  days_on_zillow?: number;
-  contingent_listing_type?: string;
-  tax_history?: ZillowV2RecordsTaxYear[];
-  listed_by?: ZillowListedBy[];
-  address?: ZillowV2Address;
-  county?: string;
-  county_fips?: string;
-  neighborhood_region?: ZillowV2PropertyNeighborhoodRegion;
-  home_insights?: string[];
-  home_type?: string;
-  latitude?: number;
-  longitude?: number;
-  bedrooms?: number;
-  bathrooms?: number;
-  living_area_sqft?: number;
-  lot_area_sqft?: number;
-  thumb_url?: string;
-}
-
-/** A zillow.com page about a region near the home. */
-export interface ZillowV2PropertyRegionLink {
-  text?: string;
-  url?: string;
-}
-
-/** A group of homes Zillow shows on the home's page; `name` is Zillow's name for the group. */
-export interface ZillowV2PropertyRelatedHomes {
-  name: string;
-  items: ZillowV2HomeSummary[];
-}
-
-export interface ZillowV2PropertyRentalApplicationPrice {
-  actual_price_in_cents?: number;
-  default_price_in_cents?: number;
-  is_street_easy?: boolean;
-}
-
-export interface ZillowV2PropertyRentalCosts {
-  lease_duration_months?: number;
-  fee_groups?: ZillowV2PropertyRentalFeeGroup[];
-}
-
-export interface ZillowV2PropertyRentalFee {
-  type?: string;
-  zillow_disclaimers?: string[];
-}
-
-export interface ZillowV2PropertyRentalFeeGroup {
-  fees: ZillowV2PropertyRentalFee[];
-}
-
-export interface ZillowV2PropertyRentalTourTimes {
-  zone_id?: string;
-  tour_type?: string;
-  scheduling_provider?: string;
-  available_times?: string[];
-}
-
-export interface ZillowV2PropertyRentalUnitsSummary {
-  unit_count: number;
-}
-
-export interface ZillowV2PropertyRichMedia {
-  virtual_tour?: ZillowV2PropertyVirtualTour[];
-  imx?: ZillowV2PropertyImx[];
-  floor_plan?: ZillowV2PropertyFloorPlan[];
-}
-
-export interface ZillowV2PropertySpecialOffer {
-  description?: string;
-  start_date?: string;
-  end_date?: string;
-}
-
-export interface ZillowV2PropertyStaticMap {
-  sources: ZillowV2PropertyStaticMapSource[];
-}
-
-export interface ZillowV2PropertyStaticMapSource {
-  url?: string;
-  width?: number;
-  is_high_resolution_static_map?: boolean;
-}
-
-export interface ZillowV2PropertyThirdPartyVirtualTour {
-  provider_key?: string;
-  external_url?: string;
-  lightbox_url?: string;
-  static_url?: string;
-  approved?: boolean;
-}
-
-export interface ZillowV2PropertyTourAvailability {
-  status?: string;
-  date?: string;
-  times?: string[];
-}
-
-export interface ZillowV2PropertyTourEligibility {
-  is_property_tour_eligible?: boolean;
-  property_tour_options?: ZillowV2PropertyTourOptions;
-}
-
-export interface ZillowV2PropertyTourOptions {
-  is_final?: boolean;
-  tour_availability?: ZillowV2PropertyTourAvailability[];
-  tour_type?: string;
-}
-
-export interface ZillowV2PropertyTourScheduling {
-  in_person_tour_enabled?: boolean;
-  live_video_tour_enabled?: boolean;
-  self_guided_tour_enabled?: boolean;
-  in_person_availability_exists?: boolean;
-}
-
-export interface ZillowV2PropertyVirtualTour {
-  revision_id?: string;
-  vr_model_guid?: string;
-  viewer_url?: string;
-}
-
-export interface ZillowV2PropertyVrModel {
-  vr_model_guid?: string;
-  revision_id?: string;
-}
-
-/** One tax year starting on `date`; the rates are the change from the year before, as fractions. */
-export interface ZillowV2RecordsTaxYear {
-  date?: string;
-  tax_paid?: number;
-  tax_increase_rate?: number;
-  value?: number;
-  value_increase_rate?: number;
-}
-
-/** A Zillow region; pass `id` as `region_id` to the routes that take one. */
-export interface ZillowV2Region {
-  id: string;
-  name: string;
-  type: ZillowRegionType;
-  bounds?: ZillowRegionBounds;
-}
-
-/** The home's facts and features from its MLS listing. `on_market_at` is the listing time, `parcel_number` the parcel ID, `tax_annual_amount` the annual tax, `tax_assessed_value` the assessed value, `hoa_fee` the HOA fee with its frequency; `living_area_sqft`, `lot_area_sqft` and `building_area_sqft` are in square feet and `cumulative_days_on_market` in days. */
-export interface ZillowV2ResoFacts {
-  listing_id?: unknown;
-  additional_parcels_description?: unknown;
-  zoning_description?: string;
-  hoa_fee_total?: string;
-  price_per_sqft?: number;
-  stories_total?: number;
-  total_actual_rent?: number;
-  can_raise_horses?: boolean;
-  development_status?: unknown;
-  has_pets_allowed?: boolean;
-  has_private_pool?: boolean;
-  available_on?: string;
-  land_lease_expiration_date?: unknown;
-  offer_review_date?: unknown;
-  on_market_at?: string;
-  at_a_glance_facts?: ZillowV2GlanceFact[];
-  elementary_school?: string;
-  elementary_school_district?: string;
-  middle_or_junior_school?: string;
-  middle_or_junior_school_district?: string;
-  high_school?: string;
-  high_school_district?: string;
-  list_aor?: string;
-  above_grade_finished_area?: string;
-  accessibility_features?: string[];
-  additional_fee_info?: unknown;
-  architectural_style?: string;
+  distance: number;
+  enrollment?: number | null;
+  studentTeacherRatio?: number | null;
+  studentCounselorRatio?: number | null;
+  percentageOfFullTimeTeachersWhoAreCertified?: number | null;
+  districtName?: string;
+}
+
+/** The home's facts and features from its MLS listing, the assigned schools included. `onMarketDate` is the listing date, `yearBuilt` the year built, `parcelNumber` the parcel ID, `taxAnnualAmount` the annual tax, `taxAssessedValue` the assessed value and `hoaFee` the HOA fee with its frequency. */
+export interface ZillowSchoolAssignmentFacts {
+  listingId?: unknown | null;
+  additionalParcelsDescription?: unknown | null;
+  zoningDescription?: string | null;
+  hoaFeeTotal?: string | null;
+  pricePerSquareFoot?: number | null;
+  storiesTotal?: number | null;
+  totalActualRent?: number | null;
+  canRaiseHorses?: boolean;
+  developmentStatus?: unknown | null;
+  hasPetsAllowed?: boolean | null;
+  availabilityDate?: number | null;
+  landLeaseExpirationDate?: unknown | null;
+  offerReviewDate?: unknown | null;
+  onMarketDate?: number | null;
+  elementarySchool: string | null;
+  elementarySchoolDistrict: string | null;
+  middleOrJuniorSchool: string | null;
+  middleOrJuniorSchoolDistrict: string | null;
+  highSchool: string | null;
+  highSchoolDistrict: string | null;
+  listAOR?: string | null;
+  aboveGradeFinishedArea?: string | null;
+  accessibilityFeatures?: string[] | null;
+  additionalFeeInfo?: unknown | null;
+  architecturalStyle?: string | null;
   associations?: unknown[];
-  association_fee?: string;
-  association_amenities?: string[];
-  association_fee2?: string;
-  association_fee_includes?: string[];
-  association_name?: string;
-  association_name2?: string;
-  association_phone?: string;
-  association_phone2?: string;
-  basement_yn?: boolean;
-  building_features?: unknown;
-  building_name?: string;
-  appliances?: string[];
-  attic?: string;
-  basement?: string;
-  bathrooms?: number;
-  bathrooms_full?: number;
-  bathrooms_half?: number;
-  bathrooms_one_quarter?: number;
-  bathrooms_partial?: unknown;
-  bathrooms_float?: number;
-  bathrooms_three_quarter?: number;
-  bedrooms?: number;
-  below_grade_finished_area?: string;
-  body_type?: unknown;
-  builder_model?: unknown;
-  builder_name?: string;
-  building_area_sqft?: number;
-  building_area_source?: unknown;
-  carport_parking_capacity?: number;
-  city_region?: string;
-  common_walls?: string;
-  community_features?: string[];
-  compensation_based_on?: unknown;
-  construction_materials?: string[];
-  contingency?: unknown;
-  cooling?: string[];
-  covered_parking_capacity?: number;
-  crops_included_yn?: unknown;
-  cumulative_days_on_market?: number;
-  door_features?: string[];
-  electric?: string[];
-  elevation?: number;
-  elevation_units?: string;
-  entry_level?: unknown;
-  entry_location?: string;
-  exclusions?: string[];
-  exterior_features?: string[];
-  fees_and_dues?: ZillowV2FeeAndDue[];
-  fencing?: string;
-  fireplace_features?: string[];
-  fireplaces?: number;
-  flooring?: string[];
-  foundation_area?: number;
-  foundation_details?: string[];
-  frontage_length?: unknown;
-  frontage_type?: unknown;
+  associationFee?: string | null;
+  associationAmenities?: string[] | null;
+  associationFee2?: string | null;
+  associationFeeIncludes?: string[] | null;
+  associationName?: string | null;
+  associationName2?: string | null;
+  associationPhone?: string | null;
+  associationPhone2?: string | null;
+  basementYN?: boolean | null;
+  buildingFeatures?: unknown | null;
+  buildingName?: string | null;
+  appliances?: string[] | null;
+  atAGlanceFacts?: ZillowPropertyAtAGlanceFact[] | null;
+  attic?: string | null;
+  basement?: string | null;
+  bathrooms?: number | null;
+  bathroomsFull?: number | null;
+  bathroomsHalf?: number | null;
+  bathroomsOneQuarter?: number | null;
+  bathroomsPartial?: unknown | null;
+  bathroomsFloat?: number | null;
+  bathroomsThreeQuarter?: number | null;
+  bedrooms?: number | null;
+  belowGradeFinishedArea?: string | null;
+  bodyType?: unknown | null;
+  builderModel?: unknown | null;
+  builderName?: string | null;
+  buildingArea?: string | null;
+  buildingAreaSource?: unknown | null;
+  carportParkingCapacity?: number | null;
+  cityRegion?: string;
+  commonWalls?: string | null;
+  communityFeatures?: string[] | null;
+  compensationBasedOn?: unknown | null;
+  constructionMaterials?: string[] | null;
+  contingency?: unknown | null;
+  cooling?: string[] | null;
+  coveredParkingCapacity?: number | null;
+  cropsIncludedYN?: unknown | null;
+  cumulativeDaysOnMarket?: string | null;
+  doorFeatures?: string[] | null;
+  electric?: string[] | null;
+  elevation?: number | null;
+  elevationUnits?: string | null;
+  entryLevel?: unknown | null;
+  entryLocation?: string | null;
+  exclusions?: string[] | null;
+  exteriorFeatures?: string[] | null;
+  feesAndDues?: ZillowRecordsFeeAndDue[];
+  fencing?: string | null;
+  fireplaceFeatures?: string[] | null;
+  fireplaces?: number | null;
+  flooring?: string[] | null;
+  foundationArea?: number | null;
+  foundationDetails?: string[] | null;
+  frontageLength?: unknown | null;
+  frontageType?: unknown | null;
   furnished?: boolean;
-  garage_parking_capacity?: number;
-  gas?: string[];
-  green_building_verification_type?: unknown;
-  green_energy_efficient?: string[];
-  green_energy_generation?: unknown;
-  green_indoor_air_quality?: unknown;
-  green_sustainability?: unknown;
-  green_water_conservation?: string[];
-  has_additional_parcels?: boolean;
-  has_association?: boolean;
-  has_attached_garage?: boolean;
-  has_attached_property?: boolean;
-  has_cooling?: boolean;
-  has_carport?: boolean;
-  has_electric_on_property?: boolean;
-  has_fireplace?: boolean;
-  has_garage?: boolean;
-  has_heating?: boolean;
-  has_home_warranty?: boolean;
-  has_land_lease?: boolean;
-  has_open_parking?: boolean;
-  has_rent_control?: unknown;
-  has_spa?: boolean;
-  has_view?: boolean;
-  has_waterfront_view?: boolean;
-  heating?: string[];
-  hoa_fee?: string;
-  home_type?: string;
-  horse_amenities?: string[];
-  horse_yn?: boolean;
-  inclusions?: string[];
-  income_includes?: unknown;
-  interior_features?: string[];
-  irrigation_water_rights_acres?: number;
-  irrigation_water_rights_yn?: boolean;
-  is_new_construction?: boolean;
-  is_senior_community?: boolean;
-  land_lease_amount?: string;
-  laundry_features?: string[];
-  lease_term?: string;
-  levels?: string;
-  listing_terms?: string;
-  lot_features?: string[];
-  lot_area_sqft?: number;
-  lot_size_dimensions?: string;
-  living_area_sqft?: number;
-  living_area_range?: unknown;
-  living_area_range_units?: string;
-  living_quarters?: unknown[];
-  main_level_bathrooms?: number;
-  main_level_bedrooms?: number;
-  marketing_type?: string;
-  municipality?: unknown;
-  number_of_units_in_community?: number;
-  number_of_units_vacant?: unknown;
-  open_parking_capacity?: number;
-  other_equipment?: string[];
-  other_facts?: ZillowV2OtherFact[];
-  other_parking?: string[];
-  other_structures?: string[];
-  ownership?: string;
-  ownership_type?: string;
-  parcel_number?: string;
-  parking_capacity?: number;
-  parking_features?: string[];
-  park_name?: unknown;
-  patio_and_porch_features?: string[];
-  pets_max_weight?: unknown;
-  pool_features?: string[];
-  property_condition?: string;
-  property_sub_type?: string[];
-  road_surface_type?: string[];
-  roof_type?: string;
-  rooms?: ZillowV2Room[];
-  room_types?: string[];
-  security_features?: string[];
-  sewer?: string[];
-  spa_features?: string[];
-  special_listing_conditions?: string;
-  stories?: number;
-  stories_decimal?: number;
-  structure_type?: string;
-  subdivision_name?: string;
-  tax_annual_amount?: number;
-  tax_assessed_value?: number;
-  tenant_pays?: unknown;
-  topography?: string;
-  utilities?: string[];
-  vegetation?: string[];
-  view?: string[];
-  virtual_tour?: string;
-  water_source?: string[];
-  water_body_name?: string;
-  waterfront_features?: string[];
-  water_view?: string;
-  water_view_yn?: boolean;
-  window_features?: string[];
-  wooded_area?: unknown;
-  year_built?: number;
-  year_built_effective?: unknown;
-  zoning?: string;
-  allowed_pets?: string[];
+  garageParkingCapacity?: number | null;
+  gas?: string[] | null;
+  greenBuildingVerificationType?: unknown | null;
+  greenEnergyEfficient?: string[] | null;
+  greenEnergyGeneration?: unknown | null;
+  greenIndoorAirQuality?: unknown | null;
+  greenSustainability?: unknown | null;
+  greenWaterConservation?: string[] | null;
+  hasAdditionalParcels?: boolean;
+  hasAssociation?: boolean | null;
+  hasAttachedGarage?: boolean | null;
+  hasAttachedProperty?: boolean;
+  hasCooling?: boolean | null;
+  hasCarport?: boolean | null;
+  hasElectricOnProperty?: boolean | null;
+  hasFireplace?: boolean | null;
+  hasGarage?: boolean;
+  hasHeating?: boolean | null;
+  hasHomeWarranty?: boolean;
+  hasLandLease?: boolean;
+  hasOpenParking?: boolean | null;
+  hasRentControl?: unknown | null;
+  hasSpa?: boolean;
+  hasPrivatePool?: boolean | null;
+  hasView?: boolean | null;
+  hasWaterfrontView?: boolean | null;
+  heating?: string[] | null;
+  hoaFee?: string | null;
+  homeType?: string;
+  horseAmenities?: string[] | null;
+  horseYN?: boolean | null;
+  inclusions?: string[] | null;
+  incomeIncludes?: unknown | null;
+  interiorFeatures?: string[] | null;
+  irrigationWaterRightsAcres?: number | null;
+  irrigationWaterRightsYN?: boolean | null;
+  isNewConstruction?: boolean | null;
+  isSeniorCommunity?: boolean | null;
+  landLeaseAmount?: string | null;
+  laundryFeatures?: string[] | null;
+  leaseTerm?: string | null;
+  levels?: string | null;
+  listingTerms?: string | null;
+  lotFeatures?: string[] | null;
+  lotSize?: string | null;
+  lotSizeDimensions?: string | null;
+  livingArea?: string | null;
+  livingAreaRange?: unknown | null;
+  livingAreaRangeUnits?: string | null;
+  livingQuarters?: unknown[];
+  mainLevelBathrooms?: number | null;
+  mainLevelBedrooms?: number | null;
+  marketingType?: unknown | null;
+  municipality?: unknown | null;
+  numberOfUnitsInCommunity?: number | null;
+  numberOfUnitsVacant?: unknown | null;
+  openParkingCapacity?: number | null;
+  otherEquipment?: string[] | null;
+  otherFacts?: unknown[];
+  otherParking?: string[] | null;
+  otherStructures?: string[] | null;
+  ownership?: string | null;
+  ownershipType?: string | null;
+  parcelNumber?: string | null;
+  parkingCapacity?: number;
+  parkingFeatures?: string[];
+  parkName?: unknown | null;
+  patioAndPorchFeatures?: string[] | null;
+  petsMaxWeight?: unknown | null;
+  poolFeatures?: string[] | null;
+  propertyCondition?: string | null;
+  propertySubType?: string[] | null;
+  roadSurfaceType?: string[] | null;
+  roofType?: string | null;
+  rooms?: ZillowRecordsRoom[];
+  roomTypes?: string[] | null;
+  securityFeatures?: string[] | null;
+  sewer?: string[] | null;
+  spaFeatures?: string[] | null;
+  specialListingConditions?: string | null;
+  stories?: number | null;
+  storiesDecimal?: number | null;
+  structureType?: string | null;
+  subdivisionName?: string | null;
+  taxAnnualAmount?: number | null;
+  taxAssessedValue?: number | null;
+  tenantPays?: unknown | null;
+  topography?: string | null;
+  utilities?: string[] | null;
+  vegetation?: string[] | null;
+  view?: string[] | null;
+  virtualTour?: string | null;
+  waterSource?: string[] | null;
+  waterBodyName?: string | null;
+  waterfrontFeatures?: string[] | null;
+  waterView?: string | null;
+  waterViewYN?: boolean | null;
+  windowFeatures?: string[] | null;
+  woodedArea?: unknown | null;
+  yearBuilt?: number | null;
+  yearBuiltEffective?: unknown | null;
+  zoning?: string | null;
   media?: unknown[];
 }
 
-/** `room_area` is in `room_area_units`, `room_length` and `room_width` in `room_length_width_units`; Zillow's placeholder `0` is left out. */
-export interface ZillowV2Room {
-  description?: string;
-  room_description?: string;
-  area?: string;
-  dimensions?: string;
-  level?: string;
-  features?: string[];
-  room_area?: number;
-  room_area_source?: string;
-  room_area_units?: string;
-  room_dimensions?: string;
-  room_features?: string[];
-  room_length?: number;
-  room_length_width_source?: string;
-  room_length_width_units?: string;
-  room_level?: string;
-  room_type?: string;
-  room_width?: number;
-}
-
-/** A school near the home, rated 1 to 10 by GreatSchools at `url`. `distance_miles` is its distance from the home and `certified_teachers_pct` the percent of full-time teachers who are certified. */
-export interface ZillowV2School {
-  school_id?: string;
-  district_id?: string;
-  name?: string;
-  url?: string;
-  rating?: number;
-  themed_ratings?: ZillowV2SchoolRating[];
-  is_assigned?: boolean;
-  level?: string;
-  grades?: string;
-  type?: string;
-  enrollment?: number;
-  student_teacher_ratio?: number;
-  student_counselor_ratio?: number;
-  certified_teachers_pct?: number;
-  district_name?: string;
-  distance_miles?: number;
-}
-
-export interface ZillowV2SchoolRating {
+export interface ZillowSchoolThemedRating {
   name: string;
   rating: number;
   type: string;
 }
 
-/** One page of homes in the place Zillow matched (`region`). `bathrooms` counts a half bath as a full bath. */
-export interface ZillowV2SearchPage {
-  items: ZillowV2HomeSummary[];
-  region: ZillowV2Region;
+export interface ZillowSearchPage {
+  items: ZillowPropertySummary[];
+  region: ZillowRegion;
   total_results: number;
   total_pages: number;
-  result_contexts?: ZillowV2SearchResultContext[];
+  result_contexts?: ZillowSearchResultContext[] | null;
   pagination: ZillowCursorPagination;
 }
 
-/** A note Zillow shows above the results, such as a nearby-area suggestion. */
-export interface ZillowV2SearchResultContext {
-  context_id: string;
-  text?: string;
-  image_url?: string;
+export interface ZillowSearchResultContext {
+  context_id: number;
+  text: string | null;
+  image_url: string | null;
 }
 
-/** Zillow's selling-soon estimate: the home's `percentile` among homes likely to sell soon. */
-export interface ZillowV2SellingSoon {
-  percentile: number;
+export type ZillowSearchSort = "relevance" | "newest" | "price_low" | "price_high" | "beds" | "baths" | "sqft" | "lot_size";
+
+export interface ZillowSummaryAddress {
+  display?: string;
+  streetAddress?: string;
+  city?: string;
+  state?: string;
+  zipcode?: string;
+  isUndisclosedAddress?: boolean;
 }
 
-/** Zillow's forecast growth of the index up to `period_end_on`, in percent. */
-export interface ZillowZhviForecastMonth {
-  growth_cumulative_pct: number;
-  period_end_on: string;
+export interface ZillowSummaryPhoto {
+  url: string;
 }
 
-export type ZillowZhviHomeType = "all_homes" | "single_family" | "condo";
-
-/** The latest Zillow Home Value Index; `zhvi_yoy_pct` is its change over a year in percent. */
-export interface ZillowZhviLatest {
-  zhvi: number;
-  zhvi_yoy_pct?: number;
-  period_end_on: string;
+export interface ZillowTaxHistoryEntry {
+  time: number;
+  taxPaid: number | null;
+  taxIncreaseRate: number;
+  value: number | null;
+  valueIncreaseRate: number;
 }
 
-/** The Zillow Home Value Index for the month ending `period_end_on`, an ISO 8601 date. */
-export interface ZillowZhviMonth {
-  zhvi: number;
-  period_end_on: string;
-}
-
-/** The Zillow Observed Rent Index for the month ending `period_end_on`. */
-export interface ZillowZoriMonth {
-  zori?: number;
-  period_end_on: string;
-}
-
-export interface ZillowZpidBatchRequest {
-  /** Zillow property ids, as numbers or digit strings; at most 25. */
-  zpids: number[];
+export interface ZillowTourScheduling {
+  inPersonTourEnabled: boolean;
+  liveVideoTourEnabled: boolean;
+  selfGuidedTourEnabled: boolean;
+  inPersonAvailabilityExists: boolean | null;
 }

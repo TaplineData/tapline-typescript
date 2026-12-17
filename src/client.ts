@@ -16,6 +16,7 @@ import { PumpfunClient } from './services/pumpfun/client.js';
 import { TiktokClient } from './services/tiktok/client.js';
 import { BirdeyeClient } from './services/birdeye/client.js';
 import { ZillowClient } from './services/zillow/client.js';
+import { ZillowV2Client } from './services/zillow_v2/client.js';
 import { LinkedinClient } from './services/linkedin/client.js';
 import { ImovelwebClient } from './services/imovelweb/client.js';
 import { ExpediaClient } from './services/expedia/client.js';
@@ -46,6 +47,7 @@ export class TaplineClient {
   readonly tiktok: TiktokClient;
   readonly birdeye: BirdeyeClient;
   readonly zillow: ZillowClient;
+  readonly zillowV2: ZillowV2Client;
   readonly linkedin: LinkedinClient;
   readonly imovelweb: ImovelwebClient;
   readonly expedia: ExpediaClient;
@@ -77,6 +79,7 @@ export class TaplineClient {
     this.tiktok = new TiktokClient(base);
     this.birdeye = new BirdeyeClient(base);
     this.zillow = new ZillowClient(base);
+    this.zillowV2 = new ZillowV2Client(base);
     this.linkedin = new LinkedinClient(base);
     this.imovelweb = new ImovelwebClient(base);
     this.expedia = new ExpediaClient(base);
