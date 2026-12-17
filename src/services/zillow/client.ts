@@ -85,7 +85,7 @@ export class ZillowClient {
     return this.base.get<ZillowV2Locations>('/v2/zillow/locations', { ...params });
   }
 
-  /** Resolves up to 50 addresses to zpids, one match per address in input order. Costs 1 credit per 1 results. */
+  /** Resolves up to 50 addresses to zpids, one match per address in input order. Costs 2 credits per 1 results. */
   async matchAddresses(body: ZillowAddressBatchRequest): Promise<ZillowAddressMatches> {
     return this.base.post<ZillowAddressMatches>('/v2/zillow/locations/batch', body);
   }

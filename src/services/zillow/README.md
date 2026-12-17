@@ -63,7 +63,7 @@ The property methods take `zpid`, Zillow's property id. It is the number before 
 | `getRentEstimate` | `street`, `city`, `state`, `zip`, `bedrooms` | 3 | the estimated monthly rent with comparable rentals nearby |
 | `estimateHomeValueAtPoint` | `latitude`, `longitude` | 3 | the value and rent estimates of the home nearest a point, with its distance and the other homes within 55 m |
 | `searchLocations` | `query`, `type`, `limit` | 1 | regions and addresses matching partly typed text, with region ids and zpids |
-| `matchAddresses` | `addresses` (up to 50) | 1 | one zpid match per address, in input order |
+| `matchAddresses` | `addresses` (up to 50) | 2 | one zpid match per address, in input order |
 
 **Buildings**
 
@@ -95,7 +95,7 @@ The property methods take `zpid`, Zillow's property id. It is the number before 
 | `getMortgageRates` | `programs`, `state`, `credit_score`, `days` | 3 | current mortgage rates, or their history, per loan program |
 | `getRegionBoundary` | `region_id` | 3 | a state's, county's, city's, ZIP code's or neighborhood's boundary as a GeoJSON MultiPolygon |
 
-Methods that take a `cursor` cost their credits per page. `matchAddresses` costs 1 credit per address. `searchHomesInBulk` costs 1 credit plus 1 per 128 homes returned: 2 up to 128 homes, 3 up to 256, 4 up to 384 and 5 up to 512. Pass `limit` to cap the homes and the cost. An empty answer is free.
+Methods that take a `cursor` cost their credits per page. `matchAddresses` costs 2 credits per address. `searchHomesInBulk` costs 1 credit plus 1 per 128 homes returned: 2 up to 128 homes, 3 up to 256, 4 up to 384 and 5 up to 512. Pass `limit` to cap the homes and the cost. An empty answer is free.
 
 ## Search homes and page through them
 
