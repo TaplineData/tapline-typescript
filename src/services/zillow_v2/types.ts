@@ -3129,7 +3129,7 @@ export interface ZillowV2SearchHomesByUrlParams {
 }
 
 export interface ZillowV2SearchHomesInBulkParams {
-  /** Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`. */
+  /** Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required. */
   location?: string | null;
   /** Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region. */
   region_id?: number | null;
@@ -3236,9 +3236,9 @@ export interface ZillowV2SearchHomesInBulkParams {
 export interface ZillowV2SearchHomesParams {
   /** `pagination.next_cursor` from the previous page; empty for the first page. */
   cursor?: string;
-  /** Place to search as typed into Zillow (`Austin, TX`), or send `region_id` with `region_type`. */
+  /** Place as typed into Zillow, such as `94110`. One of `location` or `region_id` is required. */
   location?: string | null;
-  /** Zillow region id, the `region_id` of a `/v2/zillow/locations` region suggestion. Send with `region_type`, instead of `location`, to search exactly that region. */
+  /** `region_id` from `/v2/zillow/locations`; send with `region_type`, not `location`. */
   region_id?: number | null;
   /** The region suggestion's `region_type`; required with `region_id`. */
   region_type?: ZillowV2RegionType | null;

@@ -193,7 +193,7 @@ export class ZillowV2Client {
     return this.base.get<ZillowV2MapSearchPage>('/v2/zillow/search/bounds', { ...params });
   }
 
-  /** Returns up to about 500 homes of a place or map box as map pins. Costs 1 credit per 128 results. */
+  /** Returns up to about 500 homes of a place or map box as map pins. Costs 1 credit, plus 1 per 128 homes, at least 3 when any return. */
   async searchHomesInBulk(params: ZillowV2SearchHomesInBulkParams): Promise<ZillowV2BulkSearch> {
     return this.base.get<ZillowV2BulkSearch>('/v2/zillow/search/bulk', { ...params });
   }
@@ -223,7 +223,7 @@ export class ZillowV2Client {
     return this.base.get<ZillowV2MapSearchPage>('/v2/zillow/search/polygon', { ...params });
   }
 
-  /** Searches homes within a radius of a point, with each home's distance. Each page is a page of the circle's bounding box with the homes outside the circle removed, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set; the totals count the box. Costs 3 credits. */
+  /** Searches homes within a radius of a point, with each home's distance. Pages walk the circle's bounding box minus homes outside the circle, so a page can hold fewer homes than `per_page`, or none, while `next_cursor` is set. Costs 3 credits. */
   async searchHomesByRadius(params: ZillowV2SearchHomesByRadiusParams): Promise<ZillowV2RadiusSearchPage> {
     return this.base.get<ZillowV2RadiusSearchPage>('/v2/zillow/search/radius', { ...params });
   }
